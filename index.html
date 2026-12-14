@@ -4,12 +4,13 @@
 <base target="_top">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
 <title>GROWTHX-AI智能小幫手</title>
 <style>
   :root {
-     
     --gx-blue: #3A7CB8;
     --gx-green: #A3C644;
     --gx-yellow: #E9D53D;
@@ -19,8 +20,7 @@
     --primary-color: var(--gx-blue);
     --bg-color: #ffffff;
     --chat-bg: #ffffff;
-    
-     
+
     --client-msg-bg: #ffffff;
     --client-msg-border: #e0e0e0;
     --bot-msg-bg: #ffffff;
@@ -29,80 +29,170 @@
     --admin-msg-border: var(--gx-green);
     --warroom-msg-bg: #ffffff;
     --warroom-msg-border: var(--gx-purple);
-    
+
     --text-dark: #2d2d2d;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --mobile-top-guard: max(var(--safe-top), 24px);
+    --mobile-bottom-guard: max(var(--safe-bottom), 10px);
+  }
+
+   
+  body.env-github {
+    --mobile-top-guard: max(var(--safe-top), 14px);
+    --mobile-bottom-guard: max(var(--safe-bottom), 10px);
+  }
+
+   
+  body.env-github.is-standalone {
+    --mobile-top-guard: calc(var(--safe-top) + 8px);
+    --mobile-bottom-guard: max(var(--safe-bottom), 18px);
+  }
+
+   
+  body.env-gas {
+    --mobile-top-guard: max(var(--safe-top), 26px);
+    --mobile-bottom-guard: max(var(--safe-bottom), 10px);
+  }
+
+   
+  body.env-gas.is-standalone {
+    --mobile-top-guard: max(var(--safe-top), 52px);
+    --mobile-bottom-guard: max(var(--safe-bottom), 24px);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  button, input, textarea, select, a {
+    touch-action: manipulation;
   }
 
   html {
-    margin: 0; padding: 0;
+    margin: 0;
+    padding: 0;
     width: 100%;
     height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    margin: 0; padding: 0;
+    margin: 0;
+    padding: 0;
     position: fixed;
     top: var(--vv-top, 0px);
     left: 0;
     width: 100%;
     height: 100dvh;
     height: var(--app-height, 100dvh);
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
     overflow: hidden;
     font-family: 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Microsoft JhengHei', sans-serif;
     background-color: var(--bg-color);
-    letter-spacing: 0.5px;
+    color: var(--text-dark);
+    letter-spacing: 0.4px;
+    line-height: 1.55;
     display: flex;
     flex-direction: column;
   }
 
-
   #login-overlay {
-    position: fixed; top: 0; left: 0; width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
     height: 100dvh;
     height: var(--app-height, 100dvh);
-    padding: 16px;
-    box-sizing: border-box;
+    padding: calc(20px + var(--mobile-top-guard)) 16px calc(20px + var(--safe-bottom));
     overflow-y: auto;
     background-color: var(--bg-color);
-    display: flex; justify-content: center; align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     z-index: 1000;
   }
- 
+
   .login-box {
-    background: #fff; padding: 40px; border-radius: 16px;
-    border: 1px solid var(--border-light); width: 90%; max-width: 400px;
-    text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    background: #fff;
+    padding: clamp(24px, 5vw, 40px);
+    border-radius: 16px;
+    border: 1px solid var(--border-light);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
   }
- 
-  .login-box h2 { margin-top: 0; color: var(--gx-blue); font-size: 24px; font-weight: 500;}
-  .login-box p { color: #888; margin-bottom: 24px; font-size: 14px;}
- 
+
+  .login-box h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: var(--gx-blue);
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    font-weight: 500;
+    overflow-wrap: break-word;
+  }
+
+  .login-box p {
+    color: #888;
+    margin-bottom: 24px;
+    font-size: 0.875rem;
+  }
+
   .login-box input {
-    width: 100%; padding: 12px; margin-bottom: 15px;
-    border: 1px solid var(--border-light); border-radius: 8px; font-size: 15px; box-sizing: border-box;
-    outline: none; transition: all 0.3s; background-color: #fafafa;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.25s;
+    background-color: #fafafa;
   }
-  .login-box input:focus { background-color: #fff; border-color: var(--gx-blue); }
- 
-  .login-box input:focus { border-color: var(--primary-color); }
- 
+
+  .login-box input:focus {
+    background-color: #fff;
+    border-color: var(--primary-color);
+  }
+
   .login-box button {
-    width: 100%; padding: 14px; background-color: var(--primary-color);
-    color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold;
-    cursor: pointer; transition: all 0.3s;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
   }
- 
-  .login-box button:hover { opacity: 0.85; }
+
+  .login-box button:hover { opacity: 0.88; }
   .login-box button:disabled { background-color: #ccc; cursor: not-allowed; opacity: 0.6; }
- 
-  #login-msg { margin-top: 10px; color: #d32f2f; font-size: 14px; min-height: 20px;}
 
+  #login-msg {
+    margin-top: 10px;
+    color: #d32f2f;
+    font-size: 0.875rem;
+    min-height: 20px;
+  }
 
+   
   #tab-navbar {
     display: none;
-    height: 50px;
+    min-height: calc(52px + var(--safe-top));
+    padding-top: var(--safe-top);
     flex-shrink: 0;
     background-color: #ffffff;
     border-bottom: 1px solid var(--border-light);
@@ -111,14 +201,225 @@
   }
 
   .tab-btn {
-    flex: 1; background: transparent; border: none; font-size: 15px;
-    font-weight: 500; color: #999; cursor: pointer; transition: all 0.3s ease;
-    outline: none; display: flex; align-items: center; justify-content: center; gap: 6px;
-    min-width: 0; white-space: nowrap;
+    flex: 1;
+    min-height: 48px;
+    background: transparent;
+    border: none;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover {
+    color: var(--gx-blue);
+    background-color: #fafafa;
   }
 
   .tab-btn.active {
-    color: var(--gx-blue); border-bottom: 2px solid var(--gx-blue); background-color: #ffffff;
+    color: var(--gx-blue);
+    border-bottom: 2px solid var(--gx-blue);
+    background-color: #ffffff;
+  }
+
+  .ai-switch-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    border-left: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+    flex-shrink: 0;
+  }
+
+  .ai-switch-btn {
+    min-height: 44px;
+    padding: 4px 6px;
+    border: none;
+    background: transparent;
+    color: #999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+
+  .ai-switch-btn:hover {
+    opacity: 0.85;
+  }
+
+  .ai-switch-btn.is-on {
+    color: var(--text-dark);
+  }
+
+  .ai-switch-btn.is-off {
+    color: #9e9e9e;
+  }
+
+  .gx-pill-track {
+    position: relative;
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background-color: #dcdce0;
+    transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  .ai-switch-btn.is-on .gx-pill-track {
+    background-color: #42c766;
+  }
+
+  .gx-pill-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ai-switch-btn.is-on .gx-pill-thumb {
+    transform: translateX(18px);
+  }
+
+  .drawer-switch-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px 0 4px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .drawer-switch-row .ai-switch-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 12px;
+    justify-content: space-between;
+    border-radius: 12px;
+  }
+
+  .drawer-switch-row .ai-switch-btn:hover {
+    background-color: #fafafa;
+  }
+
+   
+  .mobile-hamburger-btn {
+    display: none;
+    position: fixed;
+    top: calc(10px + var(--mobile-top-guard) + var(--vv-top, 0px));
+    left: calc(12px + var(--safe-left));
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    background-color: rgba(255, 255, 255, 0.96);
+    color: var(--gx-blue);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 320;
+    padding: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mobile-hamburger-btn:active {
+    background-color: #f5f8fc;
+    border-color: var(--gx-blue);
+  }
+
+  .mobile-nav-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(2px);
+    z-index: 340;
+  }
+
+  .mobile-nav-backdrop.open {
+    display: block;
+  }
+
+  .mobile-nav-drawer {
+    position: fixed;
+    top: var(--vv-top, 0px);
+    left: 0;
+    width: min(148px, 46vw);
+    height: 100dvh;
+    height: var(--app-height, 100dvh);
+    padding: calc(14px + var(--mobile-top-guard)) 14px calc(16px + var(--safe-bottom));
+    background-color: #ffffff;
+    border-right: 1px solid var(--border-light);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    transform: translateX(-105%);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 350;
+  }
+
+  .mobile-nav-drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-nav-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #777;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .drawer-nav-btn:hover {
+    background-color: #fafafa;
+    color: var(--gx-blue);
+  }
+
+  .drawer-nav-btn.active {
+    color: var(--gx-blue);
+    border-color: var(--gx-blue);
+    background-color: #f7fbff;
+  }
+
+  .drawer-nav-btn.danger {
+    margin-top: auto;
+    color: #d32f2f;
+  }
+
+  .drawer-nav-btn.danger:hover {
+    background-color: #fff5f5;
+    border-color: #ffcdd2;
   }
 
   .tab-content {
@@ -134,7 +435,7 @@
   #app-container { display: flex; height: 100%; width: 100%; min-height: 0; position: relative; }
 
   .sidebar {
-    width: 320px; background: #fff; border-right: 1px solid var(--border-light);
+    width: 360px; background: #fff; border-right: 1px solid var(--border-light);
     display: flex; flex-direction: column; transition: transform 0.3s ease;
   }
 
@@ -146,8 +447,8 @@
   .user-list { flex: 1; overflow-y: auto; background-color: #ffffff; }
 
   .user-item {
-    padding: 18px 20px; border-bottom: 1px solid var(--border-light); cursor: pointer; font-size: 15px;
-    color: var(--text-dark); display: flex; align-items: center; transition: all 0.2s;
+    padding: 16px 18px; border-bottom: 1px solid var(--border-light); cursor: pointer; font-size: 15px;
+    color: var(--text-dark); display: flex; align-items: flex-start; gap: 8px; transition: all 0.2s;
   }
 
   .user-item:hover, .user-item.active {
@@ -159,35 +460,298 @@
   .user-item.state-completed { background-color: #ffffff; border-left: 3px solid var(--gx-green); }
   .user-item.state-completed.active { background-color: #fafafa; }
 
+  .user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; }
 
-  .user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold;}
-
-
-  .count-badges { display: flex; gap: 6px; margin-left: 8px; align-items: center; }
-
+  .count-badges { display: flex; gap: 6px; margin-left: 4px; align-items: center; flex-shrink: 0; }
 
   .badge {
     display: flex; align-items: center; justify-content: center; font-size: 12px;
     font-weight: bold; padding: 3px 8px; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
   }
 
-
   .badge-client { background-color: #dcf8c6; color: #2b5a10; }
   .badge-ai { background-color: #e3f2fd; color: #0d47a1; }
- 
   .badge-urgent { background-color: #ffebee; color: #c62828; border: 1px solid #ef9a9a; animation: pulse 2s infinite; }
- 
-  .badge-label { background-color: #e0e0e0; color: #333; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-top: 4px; display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px; font-weight: normal;}
+  .badge-label {
+    background-color: #f4f6f8;
+    border: 1px solid var(--border-light);
+    color: #444;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    line-height: 1.4;
+    font-weight: normal;
+  }
+  .badge-label.tag-name {
+    background-color: #f4f9ff;
+    border-color: #cfe2f5;
+    color: var(--gx-blue);
+  }
+  .badge-label.tag-ref {
+    background-color: #f7f4fc;
+    border-color: #dfd3f2;
+    color: var(--gx-purple);
+  }
 
+   
+  #view-admin .chat-header {
+    padding: 12px 18px;
+    min-height: 62px;
+    gap: 10px;
+    justify-content: space-between;
+  }
+
+  .admin-header-top {
+    display: contents;
+  }
+
+  #view-admin #chat-title {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-tag-inputs-wrap {
+    order: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 336px;
+    max-width: 48%;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  #admin-search-toggle-btn {
+    order: 3;
+  }
+
+  .admin-tag-field {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid #e5e8ec;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .admin-tag-field:focus-within {
+    border-color: var(--gx-blue);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(58, 124, 184, 0.08);
+  }
+
+  .admin-tag-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #7b848f;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+    padding-right: 6px;
+    border-right: 1px solid #e6e9ed;
+    line-height: 1.2;
+  }
+
+  .admin-tag-input {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-dark);
+    outline: none;
+    padding: 0;
+  }
+
+  .admin-tag-input::placeholder {
+    color: #b2b8c0;
+    font-size: 13px;
+  }
+
+  @media (max-width: 768px) {
+    #view-admin .chat-header {
+      padding: 0;
+      min-height: 0;
+      gap: 0;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .admin-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: calc(10px + var(--mobile-top-guard)) 12px 10px 16px;
+      min-height: calc(58px + var(--mobile-top-guard));
+      box-sizing: border-box;
+    }
+    #view-admin #chat-title {
+      order: 1;
+      flex: 1;
+      min-width: 0;
+    }
+    #admin-search-toggle-btn {
+      order: 2;
+      flex-shrink: 0;
+    }
+    .admin-tag-inputs-wrap {
+      order: 2;
+      width: 100%;
+      max-width: 100%;
+      padding: 8px 12px 10px;
+      gap: 8px;
+      border-top: 1px solid #f0f2f5;
+      background-color: #fafbfc;
+      box-sizing: border-box;
+    }
+    .admin-tag-field {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 38px;
+      padding: 0 10px;
+      background-color: #ffffff;
+      border-color: #e4e8ec;
+    }
+    .admin-tag-input {
+      font-size: 16px;
+    }
+    body.keyboard-open.has-mobile-nav #view-admin .admin-header-top {
+      padding-top: 6px;
+      padding-bottom: 6px;
+      min-height: 48px;
+    }
+    body.keyboard-open #view-admin .admin-tag-inputs-wrap {
+      padding: 6px 12px 8px;
+    }
+  }
+
+   
+  .header-icon-btn {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 10px;
+    border: 1px solid #e5e8ec;
+    background-color: #ffffff;
+    color: #666;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .header-icon-btn:hover,
+  .header-icon-btn.active {
+    border-color: var(--gx-blue);
+    color: var(--gx-blue);
+    background-color: #f7fbff;
+  }
+
+  .chat-search-bar {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 9;
+  }
+  .chat-search-bar.open {
+    display: flex;
+  }
+  .chat-search-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background-color: #fafafa;
+    font-size: 16px;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .chat-search-input:focus {
+    background-color: #ffffff;
+    border-color: var(--gx-blue);
+  }
+  .chat-search-count {
+    font-size: 12px;
+    color: #888;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding: 0 4px;
+    flex-shrink: 0;
+  }
+  .chat-search-nav-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    background-color: #ffffff;
+    color: #555;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+  .chat-search-nav-btn:hover:not(:disabled) {
+    border-color: var(--gx-blue);
+    color: var(--gx-blue);
+    background-color: #f7fbff;
+  }
+  .chat-search-nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  mark.chat-search-mark {
+    background-color: rgba(233, 213, 61, 0.42);
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .msg-bubble.search-match-active {
+    box-shadow: 0 0 0 2px var(--gx-yellow);
+  }
+  .msg-bubble.search-match-active mark.chat-search-mark {
+    background-color: var(--gx-yellow);
+  }
 
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
 
-
   .badge svg { width: 14px; height: 14px; margin-right: 4px; fill: currentColor; }
 
-
   .chat-area { flex: 1; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--chat-bg); position: relative; }
-
 
   .chat-header {
     background-color: #ffffff; color: var(--text-dark); padding: 15px 20px 15px 45px; text-align: left;
@@ -257,13 +821,13 @@
   .msg-ai { border: 1px solid var(--bot-msg-border); color: var(--text-dark); border-bottom-right-radius: 4px; }
   .msg-admin { border: 1px solid var(--admin-msg-border); color: var(--text-dark); border-bottom-right-radius: 4px; }
   .msg-warroom { border: 1px solid var(--warroom-msg-border); color: var(--text-dark); border-bottom-left-radius: 4px; }
- 
+
   .msg-pending { opacity: 0.8; animation: breathe 1.5s infinite ease-in-out; }
   @keyframes breathe { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
 
   .chat-input-area {
     display: flex; flex-shrink: 0; width: 100%; box-sizing: border-box;
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 12px calc(10px + var(--mobile-bottom-guard));
     background: #fff; border-top: 1px solid var(--border-light);
     align-items: center; flex-wrap: wrap; gap: 8px 6px;
   }
@@ -295,33 +859,181 @@
   .send-btn svg { width: 18px; height: 18px; fill: none; stroke: var(--gx-blue); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: all 0.3s; }
 
   .file-preview-area {
-    display: none; padding: 8px 15px; background: #e8f5e9; font-size: 13px; color: #2b5a10;
-    border-top: 1px solid #ddd;
+    display: none;
+    padding: 10px 14px;
+    background: #fafafa;
+    border-top: 1px solid var(--border-light);
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
   }
- 
+
+  .file-preview-area.active {
+    display: flex;
+  }
+
+  .pending-preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .pending-preview-summary {
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .pending-preview-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .pending-mini-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    background-color: #ffffff;
+    color: var(--gx-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.2s ease;
+  }
+
+  .pending-mini-btn:hover {
+    border-color: var(--gx-blue);
+    background-color: #f4f9ff;
+  }
+
+  .pending-mini-btn.danger {
+    color: #d32f2f;
+  }
+
+  .pending-mini-btn.danger:hover {
+    border-color: #ffcdd2;
+    background-color: #fff5f5;
+  }
+
+  .pending-media-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-height: 168px;
+    overflow-y: auto;
+    width: 100%;
+  }
+
+  .pending-media-card {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    background-color: #ffffff;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pending-media-card.wide-card {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    min-height: 54px;
+    padding: 8px 68px 8px 10px;
+    justify-content: flex-start;
+  }
+
+  .pending-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+    display: block;
+  }
+
+  .pending-slot-badge {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--text-dark);
+    font-size: 10px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  .pending-slot-btn {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background-color: rgba(45, 45, 45, 0.75);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease;
+  }
+
+  .pending-slot-btn:hover {
+    background-color: var(--gx-blue);
+  }
+
+  .pending-slot-btn.del {
+    top: 4px;
+    right: 4px;
+  }
+
+  .pending-slot-btn.del:hover {
+    background-color: #d32f2f;
+  }
+
+  .pending-slot-btn.replace {
+    bottom: 4px;
+    right: 4px;
+  }
+
+  .pending-file-label {
+    font-size: 12px;
+    color: var(--text-dark);
+    line-height: 1.35;
+    padding: 6px;
+    text-align: center;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   .inline-error-msg {
     text-align: center;
     color: #d32f2f;
     font-size: 12px;
     margin: 10px 0;
     font-weight: bold;
-  }
-
-
-  .pending-thumb-box {
-    margin-top: 8px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .pending-thumb-img {
-    width: 56px;
-    height: 56px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid var(--border-light);
-    cursor: zoom-in;
   }
 
   .chat-media-wrap {
@@ -347,6 +1059,29 @@
 
   .chat-media-img:hover {
     opacity: 0.9;
+  }
+
+  .chat-sticker-img {
+    display: block;
+    max-width: 132px;
+    max-height: 132px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
+
+  .sticker-caption-note {
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    background-color: #fafafa;
+    color: #555;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   .chat-media-video {
@@ -572,13 +1307,121 @@
     color: #ffffff;
   }
 
+   
+  .gx-toast {
+    position: fixed;
+    bottom: calc(24px + var(--safe-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background-color: #2d2d2d;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 9000;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .gx-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
   @media (max-width: 768px) {
+    #tab-navbar {
+      display: none !important;
+    }
+    body.has-mobile-nav .mobile-hamburger-btn {
+      display: flex;
+    }
+    body.has-mobile-nav .sidebar-header {
+      padding-top: calc(14px + var(--mobile-top-guard));
+      padding-bottom: 12px;
+      padding-left: 64px;
+      padding-right: 64px;
+      min-height: calc(64px + var(--mobile-top-guard));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.35;
+    }
+    body.has-mobile-nav .chat-header {
+      padding-top: calc(14px + var(--mobile-top-guard));
+      padding-bottom: 12px;
+      padding-left: 64px;
+      padding-right: 16px;
+      min-height: calc(64px + var(--mobile-top-guard));
+      line-height: 1.35;
+      flex-wrap: wrap;
+    }
+    body.has-mobile-nav #view-admin .chat-header {
+      padding-left: 104px;
+    }
+    body.has-mobile-nav #view-admin .back-btn {
+      top: calc(12px + var(--mobile-top-guard));
+      left: 60px;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body:not(.has-mobile-nav) .chat-header {
+      padding-top: calc(14px + var(--mobile-top-guard));
+      padding-bottom: 12px;
+      padding-left: 16px;
+      padding-right: 72px;
+      min-height: calc(64px + var(--mobile-top-guard));
+      line-height: 1.35;
+    }
+    body:not(.has-mobile-nav) .logout-header-btn {
+      top: calc(16px + var(--mobile-top-guard));
+    }
+    #chat-title, #client-chat-title, #warroom-chat-title {
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      font-size: clamp(0.95rem, 4.2vw, 1.08rem);
+    }
     .sidebar { width: 100%; position: absolute; z-index: 20; height: 100%; }
     .sidebar.hidden { transform: translateX(-100%); }
     .chat-area { width: 100%; height: 100%; }
-    .back-btn { display: block; }
+    .back-btn { display: inline-flex; align-items: center; justify-content: center; }
     .chat-messages { padding: 14px 12px; gap: 12px; }
-    .msg-bubble { max-width: 82%; padding: 10px 14px; }
+    .msg-bubble { max-width: 84%; padding: 10px 14px; font-size: clamp(0.9rem, 3.8vw, 1rem); overflow-wrap: break-word; word-break: break-word; }
+    .user-item { padding: 14px 16px; gap: 10px; }
+    .user-name { font-size: clamp(0.9rem, 3.8vw, 1rem); }
+
+     
+    body.keyboard-open.has-mobile-nav .chat-header,
+    body.keyboard-open.has-mobile-nav .sidebar-header,
+    body.keyboard-open:not(.has-mobile-nav) .chat-header {
+      padding-top: 8px;
+      padding-bottom: 8px;
+      min-height: 52px;
+    }
+    body.keyboard-open .mobile-hamburger-btn {
+      top: calc(4px + var(--vv-top, 0px));
+    }
+    body.keyboard-open.has-mobile-nav #view-admin .back-btn {
+      top: 6px;
+    }
+    body.keyboard-open .chat-messages {
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    body.keyboard-open .chat-input-area {
+      padding: 6px 10px;
+      gap: 4px 6px;
+    }
+    body.keyboard-open .chat-input {
+      height: 42px;
+      padding: 8px 12px;
+    }
   }
 
   @media (max-height: 540px) {
@@ -599,31 +1442,91 @@
 <div id="login-overlay">
   <div class="login-box">
     <h2 id="login-title"></h2>
-    <p>請輸入您的資訊以登入或開始對話</p>
-    <input type="text" id="login-name" placeholder="您的稱呼 (如：王小明)">
-    <input type="email" id="login-email" placeholder="您的 Email">
-    <button id="login-btn" onclick="performLogin()">進入系統</button>
+    <p>請填寫稱呼與電子信箱以進入系統。</p>
+    <input type="text" id="login-name" aria-label="稱呼" placeholder="請輸入您的稱呼">
+    <input type="email" id="login-email" aria-label="信箱" placeholder="請填寫可收件之電子信箱">
+    <button id="login-btn" onclick="performLogin()" title="登入系統" aria-label="登入系統">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
     <div id="login-msg"></div>
   </div>
 </div>
 
 
+<button id="mobile-hamburger-btn" class="mobile-hamburger-btn" onclick="toggleMobileNav(true)" title="開啟選單" aria-label="開啟選單">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+</button>
+
+<div id="mobile-nav-backdrop" class="mobile-nav-backdrop" onclick="toggleMobileNav(false)"></div>
+
+<nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="行動導覽選單">
+  <button class="drawer-nav-btn" onclick="toggleMobileNav(false)" title="收合選單" aria-label="收合選單">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    <span>收合</span>
+  </button>
+  <button id="drawer-btn-admin" class="drawer-nav-btn active" onclick="switchTab('admin')" title="訊息" aria-label="訊息">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    <span>訊息</span>
+  </button>
+  <button id="drawer-btn-client" class="drawer-nav-btn" onclick="switchTab('client')" title="測試" aria-label="測試">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+    <span>測試</span>
+  </button>
+  <button id="drawer-btn-warroom" class="drawer-nav-btn" onclick="switchTab('warroom')" title="戰情" aria-label="戰情">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    <span>戰情</span>
+  </button>
+  <div class="drawer-switch-row" aria-label="AI對話上線開關">
+    <button type="button" role="switch" aria-checked="true" id="drawer-sw-client" class="ai-switch-btn is-on" onclick="toggleAiChatSwitch('client', event)" title="客戶AI對話：已開啟（點擊切換）" aria-label="開關與客戶對話">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span class="gx-pill-track"><span class="gx-pill-thumb"></span></span>
+    </button>
+    <button type="button" role="switch" aria-checked="true" id="drawer-sw-boss" class="ai-switch-btn is-on" onclick="toggleAiChatSwitch('boss', event)" title="老闆AI對話：已開啟（點擊切換）" aria-label="開關與老闆對話">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"></path><line x1="5" y1="20" x2="19" y2="20"></line></svg>
+      <span class="gx-pill-track"><span class="gx-pill-thumb"></span></span>
+    </button>
+    <button type="button" role="switch" aria-checked="true" id="drawer-sw-assistant" class="ai-switch-btn is-on" onclick="toggleAiChatSwitch('assistant', event)" title="秘書AI對話：已開啟（點擊切換）" aria-label="開關與秘書對話">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+      <span class="gx-pill-track"><span class="gx-pill-thumb"></span></span>
+    </button>
+  </div>
+  <button id="drawer-btn-logout" class="drawer-nav-btn danger" onclick="logout()" title="登出" aria-label="登出">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+    <span>登出</span>
+  </button>
+</nav>
+
+
 <div id="tab-navbar">
-  <button id="btn-admin" class="tab-btn active" onclick="switchTab('admin')">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-    監控
+  <button id="btn-admin" class="tab-btn active" onclick="switchTab('admin')" title="訊息" aria-label="訊息">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    <span>訊息</span>
   </button>
-  <button id="btn-client" class="tab-btn" onclick="switchTab('client')">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-    測試
+  <button id="btn-client" class="tab-btn" onclick="switchTab('client')" title="測試" aria-label="測試">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+    <span>測試</span>
   </button>
-  <button id="btn-warroom" class="tab-btn" onclick="switchTab('warroom')">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-    戰情
+  <button id="btn-warroom" class="tab-btn" onclick="switchTab('warroom')" title="戰情" aria-label="戰情">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    <span>戰情</span>
   </button>
-  <button id="btn-logout" class="tab-btn" onclick="logout()" style="flex: 0.6; color: #d32f2f;">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-    
+  <div class="ai-switch-bar" aria-label="AI對話上線開關">
+    <button type="button" role="switch" aria-checked="true" id="sw-client" class="ai-switch-btn is-on" onclick="toggleAiChatSwitch('client', event)" title="客戶AI對話：已開啟（點擊切換）" aria-label="開關與客戶對話">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span class="gx-pill-track"><span class="gx-pill-thumb"></span></span>
+    </button>
+    <button type="button" role="switch" aria-checked="true" id="sw-boss" class="ai-switch-btn is-on" onclick="toggleAiChatSwitch('boss', event)" title="老闆AI對話：已開啟（點擊切換）" aria-label="開關與老闆對話">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"></path><line x1="5" y1="20" x2="19" y2="20"></line></svg>
+      <span class="gx-pill-track"><span class="gx-pill-thumb"></span></span>
+    </button>
+    <button type="button" role="switch" aria-checked="true" id="sw-assistant" class="ai-switch-btn is-on" onclick="toggleAiChatSwitch('assistant', event)" title="秘書AI對話：已開啟（點擊切換）" aria-label="開關與秘書對話">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+      <span class="gx-pill-track"><span class="gx-pill-thumb"></span></span>
+    </button>
+  </div>
+  <button id="btn-logout" class="tab-btn" onclick="logout()" style="flex: 0.7; color: #d32f2f;" title="登出" aria-label="登出">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+    <span>登出</span>
   </button>
 </div>
 
@@ -640,8 +1543,37 @@
 
     <div class="chat-area">
       <div class="chat-header">
-        <span class="back-btn" onclick="backToList()">&#8249;</span>
-        <span id="chat-title">請選擇左側客戶</span>
+        <div class="admin-header-top">
+          <span class="back-btn" onclick="backToList()">‹</span>
+          <span id="chat-title">請選擇左側客戶</span>
+          <button type="button" id="admin-search-toggle-btn" class="header-icon-btn" onclick="toggleAdminChatSearch()" title="搜尋對話訊息" aria-label="搜尋對話訊息">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+        </div>
+        <div id="admin-tag-inputs-wrap" class="admin-tag-inputs-wrap" style="display: none;">
+          <label class="admin-tag-field" for="admin-tag-name-input">
+            <span class="admin-tag-label">姓名</span>
+            <input type="text" id="admin-tag-name-input" class="admin-tag-input" placeholder="請輸入姓名。" onchange="saveAdminUserProfileTags()" onkeydown="handleAdminTagInputKey(event, this)">
+          </label>
+          <label class="admin-tag-field" for="admin-tag-ref-input">
+            <span class="admin-tag-label">轉介</span>
+            <input type="text" id="admin-tag-ref-input" class="admin-tag-input" placeholder="請輸入轉介人。" onchange="saveAdminUserProfileTags()" onkeydown="handleAdminTagInputKey(event, this)">
+          </label>
+        </div>
+      </div>
+
+      <div id="admin-chat-search-bar" class="chat-search-bar">
+        <input type="search" id="admin-chat-search-input" class="chat-search-input" placeholder="請輸入關鍵字並按 Enter 搜尋對話訊息。" oninput="runAdminChatSearch(true)" onkeydown="handleAdminChatSearchKey(event)">
+        <span id="admin-chat-search-count" class="chat-search-count">0 / 0</span>
+        <button type="button" id="admin-search-prev-btn" class="chat-search-nav-btn" onclick="stepAdminChatSearch(-1)" disabled title="上一則符合訊息" aria-label="上一則符合訊息">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        </button>
+        <button type="button" id="admin-search-next-btn" class="chat-search-nav-btn" onclick="stepAdminChatSearch(1)" disabled title="下一則符合訊息" aria-label="下一則符合訊息">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <button type="button" class="chat-search-nav-btn" onclick="toggleAdminChatSearch(false)" title="關閉搜尋" aria-label="關閉搜尋">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
      
       <div id="chat-messages" class="chat-messages">
@@ -651,20 +1583,17 @@
       </div>
 
 
-      <div id="admin-file-preview" class="file-preview-area">
-        📎 準備上傳檔案：<span class="file-name-display" style="font-weight: bold;"></span>
-        <span onclick="clearSelectedFile()" style="margin-left: 15px; cursor: pointer; color: #d32f2f;">✖ 移除</span>
-      </div>
+      <div id="admin-file-preview" class="file-preview-area"></div>
 
 
       <div class="chat-input-area">
-        <button class="icon-btn" onclick="document.getElementById('global-file-upload').click()" title="多媒體">
+        <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*')" title="批量或分次上傳圖片與影音" aria-label="批量或分次上傳圖片與影音">
           <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
         </button>
-        <button class="icon-btn" onclick="document.getElementById('global-file-upload').click()" title="文件">
+        <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip')" title="批量或分次上傳檔案" aria-label="批量或分次上傳檔案">
           <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
         </button>
-        <button id="mic-btn" class="icon-btn" onclick="toggleVoiceRecording(this)" title="語音">
+        <button id="mic-btn" class="icon-btn" onclick="toggleVoiceRecording(this)" title="語音" aria-label="語音">
           <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
         </button>
 
@@ -694,20 +1623,17 @@
     </div>
 
 
-    <div id="client-file-preview" class="file-preview-area">
-      📎 準備上傳檔案：<span class="file-name-display" style="font-weight: bold;"></span>
-      <span onclick="clearSelectedFile()" style="margin-left: 15px; cursor: pointer; color: #d32f2f;">✖ 移除</span>
-    </div>
+    <div id="client-file-preview" class="file-preview-area"></div>
 
 
     <div class="chat-input-area">
-      <button class="icon-btn" onclick="document.getElementById('global-file-upload').click()" title="多媒體">
+      <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*')" title="批量或分次上傳圖片與影音" aria-label="批量或分次上傳圖片與影音">
         <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
       </button>
-      <button class="icon-btn" onclick="document.getElementById('global-file-upload').click()" title="文件">
+      <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip')" title="批量或分次上傳檔案" aria-label="批量或分次上傳檔案">
         <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
       </button>
-      <button class="icon-btn" onclick="toggleVoiceRecording(this)" title="語音">
+      <button class="icon-btn" onclick="toggleVoiceRecording(this)" title="語音" aria-label="語音">
         <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
       </button>
 
@@ -735,20 +1661,17 @@
     </div>
 
 
-    <div id="warroom-file-preview" class="file-preview-area">
-      📎 準備上傳檔案：<span class="file-name-display" style="font-weight: bold;"></span>
-      <span onclick="clearSelectedFile()" style="margin-left: 15px; cursor: pointer; color: #d32f2f;">✖ 移除</span>
-    </div>
+    <div id="warroom-file-preview" class="file-preview-area"></div>
 
 
     <div class="chat-input-area">
-      <button class="icon-btn" onclick="document.getElementById('global-file-upload').click()" title="多媒體">
+      <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*')" title="批量或分次上傳圖片與影音" aria-label="批量或分次上傳圖片與影音">
         <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
       </button>
-      <button class="icon-btn" onclick="document.getElementById('global-file-upload').click()" title="文件">
+      <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip')" title="批量或分次上傳檔案" aria-label="批量或分次上傳檔案">
         <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
       </button>
-      <button class="icon-btn" onclick="document.getElementById('global-file-upload').click()" title="語音">
+      <button class="icon-btn" onclick="toggleVoiceRecording(this)" title="語音" aria-label="語音">
         <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
       </button>
 
@@ -763,6 +1686,8 @@
 </div>
 
 
+<div id="gx-toast" class="gx-toast" role="status" aria-live="polite"></div>
+
 <div id="media-lightbox" class="media-lightbox" onclick="closeMediaLightbox()">
   <button type="button" class="lightbox-close-btn" onclick="closeMediaLightbox()" aria-label="關閉預覽">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -773,7 +1698,8 @@
   <img id="lightbox-img" src="" alt="放大預覽">
 </div>
 
-<input type="file" id="global-file-upload" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt" style="display: none;" onchange="handleFileUpload(event)">
+<input type="file" id="global-file-upload" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" style="display: none;" onchange="handleFileUpload(event)">
+<input type="file" id="global-file-replace" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" style="display: none;" onchange="handleReplaceFileUpload(event)">
 
 
 <script>
@@ -820,10 +1746,12 @@
 
   // 全局變數
   let systemBotName = "智能客服";
-  let pendingFileObj = null;
+  let pendingFileObjs = [];
+  let pendingReplaceIndex = -1;
   let lastClientDate = "";
   let lastAdminDate = "";
   let lastWarRoomDate = "";
+  let toastTimer = null;
 
 
   
@@ -833,11 +1761,30 @@
   let warroomThinkingTimer = null;
 
 
+  function showGxToast(msg) {
+    const el = document.getElementById('gx-toast');
+    if (!el) return;
+    el.innerText = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+
+  function escapeHtmlText(str) {
+    return String(str || '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"');
+  }
+
+
   function displayErrorInChat(containerId, errorMsg) {
     const msgContainer = document.getElementById(containerId);
     const errDiv = document.createElement('div');
     errDiv.className = 'inline-error-msg';
-    errDiv.innerHTML = `⚠️ ${errorMsg}`;
+    errDiv.innerText = errorMsg;
     msgContainer.appendChild(errDiv);
     msgContainer.scrollTop = msgContainer.scrollHeight;
   }
@@ -849,10 +1796,9 @@
     localStorage.removeItem('growthx_user_role');
    
     if (pollingInterval) {
-        clearInterval(pollingInterval);
-        pollingInterval = null;
+      clearInterval(pollingInterval);
+      pollingInterval = null;
     }
-
 
     currentUserEmail = "";
     currentUserName = "";
@@ -862,54 +1808,159 @@
     localChatCache = {};
     localUserCache = [];
 
-
     document.getElementById('login-msg').innerText = "";
     document.getElementById('login-name').value = "";
     document.getElementById('login-email').value = "";
     document.getElementById('login-overlay').style.display = 'flex';
-   
+
+    document.body.classList.remove('has-mobile-nav');
+    toggleMobileNav(false);
     document.getElementById('tab-navbar').style.display = 'none';
     document.querySelectorAll('.tab-content').forEach(view => view.classList.remove('active-tab'));
   }
 
 
+  function toggleMobileNav(forceOpen) {
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const backdrop = document.getElementById('mobile-nav-backdrop');
+    if (!drawer || !backdrop) return;
+    const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', shouldOpen);
+    backdrop.classList.toggle('open', shouldOpen);
+  }
+
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.drawer-nav-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(view => view.classList.remove('active-tab'));
+
+    const desktopBtn = document.getElementById('btn-' + tabId);
+    if (desktopBtn) desktopBtn.classList.add('active');
+
+    const drawerBtn = document.getElementById('drawer-btn-' + tabId);
+    if (drawerBtn) drawerBtn.classList.add('active');
+
+    const targetView = document.getElementById('view-' + tabId);
+    if (targetView) targetView.classList.add('active-tab');
+
+    toggleMobileNav(false);
+    syncAppViewport();
+  }
+
+
+  let aiChatSwitches = { client: true, boss: true, assistant: true };
+  let isSavingAiSwitches = false;
+
+
+  function applyAiChatSwitchesUI(switchesObj) {
+    if (!switchesObj || typeof switchesObj !== 'object') return;
+    aiChatSwitches = {
+      client: switchesObj.client !== false,
+      boss: switchesObj.boss !== false,
+      assistant: switchesObj.assistant !== false
+    };
+    const metaMap = {
+      client: { label: '客戶AI對話', desktopId: 'sw-client', drawerId: 'drawer-sw-client' },
+      boss: { label: '老闆AI對話', desktopId: 'sw-boss', drawerId: 'drawer-sw-boss' },
+      assistant: { label: '秘書AI對話', desktopId: 'sw-assistant', drawerId: 'drawer-sw-assistant' }
+    };
+    Object.keys(metaMap).forEach(key => {
+      const isOn = aiChatSwitches[key];
+      const info = metaMap[key];
+      const titleText = `${info.label}：${isOn ? '已開啟（點擊關閉）' : '已關閉，僅接收紀錄（點擊開啟）'}`;
+      [info.desktopId, info.drawerId].forEach(elId => {
+        const btn = document.getElementById(elId);
+        if (!btn) return;
+        btn.classList.toggle('is-on', isOn);
+        btn.classList.toggle('is-off', !isOn);
+        btn.setAttribute('aria-checked', isOn ? 'true' : 'false');
+        btn.title = titleText;
+      });
+    });
+  }
+
+
+  function toggleAiChatSwitch(targetKey, event) {
+    if (event) event.stopPropagation();
+    if (!['client', 'boss', 'assistant'].includes(targetKey)) return;
+
+    const prevSwitches = { ...aiChatSwitches };
+    const nextVal = !aiChatSwitches[targetKey];
+    const nextSwitches = { ...aiChatSwitches, [targetKey]: nextVal };
+    const nameMap = { client: '客戶', boss: '老闆', assistant: '秘書' };
+
+    applyAiChatSwitchesUI(nextSwitches);
+    showGxToast(
+      nextVal
+        ? `已開啟與${nameMap[targetKey]}對話，AI 已上線`
+        : `已關閉與${nameMap[targetKey]}對話（僅接收並紀錄訊息）`
+    );
+
+    isSavingAiSwitches = true;
+    requestBackend({
+      action: 'set_ai_chat_switches',
+      switches: nextSwitches
+    })
+      .then(res => {
+        isSavingAiSwitches = false;
+        if (res && res.switches) {
+          applyAiChatSwitchesUI(res.switches);
+        }
+      })
+      .catch(err => {
+        isSavingAiSwitches = false;
+        applyAiChatSwitchesUI(prevSwitches);
+        showGxToast('開關狀態同步異常，已還原設定');
+        console.error('切換 AI 對話開關失敗:', err);
+      });
+  }
+
+
   window.onload = function() {
+    syncAppViewport();
     requestBackend({ action: 'get_sys_config' })
     .then(data => {
-        if (data && data.botName) {
-            systemBotName = data.botName;
-            document.title = systemBotName + " 企業助理與戰略系統";
-            document.getElementById('login-title').innerText = systemBotName + "";
-            document.getElementById('client-chat-title').innerText = systemBotName;
-        }
+      if (data && data.botName) {
+        systemBotName = data.botName;
+        document.title = systemBotName + " 企業助理與戰略系統";
+        document.getElementById('login-title').innerText = systemBotName;
+        document.getElementById('client-chat-title').innerText = systemBotName;
+      }
+      if (data && data.aiSwitches) {
+        applyAiChatSwitchesUI(data.aiSwitches);
+      }
     })
     .catch(err => console.error("系統參數載入失敗", err));
-
 
     const savedEmail = localStorage.getItem('growthx_user_email');
     const savedName = localStorage.getItem('growthx_user_name');
     const savedRole = localStorage.getItem('growthx_user_role');
 
-
     if (savedEmail && savedName && savedRole) {
-          currentUserEmail = savedEmail;
-          currentUserName = savedName;
-          currentUserRole = savedRole;
-          document.getElementById('login-overlay').style.display = 'none';
+      currentUserEmail = savedEmail;
+      currentUserName = savedName;
+      currentUserRole = savedRole;
+      document.getElementById('login-overlay').style.display = 'none';
 
-          if(currentUserRole === 'boss') {
-            document.getElementById('tab-navbar').style.display = 'flex';
-            switchTab('admin');
-            fetchDataBundle(false);
-            loadWarRoomHistory();
-            pollingInterval = setInterval(() => { fetchDataBundle(true); }, 5000);
-          } else {
-          document.getElementById('tab-navbar').style.display = 'none';
-          document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-tab'));
-          document.getElementById('view-client').classList.add('active-tab');
-          document.getElementById('client-chat-title').innerText = systemBotName;
-          loadClientHistory(currentUserEmail);
-        }
+      if (currentUserRole === 'boss' || currentUserRole === 'assistant') {
+        document.body.classList.add('has-mobile-nav');
+        document.getElementById('tab-navbar').style.display = 'flex';
+        document.getElementById('warroom-chat-title').innerText = currentUserRole === 'assistant'
+          ? '助理戰情室 - 麥肯錫高階戰略顧問'
+          : '老闆戰情室 - 麥肯錫高階戰略顧問';
+        switchTab('admin');
+        fetchDataBundle(false);
+        loadWarRoomHistory();
+        pollingInterval = setInterval(() => { fetchDataBundle(true); }, 5000);
+      } else {
+        document.body.classList.remove('has-mobile-nav');
+        document.getElementById('tab-navbar').style.display = 'none';
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-tab'));
+        document.getElementById('view-client').classList.add('active-tab');
+        document.getElementById('client-chat-title').innerText = systemBotName;
+        loadClientHistory(currentUserEmail);
+      }
     }
   };
 
@@ -929,9 +1980,9 @@
    
     const timeMatch = rawText.match(/\[(\d{4}-\d{2}-\d{2})\s(\d{2}:\d{2}):\d{2}\]/);
     if (timeMatch) {
-        msgDate = timeMatch[1];
-        msgTime = timeMatch[2];
-        cleanText = rawText.replace(/\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]/g, '');
+      msgDate = timeMatch[1];
+      msgTime = timeMatch[2];
+      cleanText = rawText.replace(/\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]/g, '');
     }
     return { date: msgDate, time: msgTime, text: cleanText };
   }
@@ -946,7 +1997,6 @@
                .replace(/\n/g, '<br>');
   }
 
-  let pendingFilePreviewUrl = "";
 
   function openMediaLightbox(src) {
     if (!src) return;
@@ -956,6 +2006,7 @@
     lightbox.classList.add('active');
   }
 
+
   function closeMediaLightbox() {
     const lightbox = document.getElementById('media-lightbox');
     const imgEl = document.getElementById('lightbox-img');
@@ -963,12 +2014,15 @@
     imgEl.src = '';
   }
 
+
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeMediaLightbox();
   });
 
+
   const voicePlaySvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
   const voicePauseSvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
+
 
   function formatAudioTime(sec) {
     if (!isFinite(sec) || sec < 0) return "0:00";
@@ -976,6 +2030,7 @@
     const s = Math.floor(sec % 60);
     return m + ":" + String(s).padStart(2, "0");
   }
+
 
   function toggleVoicePlay(btn) {
     const player = btn.closest('.voice-player');
@@ -1004,23 +2059,43 @@
     }
   }
 
+
+  function getEffectiveAudioDuration(audioEl) {
+    if (!audioEl) return 0;
+    const known = Number(audioEl.dataset.duration || 0);
+    if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+      if (known > 0 && Math.abs(audioEl.duration - known) <= 1.2) {
+        return known;
+      }
+      return audioEl.duration;
+    }
+    return isFinite(known) && known > 0 ? known : 0;
+  }
+
+
   function updateVoiceDuration(audioEl) {
     const player = audioEl.closest('.voice-player');
-    const durEl = player.querySelector('.voice-duration');
-    if (durEl && isFinite(audioEl.duration)) {
-      durEl.innerText = formatAudioTime(audioEl.duration);
+    const durEl = player ? player.querySelector('.voice-duration') : null;
+    const effectiveDur = getEffectiveAudioDuration(audioEl);
+    if (durEl && effectiveDur > 0) {
+      durEl.innerText = formatAudioTime(effectiveDur);
     }
   }
 
+
   function updateVoiceProgress(audioEl) {
     const player = audioEl.closest('.voice-player');
-    const fillEl = player.querySelector('.voice-progress-fill');
-    const curEl = player.querySelector('.voice-current');
-    if (curEl) curEl.innerText = formatAudioTime(audioEl.currentTime);
-    if (fillEl && isFinite(audioEl.duration) && audioEl.duration > 0) {
-      fillEl.style.width = ((audioEl.currentTime / audioEl.duration) * 100) + '%';
+    const fillEl = player ? player.querySelector('.voice-progress-fill') : null;
+    const curEl = player ? player.querySelector('.voice-current') : null;
+    const effectiveDur = getEffectiveAudioDuration(audioEl);
+    const displayCurrent = effectiveDur > 0 ? Math.min(audioEl.currentTime, effectiveDur) : audioEl.currentTime;
+    if (curEl) curEl.innerText = formatAudioTime(displayCurrent);
+    if (fillEl && effectiveDur > 0) {
+      const pct = Math.min(100, (audioEl.currentTime / effectiveDur) * 100);
+      fillEl.style.width = pct + '%';
     }
   }
+
 
   function resetVoicePlayer(audioEl) {
     const player = audioEl.closest('.voice-player');
@@ -1035,15 +2110,18 @@
     if (curEl) curEl.innerText = '0:00';
   }
 
+
   function seekVoiceAudio(event, trackEl) {
     const player = trackEl.closest('.voice-player');
     const audio = player.querySelector('audio');
-    if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return;
+    const effectiveDur = getEffectiveAudioDuration(audio);
+    if (!audio || effectiveDur <= 0) return;
     const rect = trackEl.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-    audio.currentTime = ratio * audio.duration;
+    audio.currentTime = ratio * effectiveDur;
     updateVoiceProgress(audio);
   }
+
 
   function handleVoiceError(audioEl) {
     const player = audioEl.closest('.voice-player');
@@ -1054,29 +2132,41 @@
     }
   }
 
-  function buildVoicePlayerHtml(audioSrc, fallbackUrl) {
-    const fallbackHtml = fallbackUrl
-      ? `<a href="${fallbackUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card" style="display:none;">↗ 開啟語音檔案</a>`
-      : "";
-    return `<div class="chat-media-wrap"><div class="voice-player"><audio preload="metadata" src="${audioSrc}" onloadedmetadata="updateVoiceDuration(this)" ontimeupdate="updateVoiceProgress(this)" onended="resetVoicePlayer(this)" onerror="handleVoiceError(this)"></audio><button type="button" class="voice-play-btn" onclick="toggleVoicePlay(this)" aria-label="播放或暫停">${voicePlaySvg}</button><div class="voice-track-wrap"><div class="voice-progress-bg" onclick="seekVoiceAudio(event, this)"><div class="voice-progress-fill"></div></div><div class="voice-time"><span class="voice-current">0:00</span><span class="voice-duration">0:00</span></div></div></div>${fallbackHtml}</div>`;
+
+  function extractVoiceDurationFromText(text) {
+    const m = String(text || '').match(/voice_\d+_(\d+)s\./i);
+    return m && m[1] ? (parseInt(m[1], 10) || 0) : 0;
   }
+
+
+  function buildVoicePlayerHtml(audioSrc, fallbackUrl, knownDurationSec) {
+    const sec = Number(knownDurationSec) || 0;
+    const initialDurText = sec > 0 ? formatAudioTime(sec) : '0:00';
+    const fallbackHtml = fallbackUrl
+      ? `<a href="${fallbackUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card" style="display:none;">開啟語音檔案</a>`
+      : "";
+    return `<div class="chat-media-wrap"><div class="voice-player"><audio preload="metadata" data-duration="${sec}" src="${audioSrc}" onloadedmetadata="updateVoiceDuration(this)" ondurationchange="updateVoiceDuration(this)" ontimeupdate="updateVoiceProgress(this)" onended="resetVoicePlayer(this)" onerror="handleVoiceError(this)"></audio><button type="button" class="voice-play-btn" onclick="toggleVoicePlay(this)" aria-label="播放或暫停">${voicePlaySvg}</button><div class="voice-track-wrap"><div class="voice-progress-bg" onclick="seekVoiceAudio(event, this)"><div class="voice-progress-fill"></div></div><div class="voice-time"><span class="voice-current">0:00</span><span class="voice-duration">${initialDurText}</span></div></div></div>${fallbackHtml}</div>`;
+  }
+
 
   function buildLocalFilePreviewHtml(fileObj, previewUrl) {
     if (!fileObj) return "";
     const mime = fileObj.mimeType || "";
     const name = fileObj.fileName || "未命名檔案";
-    const safeName = name.replace(/</g, "<").replace(/>/g, ">");
+    const safeName = escapeHtmlText(name);
     if (mime.startsWith("image/") && previewUrl) {
       return `<div class="chat-media-wrap"><img src="${previewUrl}" alt="${safeName}" class="chat-media-img" onclick="openMediaLightbox(this.src)"></div>`;
     }
     if (mime.startsWith("video/") && previewUrl) {
       return `<div class="chat-media-wrap"><video src="${previewUrl}" controls class="chat-media-video"></video></div>`;
     }
-    if ((mime.startsWith("audio/") || /\.(mp3|wav|m4a|ogg|aac)$/i.test(name)) && previewUrl) {
-      return buildVoicePlayerHtml(previewUrl, "");
+    if ((mime.startsWith("audio/") || /\.(mp3|wav|m4a|ogg|aac|webm)$/i.test(name)) && previewUrl) {
+      const durSec = Number(fileObj.durationSec) || extractVoiceDurationFromText(name);
+      return buildVoicePlayerHtml(previewUrl, "", durSec);
     }
-    return `<div class="chat-media-wrap"><span class="chat-file-card">📎 ${safeName}</span></div>`;
+    return `<div class="chat-media-wrap"><span class="chat-file-card"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>${safeName}</span></div>`;
   }
+
 
   function extractDriveFileId(url) {
     if (!url) return "";
@@ -1087,31 +2177,50 @@
     return "";
   }
 
+
   function buildRemoteMediaPreviewHtml(url, rawText, msgObj) {
     if (!url) return "";
     const cleanUrl = url.replace(/[)"'<>]+$/g, "");
     const driveId = extractDriveFileId(cleanUrl);
-    const isAudioHint = /\.(mp3|wav|m4a|ogg|aac)/i.test(rawText || "") ||
+    const escapedRaw = String(rawText || "");
+    const escapedUrlPattern = cleanUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const fileLabelMatch = escapedRaw.match(new RegExp(`(?:夾帶檔案|上傳之檔案)\\(([^)]+)\\)[】\\]]*\\s*(?:網址)?：\\s*${escapedUrlPattern}`));
+    const displayFileName = fileLabelMatch && fileLabelMatch[1] ? fileLabelMatch[1] : "開啟雲端檔案";
+    const isStickerHint = /傳送LINE貼圖|傳送之貼圖|LINE_Sticker_/i.test(escapedRaw) || cleanUrl.includes("stickershop.line-scdn.net");
+    const isAudioHint = /\.(mp3|wav|m4a|ogg|aac|webm)|voice_|語音逐字稿/i.test(displayFileName + " " + escapedRaw) ||
       (msgObj && msgObj.mimeType && String(msgObj.mimeType).startsWith("audio/"));
+    const isDocHint = /\.(pdf|doc|docx|xls|xlsx|ppt|pptx|txt|csv|zip|rar)$/i.test(displayFileName);
+    const knownDurSec = extractVoiceDurationFromText(displayFileName + " " + escapedRaw);
 
     if (driveId) {
+      if (isStickerHint) {
+        const stickerThumbUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w400`;
+        return `<div class="chat-media-wrap"><img src="${stickerThumbUrl}" alt="LINE貼圖" class="chat-sticker-img" onclick="openMediaLightbox(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card" style="display:none;">開啟貼圖檔案</a></div>`;
+      }
       if (isAudioHint) {
-        return buildVoicePlayerHtml(`https://drive.google.com/uc?export=download&id=${driveId}`, cleanUrl);
+        return buildVoicePlayerHtml(`https://drive.google.com/uc?export=download&id=${driveId}`, cleanUrl, knownDurSec);
+      }
+      if (isDocHint) {
+        return `<div class="chat-media-wrap"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card">${escapeHtmlText(displayFileName)}</a></div>`;
       }
       const thumbUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`;
-      return `<div class="chat-media-wrap"><img src="${thumbUrl}" alt="檔案預覽" class="chat-media-img" onclick="openMediaLightbox(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card" style="display:none;">↗ 開啟雲端檔案</a></div>`;
+      return `<div class="chat-media-wrap"><img src="${thumbUrl}" alt="${escapeHtmlText(displayFileName)}" class="chat-media-img" onclick="openMediaLightbox(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card" style="display:none;">${escapeHtmlText(displayFileName)}</a></div>`;
+    }
+    if (isStickerHint) {
+      return `<div class="chat-media-wrap"><img src="${cleanUrl}" alt="LINE貼圖" class="chat-sticker-img" onclick="openMediaLightbox(this.src)"></div>`;
     }
     if (/^data:image\/|\.(jpg|jpeg|png|gif|webp|bmp)(\?.*)?$/i.test(cleanUrl) || cleanUrl.includes("lh3.googleusercontent.com")) {
       return `<div class="chat-media-wrap"><img src="${cleanUrl}" alt="圖片預覽" class="chat-media-img" onclick="openMediaLightbox(this.src)"></div>`;
     }
-    if (/\.(mp4|webm|mov)(\?.*)?$/i.test(cleanUrl)) {
+    if (/\.(mp4|mov)(\?.*)?$/i.test(cleanUrl)) {
       return `<div class="chat-media-wrap"><video src="${cleanUrl}" controls class="chat-media-video"></video></div>`;
     }
-    if (/^data:audio\/|\.(mp3|wav|m4a|ogg|aac)(\?.*)?$/i.test(cleanUrl)) {
-      return buildVoicePlayerHtml(cleanUrl, cleanUrl);
+    if (/^data:audio\/|\.(mp3|wav|m4a|ogg|aac|webm)(\?.*)?$/i.test(cleanUrl)) {
+      return buildVoicePlayerHtml(cleanUrl, cleanUrl, knownDurSec);
     }
-    return `<div class="chat-media-wrap"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card">↗ 開啟附件連結</a></div>`;
+    return `<div class="chat-media-wrap"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card">開啟附件連結</a></div>`;
   }
+
 
   function isMultimediaUrl(url) {
     if (!url) return false;
@@ -1122,14 +2231,6 @@
     return false;
   }
 
-  function isMultimediaUrl(url) {
-    if (!url) return false;
-    const cleanUrl = url.replace(/[)"'<>]+$/g, "");
-    if (extractDriveFileId(cleanUrl)) return true;
-    if (/^data:(image|audio|video)\/|\.(jpg|jpeg|png|gif|webp|bmp|mp4|webm|mov|mp3|wav|m4a|ogg|aac)(\?.*)?$/i.test(cleanUrl)) return true;
-    if (cleanUrl.includes("lh3.googleusercontent.com")) return true;
-    return false;
-  }
 
   function formatMessageWithPreview(rawText, msgObj) {
     const rawStr = String(rawText || "");
@@ -1149,77 +2250,271 @@
     let hasMultimedia = false;
     urls.forEach(u => {
       if (isMultimediaUrl(u)) hasMultimedia = true;
-      mediaHtml += buildRemoteMediaPreviewHtml(u, rawStr, msgObj);
+      if (u.includes("stickershop.line-scdn.net")) {
+        const cleanStickerUrl = u.replace(/[)"'<>]+$/g, "");
+        hasMultimedia = true;
+        mediaHtml += `<div class="chat-media-wrap"><img src="${cleanStickerUrl}" alt="LINE貼圖" class="chat-sticker-img" onclick="openMediaLightbox(this.src)"></div>`;
+      } else {
+        mediaHtml += buildRemoteMediaPreviewHtml(u, rawStr, msgObj);
+      }
     });
 
-    
+    const stickerSummaryMatch = rawStr.match(/(?:\[貼圖解析紀錄\]|【(?:老闆|助理)傳送之貼圖解析】)：\s*([^\n]+(?:\n(?!\[|【)[^\n]+)*)/);
+    const stickerCaptionHtml = stickerSummaryMatch && stickerSummaryMatch[1]
+      ? `<div class="sticker-caption-note">${escapeHtmlText(stickerSummaryMatch[1].trim())}</div>`
+      : "";
+
     if (hasMultimedia) {
       const cleanedText = rawStr
-        .replace(/\[系統通知：[^\]]*\][\s\S]*?(?=【老闆文字訊息】|$)/g, '')
-        .replace(/【老闆上傳之檔案】：[^\n]*/g, '')
-        .replace(/【老闆上傳之檔案解析】：[\s\S]*?(?=【老闆文字訊息】|$)/g, '')
-        .replace(/\[老闆上傳之檔案解析\]：[\s\S]*?(?=【老闆文字訊息】|$)/g, '')
-        .replace(/【老闆文字訊息】：\s*/g, '')
+        .replace(/\[系統通知：[^\]]*\][^\n]*/g, '')
+        .replace(/\[用戶傳送了 \d+ 個多媒體\/檔案：[^\]]*\]/g, '')
+        .replace(/\[(?:老闆|助理)傳送了 \d+ 個圖片\/檔案：[^\]]*\]/g, '')
+        .replace(/\[解析紀錄\]：[\s\S]*?(?=【(?:老闆|助理)文字訊息】|$)/g, '')
+        .replace(/\[貼圖解析紀錄\]：[\s\S]*/g, '')
+        .replace(/【(?:老闆|助理)上傳之檔案(?:\([^)]*\))?】：[^\n]*/g, '')
+        .replace(/【(?:老闆|助理)上傳之檔案解析】：[\s\S]*?(?=【(?:老闆|助理)文字訊息】|$)/g, '')
+        .replace(/\[(?:老闆|助理)上傳之檔案解析\]：[\s\S]*?(?=【(?:老闆|助理)文字訊息】|$)/g, '')
+        .replace(/【(?:老闆|助理)傳送之貼圖】：[^\n]*/g, '')
+        .replace(/【(?:老闆|助理)傳送之貼圖解析】：[\s\S]*?(?=【(?:老闆|助理)文字訊息】|$)/g, '')
+        .replace(/【(?:老闆|助理)文字訊息】：\s*/g, '')
         .replace(/https?:\/\/[^\s<>"']+/g, '')
         .trim();
-      return (cleanedText ? stripMarkdown(cleanedText) + '<br>' : '') + mediaHtml;
+      return (cleanedText ? stripMarkdown(cleanedText) + '<br>' : '') + mediaHtml + stickerCaptionHtml;
     }
 
-    return stripMarkdown(rawStr) + mediaHtml;
+    return stripMarkdown(rawStr) + mediaHtml + stickerCaptionHtml;
   }
 
 
-  function handleFileUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
+  function triggerAddGlobalFiles(acceptFilter) {
+    const inputEl = document.getElementById('global-file-upload');
+    if (!inputEl) return;
+    if (acceptFilter) inputEl.setAttribute('accept', acceptFilter);
+    inputEl.value = '';
+    inputEl.click();
+  }
 
-    document.querySelectorAll('.file-preview-area').forEach(el => el.style.display = 'block');
-    document.querySelectorAll('.file-name-display').forEach(el => el.innerText = file.name);
 
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      pendingFilePreviewUrl = e.target.result;
-      pendingFileObj = {
-        fileName: file.name,
-        mimeType: file.type,
-        base64: e.target.result.split(',')[1]
+  function triggerReplacePendingFile(idx) {
+    if (idx < 0 || idx >= pendingFileObjs.length) return;
+    pendingReplaceIndex = idx;
+    const replaceInput = document.getElementById('global-file-replace');
+    if (!replaceInput) return;
+    const targetItem = pendingFileObjs[idx];
+    const isImageTarget = targetItem && targetItem.mimeType && targetItem.mimeType.startsWith('image/');
+    replaceInput.setAttribute(
+      'accept',
+      isImageTarget ? 'image/*' : 'image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip'
+    );
+    replaceInput.value = '';
+    replaceInput.click();
+  }
+
+
+  function probeAudioDurationFromArrayBuffer(arrayBuffer, fallbackSec) {
+    return new Promise(resolve => {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx || !arrayBuffer) {
+        resolve(fallbackSec || 0);
+        return;
+      }
+      try {
+        const ctx = new AudioCtx();
+        ctx.decodeAudioData(arrayBuffer.slice(0), audioBuf => {
+          const dur = (audioBuf && isFinite(audioBuf.duration) && audioBuf.duration > 0)
+            ? Math.max(1, Math.round(audioBuf.duration))
+            : (fallbackSec || 0);
+          try { ctx.close(); } catch (e) {}
+          resolve(dur);
+        }, () => {
+          try { ctx.close(); } catch (e) {}
+          resolve(fallbackSec || 0);
+        });
+      } catch (e) {
+        resolve(fallbackSec || 0);
+      }
+    });
+  }
+
+
+  function readSelectedFileAsObj(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const dataUrl = String(e.target.result || '');
+        const mime = file.type || 'application/octet-stream';
+        let finalName = file.name || '未命名檔案';
+        let durationSec = extractVoiceDurationFromText(finalName);
+
+        if ((mime.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac|webm)$/i.test(finalName)) && typeof file.arrayBuffer === 'function') {
+          try {
+            const buf = await file.arrayBuffer();
+            const probed = await probeAudioDurationFromArrayBuffer(buf, durationSec);
+            if (probed > 0) {
+              durationSec = probed;
+              if (!/voice_\d+_\d+s\./i.test(finalName)) {
+                const now = new Date();
+                const timeTag = `${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
+                const dotIdx = finalName.lastIndexOf('.');
+                const ext = dotIdx !== -1 ? finalName.substring(dotIdx) : '.mp3';
+                const base = dotIdx !== -1 ? finalName.substring(0, dotIdx) : finalName;
+                finalName = `${base}_voice_${timeTag}_${durationSec}s${ext}`;
+              }
+            }
+          } catch (err) {}
+        }
+
+        resolve({
+          fileName: finalName,
+          mimeType: mime,
+          durationSec: durationSec,
+          previewUrl: dataUrl,
+          base64: dataUrl.split(',')[1] || ''
+        });
       };
-      document.querySelectorAll('.file-preview-area').forEach(area => {
-        let thumbBox = area.querySelector('.pending-thumb-box');
-        if (!thumbBox) {
-          thumbBox = document.createElement('div');
-          thumbBox.className = 'pending-thumb-box';
-          area.appendChild(thumbBox);
+      reader.onerror = err => reject(err);
+      reader.readAsDataURL(file);
+    });
+  }
+
+
+  async function handleFileUpload(event) {
+    const fileList = event.target.files;
+    if (!fileList || fileList.length === 0) return;
+    const filesArr = Array.from(fileList);
+
+    for (let i = 0; i < filesArr.length; i++) {
+      try {
+        const itemObj = await readSelectedFileAsObj(filesArr[i]);
+        if (itemObj.base64) {
+          pendingFileObjs.push(itemObj);
         }
-        if (file.type && file.type.startsWith('image/')) {
-          thumbBox.innerHTML = `<img src="${pendingFilePreviewUrl}" alt="${file.name}" class="pending-thumb-img" onclick="openMediaLightbox(this.src)">`;
-        } else if ((file.type && file.type.startsWith('audio/')) || /\.(mp3|wav|m4a|ogg|aac)$/i.test(file.name)) {
-          thumbBox.innerHTML = buildVoicePlayerHtml(pendingFilePreviewUrl, "");
-        } else {
-          thumbBox.innerHTML = '';
-        }
-      });
-    };
-    reader.readAsDataURL(file);
+      } catch (e) {
+        console.error('讀取上傳檔案失敗:', e);
+      }
+    }
+    event.target.value = '';
+    renderAllFilePreviews();
+    showGxToast(`已加入 ${filesArr.length} 項，目前待傳送共 ${pendingFileObjs.length} 項`);
+  }
+
+
+  async function handleReplaceFileUpload(event) {
+    const fileList = event.target.files;
+    const idx = pendingReplaceIndex;
+    pendingReplaceIndex = -1;
+    if (!fileList || fileList.length === 0 || idx < 0 || idx >= pendingFileObjs.length) return;
+
+    try {
+      const itemObj = await readSelectedFileAsObj(fileList[0]);
+      if (itemObj.base64) {
+        pendingFileObjs[idx] = itemObj;
+        renderAllFilePreviews();
+        showGxToast(`已替換第 ${idx + 1} 項附件`);
+      }
+    } catch (e) {
+      console.error('替換檔案失敗:', e);
+      showGxToast('替換檔案失敗');
+    }
+    event.target.value = '';
+  }
+
+
+  function removePendingFile(idx) {
+    if (idx < 0 || idx >= pendingFileObjs.length) return;
+    pendingFileObjs.splice(idx, 1);
+    renderAllFilePreviews();
+    showGxToast(pendingFileObjs.length > 0 ? `已移除，尚餘 ${pendingFileObjs.length} 項` : '已移除附件');
   }
 
 
   function clearSelectedFile() {
-    pendingFileObj = null;
-    pendingFilePreviewUrl = "";
-    document.getElementById('global-file-upload').value = "";
-    document.querySelectorAll('.file-preview-area').forEach(el => {
-      el.style.display = 'none';
-      const thumbBox = el.querySelector('.pending-thumb-box');
-      if (thumbBox) thumbBox.remove();
+    pendingFileObjs = [];
+    pendingReplaceIndex = -1;
+    const upEl = document.getElementById('global-file-upload');
+    const repEl = document.getElementById('global-file-replace');
+    if (upEl) upEl.value = '';
+    if (repEl) repEl.value = '';
+    renderAllFilePreviews();
+  }
+
+
+  function renderAllFilePreviews() {
+    const areas = document.querySelectorAll('.file-preview-area');
+    if (!pendingFileObjs || pendingFileObjs.length === 0) {
+      areas.forEach(area => {
+        area.classList.remove('active');
+        area.innerHTML = '';
+      });
+      return;
+    }
+
+    const totalCount = pendingFileObjs.length;
+    const cardsHtml = pendingFileObjs.map((item, idx) => {
+      const mime = item.mimeType || '';
+      const safeName = escapeHtmlText(item.fileName || `附件_${idx + 1}`);
+      const isImg = mime.startsWith('image/') && item.previewUrl;
+      const isAudio = (mime.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac|webm)$/i.test(item.fileName || '')) && item.previewUrl;
+
+      let innerHtml = '';
+      if (isImg) {
+        innerHtml = `<img src="${item.previewUrl}" alt="${safeName}" class="pending-thumb-img" onclick="openMediaLightbox(this.src)">`;
+      } else if (isAudio) {
+        const durSec = Number(item.durationSec) || extractVoiceDurationFromText(item.fileName || '');
+        innerHtml = buildVoicePlayerHtml(item.previewUrl, '', durSec);
+      } else {
+        innerHtml = `<div class="pending-file-label">${safeName}</div>`;
+      }
+
+      return `
+        <div class="pending-media-card ${isAudio ? 'wide-card' : ''}">
+          ${isAudio ? '' : `<span class="pending-slot-badge">${idx + 1}</span>`}
+          ${innerHtml}
+          <button type="button" class="pending-slot-btn del" onclick="removePendingFile(${idx})" title="刪除此項" aria-label="刪除此項">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+          <button type="button" class="pending-slot-btn replace" onclick="triggerReplacePendingFile(${idx})" title="替換修改此項" aria-label="替換修改此項">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    const html = `
+      <div class="pending-preview-toolbar">
+        <span class="pending-preview-summary">待傳送共 ${totalCount} 項（支援繼續追加、單項替換或刪除）</span>
+        <div class="pending-preview-tools">
+          <button type="button" class="pending-mini-btn" onclick="triggerAddGlobalFiles('image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip')" title="繼續新增圖片或檔案" aria-label="繼續新增圖片或檔案">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <button type="button" class="pending-mini-btn danger" onclick="clearSelectedFile()" title="全部清空" aria-label="全部清空">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="pending-media-grid">${cardsHtml}</div>
+    `;
+
+    areas.forEach(area => {
+      area.classList.add('active');
+      area.innerHTML = html;
     });
   }
+
+
+  function buildLocalFilesPreviewHtml(filesArr) {
+    if (!Array.isArray(filesArr) || filesArr.length === 0) return '';
+    return filesArr.map(f => buildLocalFilePreviewHtml(f, f.previewUrl)).join('');
+  }
+
 
   let mediaRecorder = null;
   let audioChunks = [];
   let recordingStream = null;
   let recordingTimer = null;
   let recordingSeconds = 0;
+  let recordingStartMs = 0;
+  let recordingAccumulatedMs = 0;
   let activeMicBtn = null;
   let activeRecordBar = null;
   let isRecordingCanceled = false;
@@ -1229,13 +2524,14 @@
   const recStopSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>';
   const recCancelSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
+
   function toggleVoiceRecording(btn) {
     if (mediaRecorder && mediaRecorder.state !== 'inactive') {
       stopVoiceRecording();
       return;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      alert("您的瀏覽器或目前環境不支援麥克風錄音功能。");
+      showGxToast("您的瀏覽器或目前環境不支援麥克風錄音功能。");
       return;
     }
 
@@ -1244,6 +2540,8 @@
         recordingStream = stream;
         audioChunks = [];
         recordingSeconds = 0;
+        recordingAccumulatedMs = 0;
+        recordingStartMs = Date.now();
         isRecordingCanceled = false;
         activeMicBtn = btn;
 
@@ -1261,36 +2559,43 @@
           if (e.data && e.data.size > 0) audioChunks.push(e.data);
         };
 
-        mediaRecorder.onstop = () => {
+        mediaRecorder.onstop = async () => {
+          const finalTotalMs = recordingAccumulatedMs + (recordingStartMs > 0 ? (Date.now() - recordingStartMs) : 0);
+          const timerFallbackSec = Math.max(1, Math.round(finalTotalMs / 1000));
           cleanupRecordingUi();
           if (isRecordingCanceled || audioChunks.length === 0) return;
 
           const cleanMime = (mediaRecorder.mimeType || 'audio/webm').split(';')[0];
           const ext = cleanMime.includes('mp4') ? 'mp4' : 'webm';
           const blob = new Blob(audioChunks, { type: cleanMime });
+
+          let recordedDurationSec = timerFallbackSec;
+          if (typeof blob.arrayBuffer === 'function') {
+            try {
+              const rawBuf = await blob.arrayBuffer();
+              const probedSec = await probeAudioDurationFromArrayBuffer(rawBuf, timerFallbackSec);
+              if (probedSec > 0) {
+                recordedDurationSec = probedSec;
+              }
+            } catch (e) {}
+          }
+
           const now = new Date();
-          const fileName = `voice_${now.getHours()}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}.${ext}`;
+          const timeTag = `${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
+          const fileName = `voice_${timeTag}_${recordedDurationSec}s.${ext}`;
 
           const reader = new FileReader();
           reader.onload = function(ev) {
-            pendingFilePreviewUrl = ev.target.result;
-            pendingFileObj = {
+            const dataUrl = String(ev.target.result || '');
+            pendingFileObjs.push({
               fileName: fileName,
               mimeType: cleanMime,
-              base64: ev.target.result.split(',')[1]
-            };
-            document.querySelectorAll('.file-preview-area').forEach(area => {
-              area.style.display = 'block';
-              const nameEl = area.querySelector('.file-name-display');
-              if (nameEl) nameEl.innerText = fileName;
-              let thumbBox = area.querySelector('.pending-thumb-box');
-              if (!thumbBox) {
-                thumbBox = document.createElement('div');
-                thumbBox.className = 'pending-thumb-box';
-                area.appendChild(thumbBox);
-              }
-              thumbBox.innerHTML = buildVoicePlayerHtml(pendingFilePreviewUrl, "");
+              durationSec: recordedDurationSec,
+              previewUrl: dataUrl,
+              base64: dataUrl.split(',')[1] || ''
             });
+            renderAllFilePreviews();
+            showGxToast(`語音已加入待傳送清單（共 ${pendingFileObjs.length} 項）`);
           };
           reader.readAsDataURL(blob);
         };
@@ -1301,16 +2606,18 @@
 
         recordingTimer = setInterval(() => {
           if (mediaRecorder && mediaRecorder.state === 'recording') {
-            recordingSeconds++;
+            const elapsedMs = recordingAccumulatedMs + (Date.now() - recordingStartMs);
+            recordingSeconds = Math.floor(elapsedMs / 1000);
             updateRecordBarTime();
           }
-        }, 1000);
+        }, 250);
       })
       .catch(err => {
         console.error("無法開啟麥克風:", err);
-        alert("無法存取麥克風，請確認瀏覽器已允許麥克風權限。");
+        showGxToast("無法存取麥克風，請確認瀏覽器已允許麥克風權限。");
       });
   }
+
 
   function showVoiceRecordBar(btn) {
     if (activeRecordBar) activeRecordBar.remove();
@@ -1336,11 +2643,13 @@
     activeRecordBar = bar;
   }
 
+
   function updateRecordBarTime() {
     if (!activeRecordBar) return;
     const timerEl = activeRecordBar.querySelector('.voice-record-timer');
     if (timerEl) timerEl.innerText = formatAudioTime(recordingSeconds);
   }
+
 
   function pauseOrResumeRecording(ctrlBtn) {
     if (!mediaRecorder) return;
@@ -1348,12 +2657,15 @@
     const label = activeRecordBar ? activeRecordBar.querySelector('.voice-record-label') : null;
 
     if (mediaRecorder.state === 'recording') {
+      recordingAccumulatedMs += (Date.now() - recordingStartMs);
+      recordingStartMs = 0;
       mediaRecorder.pause();
       ctrlBtn.innerHTML = recResumeSvg;
       ctrlBtn.title = "繼續";
       if (dot) dot.classList.add('paused');
       if (label) label.innerText = "已暫停";
     } else if (mediaRecorder.state === 'paused') {
+      recordingStartMs = Date.now();
       mediaRecorder.resume();
       ctrlBtn.innerHTML = recPauseSvg;
       ctrlBtn.title = "暫停";
@@ -1362,11 +2674,17 @@
     }
   }
 
+
   function stopVoiceRecording() {
     if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      if (mediaRecorder.state === 'recording' && recordingStartMs > 0) {
+        recordingAccumulatedMs += (Date.now() - recordingStartMs);
+        recordingStartMs = 0;
+      }
       mediaRecorder.stop();
     }
   }
+
 
   function cancelVoiceRecording() {
     isRecordingCanceled = true;
@@ -1376,6 +2694,7 @@
       cleanupRecordingUi();
     }
   }
+
 
   function cleanupRecordingUi() {
     if (recordingTimer) {
@@ -1406,27 +2725,23 @@
     const email = document.getElementById('login-email').value.trim();
     const msgEl = document.getElementById('login-msg');
 
-
-    if(!name || !email) {
+    if (!name || !email) {
       msgEl.innerText = "請完整填寫稱呼與 Email。";
       return;
     }
-    if(!email.includes('@')) {
+    if (!email.includes('@')) {
       msgEl.innerText = "請輸入有效的 Email 格式。";
       return;
     }
 
-
     msgEl.innerText = "驗證中，請稍候...";
     document.getElementById('login-btn').disabled = true;
 
-
     requestBackend({ action: 'verify_login', email: email, name: name })
     .then(res => {
-        currentUserEmail = res.email;
-        currentUserName = res.name;
-        currentUserRole = res.role;
-
+      currentUserEmail = res.email;
+      currentUserName = res.name;
+      currentUserRole = res.role;
 
       localStorage.setItem('growthx_user_email', currentUserEmail);
       localStorage.setItem('growthx_user_name', currentUserName);
@@ -1434,27 +2749,32 @@
 
       document.getElementById('login-overlay').style.display = 'none';
 
-      if(currentUserRole === 'boss') {
+      if (currentUserRole === 'boss' || currentUserRole === 'assistant') {
+        document.body.classList.add('has-mobile-nav');
         document.getElementById('tab-navbar').style.display = 'flex';
+        document.getElementById('warroom-chat-title').innerText = currentUserRole === 'assistant'
+          ? '助理戰情室 - 麥肯錫高階戰略顧問'
+          : '老闆戰情室 - 麥肯錫高階戰略顧問';
         switchTab('admin');
         fetchDataBundle(false);
         loadWarRoomHistory();
         pollingInterval = setInterval(() => { fetchDataBundle(true); }, 5000);
       } else {
-          document.getElementById('tab-navbar').style.display = 'none';
-          document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-tab'));
-          document.getElementById('view-client').classList.add('active-tab');
-          document.getElementById('client-chat-title').innerText = systemBotName;
-          loadClientHistory(currentUserEmail);
-        }
+        document.body.classList.remove('has-mobile-nav');
+        document.getElementById('tab-navbar').style.display = 'none';
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-tab'));
+        document.getElementById('view-client').classList.add('active-tab');
+        document.getElementById('client-chat-title').innerText = systemBotName;
+        loadClientHistory(currentUserEmail);
+      }
        
-        document.getElementById('login-btn').disabled = false;
-        msgEl.innerText = "";
+      document.getElementById('login-btn').disabled = false;
+      msgEl.innerText = "";
     })
     .catch(err => {
-        msgEl.innerText = "系統連線異常，請稍後再試。";
-        document.getElementById('login-btn').disabled = false;
-        console.error(err);
+      msgEl.innerText = "系統連線異常，請稍後再試。";
+      document.getElementById('login-btn').disabled = false;
+      console.error(err);
     });
   }
 
@@ -1462,73 +2782,74 @@
   function loadClientHistory(email) {
     requestBackend({ action: 'get_admin_data' })
     .then(bundle => {
-        const history = (bundle.histories && bundle.histories[email]) ? bundle.histories[email] : [];
-        const msgContainer = document.getElementById('client-chat-messages');
-        msgContainer.innerHTML = '';
-        lastClientDate = "";
+      const history = (bundle.histories && bundle.histories[email]) ? bundle.histories[email] : [];
+      const msgContainer = document.getElementById('client-chat-messages');
+      msgContainer.innerHTML = '';
+      lastClientDate = "";
        
-        if(history.length === 0) {
-            msgContainer.innerHTML = `<div style="padding: 20px; text-align: center; color: #888; margin-top: 50px;">歡迎！請直接發送訊息，${systemBotName}會為您提供服務。</div>`;
-            return;
+      if (history.length === 0) {
+        msgContainer.innerHTML = `<div style="padding: 20px; text-align: center; color: #888; margin-top: 50px;">歡迎！請直接發送訊息，${systemBotName}會為您提供服務。</div>`;
+        return;
+      }
+       
+      history.forEach(msg => {
+        if (msg.text && (msg.text.includes('[系統提示：真人主動介入聯繫]') || msg.text.includes('[系統紀錄：'))) {
+          return;
         }
-       
-        history.forEach(msg => {
-            const timeData = processMessageContent(msg.text);
-            if (timeData.date !== lastClientDate) {
-                const dateDiv = document.createElement('div');
-                dateDiv.className = 'date-divider';
-                dateDiv.innerHTML = `<span>${timeData.date}</span>`;
-                msgContainer.appendChild(dateDiv);
-                lastClientDate = timeData.date;
-            }
+        const timeData = processMessageContent(msg.text);
+        if (timeData.date !== lastClientDate) {
+          const dateDiv = document.createElement('div');
+          dateDiv.className = 'date-divider';
+          dateDiv.innerHTML = `<span>${timeData.date}</span>`;
+          msgContainer.appendChild(dateDiv);
+          lastClientDate = timeData.date;
+        }
 
+        const wrapper = document.createElement('div');
+        const isRight = (msg.sender === 'ai' || msg.sender === 'admin');
+        wrapper.className = 'msg-wrapper ' + (isRight ? 'right' : 'left');
 
-            const wrapper = document.createElement('div');
-            const isRight = (msg.sender === 'ai');
-            wrapper.className = 'msg-wrapper ' + (isRight ? 'right' : 'left');
-
-
-            const bubble = document.createElement('div');
-            bubble.classList.add('msg-bubble');
-            if(msg.sender === 'client') {
-                bubble.classList.add('msg-client');
-            } else {
-                bubble.classList.add('msg-ai');
-            }
-            bubble.innerHTML = formatMessageWithPreview(timeData.text, msg).replace(/\[真人客服\]/g, '');
+        const bubble = document.createElement('div');
+        bubble.classList.add('msg-bubble');
+        if (msg.sender === 'client') {
+          bubble.classList.add('msg-client');
+        } else {
+          bubble.classList.add('msg-ai');
+        }
+        bubble.innerHTML = formatMessageWithPreview(timeData.text, msg).replace(/\[真人客服\]/g, '');
            
-            const timeDiv = document.createElement('div');
-            timeDiv.className = 'msg-time';
-            timeDiv.innerText = timeData.time;
+        const timeDiv = document.createElement('div');
+        timeDiv.className = 'msg-time';
+        timeDiv.innerText = timeData.time;
+
+        wrapper.appendChild(bubble);
+        wrapper.appendChild(timeDiv);
+        msgContainer.appendChild(wrapper);
+      });
+      clientScrollToBottom();
+    })
+    .catch(err => console.error(err));
+  }
 
 
-            wrapper.appendChild(bubble);
-            wrapper.appendChild(timeDiv);
-            msgContainer.appendChild(wrapper);
-        });
-        clientScrollToBottom();
-  })
-  .catch(err => console.error(err));
-}
-
-function loadWarRoomHistory() {
-  requestBackend({ action: 'get_warroom_history' })
-  .then(history => {
-    const msgContainer = document.getElementById('warroom-chat-messages');
-    msgContainer.innerHTML = '';
-    lastWarRoomDate = "";
-    if(history.length === 0) {
+  function loadWarRoomHistory() {
+    requestBackend({ action: 'get_warroom_history', role: currentUserRole, email: currentUserEmail })
+    .then(history => {
+      const msgContainer = document.getElementById('warroom-chat-messages');
+      msgContainer.innerHTML = '';
+      lastWarRoomDate = "";
+      if (history.length === 0) {
         msgContainer.innerHTML = '<div style="padding: 20px; text-align: center; color: #888; margin-top: 50px;">歡迎來到企業戰情室。<br><br>系統大腦已準備就緒，您可以隨時請我分析「客服情報」或提供高商業價值的決策建議。</div>';
         return;
-    }
-    history.forEach(msg => {
+      }
+      history.forEach(msg => {
         const timeData = processMessageContent(msg.text);
         if (timeData.date !== lastWarRoomDate) {
-            const dateDiv = document.createElement('div');
-            dateDiv.className = 'date-divider';
-            dateDiv.innerHTML = `<span>${timeData.date}</span>`;
-            msgContainer.appendChild(dateDiv);
-            lastWarRoomDate = timeData.date;
+          const dateDiv = document.createElement('div');
+          dateDiv.className = 'date-divider';
+          dateDiv.innerHTML = `<span>${timeData.date}</span>`;
+          msgContainer.appendChild(dateDiv);
+          lastWarRoomDate = timeData.date;
         }
         const wrapper = document.createElement('div');
         const isAdvisor = (msg.sender === 'advisor');
@@ -1538,9 +2859,9 @@ function loadWarRoomHistory() {
         bubble.classList.add('msg-bubble', isAdvisor ? 'msg-warroom' : 'msg-admin');
         
         if (isAdvisor) {
-            bubble.innerHTML = `<strong>${advisorIcon}戰情顧問：</strong><br>` + formatMessageWithPreview(timeData.text, msg);
+          bubble.innerHTML = `<strong>${advisorIcon}戰情顧問：</strong><br>` + formatMessageWithPreview(timeData.text, msg);
         } else {
-            bubble.innerHTML = formatMessageWithPreview(timeData.text, msg);
+          bubble.innerHTML = formatMessageWithPreview(timeData.text, msg);
         }
 
         const timeDiv = document.createElement('div');
@@ -1550,18 +2871,10 @@ function loadWarRoomHistory() {
         wrapper.appendChild(bubble);
         wrapper.appendChild(timeDiv);
         msgContainer.appendChild(wrapper);
-    });
-    warRoomScrollToBottom();
-  })
-  .catch(err => console.error("戰情室歷史載入失敗", err));
-}
-
-function switchTab(tabId) {
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(view => view.classList.remove('active-tab'));
-   
-    document.getElementById('btn-' + tabId).classList.add('active');
-    document.getElementById('view-' + tabId).classList.add('active-tab');
+      });
+      warRoomScrollToBottom();
+    })
+    .catch(err => console.error("戰情室歷史載入失敗", err));
   }
 
 
@@ -1583,6 +2896,9 @@ function switchTab(tabId) {
 
   function handleDataBundle(bundle, isSilent) {
     localUserCache = bundle.users || [];
+    if (bundle && bundle.aiSwitches && !isSavingAiSwitches) {
+      applyAiChatSwitchesUI(bundle.aiSwitches);
+    }
     const histories = bundle.histories || {};
     const serverReadCounts = bundle.readCounts || {};
     Object.keys(serverReadCounts).forEach(uid => {
@@ -1593,56 +2909,89 @@ function switchTab(tabId) {
     });
    
     if (pendingRequests > 0 && selectedUserId) {
-        Object.keys(histories).forEach(uid => {
-          if (uid !== selectedUserId) {
-            localChatCache[uid] = histories[uid];
-          }
-        });
-    } else {
-        const prevStr = JSON.stringify(localChatCache[selectedUserId] || []);
-        const newStr = JSON.stringify(histories[selectedUserId] || []);
-       
-        localChatCache = histories;
-
-
-        if (selectedUserId) {
-          const latestLen = (localChatCache[selectedUserId] || []).length;
-          if (latestLen > (readHistoryLength[selectedUserId] || 0)) {
-            readHistoryLength[selectedUserId] = latestLen;
-            requestBackend({
-              action: 'mark_chat_read',
-              userId: selectedUserId,
-              readCount: latestLen
-            }).catch(err => console.error("即時已讀同步失敗:", err));
-          }
-         
-          if (isSilent && prevStr === newStr) {
-              renderUserList();
-              return;
-          }
-          renderChatHistory(localChatCache[selectedUserId] || []);
+      Object.keys(histories).forEach(uid => {
+        if (uid !== selectedUserId) {
+          localChatCache[uid] = histories[uid];
         }
+      });
+    } else {
+      const prevStr = JSON.stringify(localChatCache[selectedUserId] || []);
+      const newStr = JSON.stringify(histories[selectedUserId] || []);
+       
+      localChatCache = histories;
+
+      if (selectedUserId) {
+        const latestLen = (localChatCache[selectedUserId] || []).length;
+        if (latestLen > (readHistoryLength[selectedUserId] || 0)) {
+          readHistoryLength[selectedUserId] = latestLen;
+          requestBackend({
+            action: 'mark_chat_read',
+            userId: selectedUserId,
+            readCount: latestLen
+          }).catch(err => console.error("即時已讀同步失敗:", err));
+        }
+         
+        syncSelectedUserTagInputsFromCache();
+
+        if (isSilent && prevStr === newStr) {
+          renderUserList();
+          return;
+        }
+        renderChatHistory(localChatCache[selectedUserId] || []);
+      }
     }
    
     renderUserList();
   }
 
 
+  function getUserLatestMessageMs(u) {
+    let maxMs = Number(u && u.lastMessageTime) || 0;
+    const history = (u && u.userId && localChatCache[u.userId]) ? localChatCache[u.userId] : [];
+    for (let i = history.length - 1; i >= 0; i--) {
+      const txt = String((history[i] && history[i].text) || '');
+      const matches = txt.matchAll(/\[(\d{4})[-\/](\d{2})[-\/](\d{2})\s+(\d{2}):(\d{2}):(\d{2})\]/g);
+      for (const m of matches) {
+        const ms = new Date(
+          parseInt(m[1], 10),
+          parseInt(m[2], 10) - 1,
+          parseInt(m[3], 10),
+          parseInt(m[4], 10),
+          parseInt(m[5], 10),
+          parseInt(m[6], 10)
+        ).getTime();
+        if (!isNaN(ms) && ms > maxMs) {
+          maxMs = ms;
+        }
+      }
+      if (maxMs > 0 && i < history.length - 2) break;
+    }
+    return maxMs;
+  }
+
+
   function renderUserList() {
     const listEl = document.getElementById('user-list');
-    const uniqueUsers = [];
-    const seenIds = new Set();
+    const userMap = new Map();
     localUserCache.forEach(u => {
-      if (!seenIds.has(u.userId)) {
-        seenIds.add(u.userId);
-        uniqueUsers.push(u);
+      if (!u || !u.userId) return;
+      const latestMs = getUserLatestMessageMs(u);
+      const enrichedUser = { ...u, _computedLatestMs: latestMs };
+      const existing = userMap.get(u.userId);
+      if (!existing || latestMs > existing._computedLatestMs) {
+        userMap.set(u.userId, enrichedUser);
       }
     });
 
+    const uniqueUsers = Array.from(userMap.values()).sort((a, b) => {
+      const diff = (b._computedLatestMs || 0) - (a._computedLatestMs || 0);
+      if (diff !== 0) return diff;
+      return (b._rowId || 0) - (a._rowId || 0);
+    });
 
-    if(uniqueUsers.length === 0) {
-        listEl.innerHTML = '<div style="padding: 20px; text-align: center; color: #888;">目前尚無客戶紀錄</div>';
-        return;
+    if (uniqueUsers.length === 0) {
+      listEl.innerHTML = '<div style="padding: 20px; text-align: center; color: #888;">目前尚無客戶紀錄</div>';
+      return;
     }
    
     listEl.innerHTML = '';
@@ -1651,7 +3000,6 @@ function switchTab(tabId) {
       if (u.userId === selectedUserId) userClass += ' active';
       if (u.bookingState === 'booked') userClass += ' state-booked';
       else if (u.bookingState === 'completed') userClass += ' state-completed';
-
 
       const item = document.createElement('div');
       item.className = userClass;
@@ -1666,12 +3014,11 @@ function switchTab(tabId) {
         if (msg.text.includes("[系統動態觸裝追蹤提醒]") || msg.text.includes("[系統紀錄：")) continue;
        
         if (msg.sender === 'client') {
-            clientCount++;
+          clientCount++;
         } else if (msg.sender === 'ai') {
-            aiCount++;
+          aiCount++;
         }
       }
-
 
       const infoCol = document.createElement('div');
       infoCol.style.flex = '1';
@@ -1680,25 +3027,26 @@ function switchTab(tabId) {
       infoCol.style.flexDirection = 'column';
       infoCol.style.justifyContent = 'center';
 
-
       const nameSpan = document.createElement('span');
       nameSpan.className = 'user-name';
       nameSpan.innerText = u.userName || u.userId;
       infoCol.appendChild(nameSpan);
 
-
-      if (u.labels && u.labels.length > 0) {
+      const displayLabels = Array.isArray(u.labels) ? u.labels.slice() : [];
+      if (displayLabels.length > 0) {
         const labelsDiv = document.createElement('div');
         labelsDiv.style.display = 'flex';
-        labelsDiv.style.gap = '4px';
-        labelsDiv.style.marginTop = '4px';
-        labelsDiv.style.overflow = 'hidden';
-        labelsDiv.style.wrap = 'nowrap';
-        u.labels.forEach(lbl => {
-            const lSpan = document.createElement('span');
-            lSpan.className = 'badge-label';
-            lSpan.innerText = lbl;
-            labelsDiv.appendChild(lSpan);
+        labelsDiv.style.flexWrap = 'wrap';
+        labelsDiv.style.gap = '5px';
+        labelsDiv.style.marginTop = '6px';
+        labelsDiv.style.width = '100%';
+        displayLabels.forEach(lbl => {
+          const lSpan = document.createElement('span');
+          lSpan.className = 'badge-label';
+          if (lbl.startsWith('姓名：')) lSpan.classList.add('tag-name');
+          else if (lbl.startsWith('轉介紹：')) lSpan.classList.add('tag-ref');
+          lSpan.innerText = lbl;
+          labelsDiv.appendChild(lSpan);
         });
         infoCol.appendChild(labelsDiv);
       }
@@ -1713,7 +3061,6 @@ function switchTab(tabId) {
         urgentBadge.innerText = "急";
         badgesDiv.appendChild(urgentBadge);
       }
-
 
       if (clientCount > 0) {
         const clientBadge = document.createElement('div');
@@ -1731,16 +3078,281 @@ function switchTab(tabId) {
         badgesDiv.appendChild(aiBadge);
       }
 
-
       item.appendChild(infoCol);
       item.appendChild(badgesDiv);
-
 
       item.onclick = () => selectUser(u.userId, u.userName || u.userId, u._rowId);
       listEl.appendChild(item);
     });
   }
 
+
+  let adminSearchMatches = [];
+  let adminSearchCurrentIdx = -1;
+
+  function toggleAdminChatSearch(forceOpen) {
+    const bar = document.getElementById('admin-chat-search-bar');
+    const toggleBtn = document.getElementById('admin-search-toggle-btn');
+    const input = document.getElementById('admin-chat-search-input');
+    if (!bar) return;
+
+    const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !bar.classList.contains('open');
+    bar.classList.toggle('open', shouldOpen);
+    if (toggleBtn) toggleBtn.classList.toggle('active', shouldOpen);
+
+    if (shouldOpen) {
+      if (input) {
+        input.focus();
+        input.select();
+      }
+      runAdminChatSearch(true);
+    } else {
+      if (input) input.value = '';
+      clearAdminChatSearchHighlights();
+    }
+  }
+
+  function clearAdminChatSearchHighlights() {
+    const container = document.getElementById('chat-messages');
+    if (container) {
+      container.querySelectorAll('.msg-bubble.search-match-active').forEach(el => {
+        el.classList.remove('search-match-active');
+      });
+      container.querySelectorAll('mark.chat-search-mark').forEach(markEl => {
+        const parent = markEl.parentNode;
+        if (parent) {
+          parent.replaceChild(document.createTextNode(markEl.textContent), markEl);
+          parent.normalize();
+        }
+      });
+    }
+    adminSearchMatches = [];
+    adminSearchCurrentIdx = -1;
+    updateAdminSearchCounterUI();
+  }
+
+  function updateAdminSearchCounterUI() {
+    const countEl = document.getElementById('admin-chat-search-count');
+    const prevBtn = document.getElementById('admin-search-prev-btn');
+    const nextBtn = document.getElementById('admin-search-next-btn');
+    const total = adminSearchMatches.length;
+    const current = total > 0 && adminSearchCurrentIdx >= 0 ? (adminSearchCurrentIdx + 1) : 0;
+
+    if (countEl) countEl.innerText = `${current} / ${total}`;
+    if (prevBtn) prevBtn.disabled = total === 0;
+    if (nextBtn) nextBtn.disabled = total === 0;
+  }
+
+  function highlightTextInBubble(bubbleEl, keywordLower, keywordLen) {
+    let matched = false;
+    const walker = document.createTreeWalker(bubbleEl, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.toLowerCase().includes(keywordLower)) {
+        textNodes.push(node);
+      }
+    }
+
+    textNodes.forEach(txtNode => {
+      const val = txtNode.nodeValue;
+      const lowerVal = val.toLowerCase();
+      let startIdx = 0;
+      let hitIdx = lowerVal.indexOf(keywordLower, startIdx);
+      if (hitIdx === -1) return;
+
+      matched = true;
+      const frag = document.createDocumentFragment();
+      while (hitIdx !== -1) {
+        if (hitIdx > startIdx) {
+          frag.appendChild(document.createTextNode(val.slice(startIdx, hitIdx)));
+        }
+        const mark = document.createElement('mark');
+        mark.className = 'chat-search-mark';
+        mark.textContent = val.slice(hitIdx, hitIdx + keywordLen);
+        frag.appendChild(mark);
+        startIdx = hitIdx + keywordLen;
+        hitIdx = lowerVal.indexOf(keywordLower, startIdx);
+      }
+      if (startIdx < val.length) {
+        frag.appendChild(document.createTextNode(val.slice(startIdx)));
+      }
+      txtNode.parentNode.replaceChild(frag, txtNode);
+    });
+
+    return matched;
+  }
+
+  function focusAdminSearchMatch(targetIndex) {
+    const total = adminSearchMatches.length;
+    if (total === 0) {
+      adminSearchCurrentIdx = -1;
+      updateAdminSearchCounterUI();
+      return;
+    }
+
+    const wrappedIdx = ((targetIndex % total) + total) % total;
+    adminSearchCurrentIdx = wrappedIdx;
+
+    adminSearchMatches.forEach((bubbleEl, idx) => {
+      bubbleEl.classList.toggle('search-match-active', idx === wrappedIdx);
+    });
+
+    const activeBubble = adminSearchMatches[wrappedIdx];
+    if (activeBubble && typeof activeBubble.scrollIntoView === 'function') {
+      activeBubble.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    updateAdminSearchCounterUI();
+  }
+
+  function runAdminChatSearch(jumpToFirst) {
+    const input = document.getElementById('admin-chat-search-input');
+    const container = document.getElementById('chat-messages');
+    const prevIdx = adminSearchCurrentIdx;
+
+    clearAdminChatSearchHighlights();
+
+    const kw = input ? input.value.trim() : '';
+    if (!kw || !container) return;
+
+    const kwLower = kw.toLowerCase();
+    const bubbles = Array.from(container.querySelectorAll('.msg-bubble'));
+    const foundBubbles = [];
+
+    bubbles.forEach(bubble => {
+      if (highlightTextInBubble(bubble, kwLower, kw.length)) {
+        foundBubbles.push(bubble);
+      }
+    });
+
+    adminSearchMatches = foundBubbles;
+    if (foundBubbles.length === 0) {
+      updateAdminSearchCounterUI();
+      return;
+    }
+
+    if (jumpToFirst) {
+      focusAdminSearchMatch(0);
+    } else {
+      const preservedIdx = prevIdx >= 0 && prevIdx < foundBubbles.length ? prevIdx : 0;
+      focusAdminSearchMatch(preservedIdx);
+    }
+  }
+
+  function stepAdminChatSearch(delta) {
+    if (adminSearchMatches.length === 0) {
+      runAdminChatSearch(true);
+      return;
+    }
+    focusAdminSearchMatch(adminSearchCurrentIdx + delta);
+  }
+
+  function handleAdminChatSearchKey(event) {
+    if (event.isComposing || event.keyCode === 229) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      if (adminSearchMatches.length === 0) {
+        runAdminChatSearch(true);
+      } else {
+        stepAdminChatSearch(event.shiftKey ? -1 : 1);
+      }
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      toggleAdminChatSearch(false);
+    }
+  }
+
+
+  let isSavingUserProfileTags = false;
+
+  function syncSelectedUserTagInputsFromCache() {
+    const wrap = document.getElementById('admin-tag-inputs-wrap');
+    const nameInput = document.getElementById('admin-tag-name-input');
+    const refInput = document.getElementById('admin-tag-ref-input');
+    if (!wrap || !nameInput || !refInput) return;
+
+    if (!selectedUserId) {
+      wrap.style.display = 'none';
+      nameInput.value = '';
+      refInput.value = '';
+      return;
+    }
+
+    wrap.style.display = 'flex';
+    if (isSavingUserProfileTags) return;
+
+    const userObj = localUserCache.find(u => u.userId === selectedUserId);
+    if (!userObj) return;
+
+    if (document.activeElement !== nameInput) {
+      nameInput.value = userObj.realName || '';
+    }
+    if (document.activeElement !== refInput) {
+      refInput.value = userObj.referrer || '';
+    }
+  }
+
+  function handleAdminTagInputKey(event, inputEl) {
+    if (event.isComposing || event.keyCode === 229) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      if (inputEl && typeof inputEl.blur === 'function') {
+        inputEl.blur();
+      } else {
+        saveAdminUserProfileTags();
+      }
+    }
+  }
+
+  function rebuildUserLabelsWithProfileTags(userObj, realNameVal, referrerVal) {
+    const baseLabels = Array.isArray(userObj.labels)
+      ? userObj.labels.filter(l => !l.startsWith('姓名：') && !l.startsWith('轉介紹：'))
+      : [];
+    if (realNameVal) baseLabels.push('姓名：' + realNameVal);
+    if (referrerVal) baseLabels.push('轉介紹：' + referrerVal);
+    userObj.realName = realNameVal;
+    userObj.referrer = referrerVal;
+    userObj.labels = baseLabels;
+  }
+
+  function saveAdminUserProfileTags() {
+    if (!selectedUserId) return;
+    const nameInput = document.getElementById('admin-tag-name-input');
+    const refInput = document.getElementById('admin-tag-ref-input');
+    if (!nameInput || !refInput) return;
+
+    const realNameVal = nameInput.value.trim();
+    const referrerVal = refInput.value.trim();
+    const targetUid = selectedUserId;
+    const targetRowId = selectedUserRowId;
+
+    const userObj = localUserCache.find(u => u.userId === targetUid);
+    if (userObj) {
+      if ((userObj.realName || '') === realNameVal && (userObj.referrer || '') === referrerVal) {
+        return;
+      }
+      rebuildUserLabelsWithProfileTags(userObj, realNameVal, referrerVal);
+      renderUserList();
+    }
+
+    isSavingUserProfileTags = true;
+    requestBackend({
+      action: 'save_user_profile_tags',
+      userId: targetUid,
+      _rowId: targetRowId,
+      realName: realNameVal,
+      referrer: referrerVal
+    })
+      .then(res => {
+        isSavingUserProfileTags = false;
+        showGxToast('已更新並儲存標籤設定');
+      })
+      .catch(err => {
+        isSavingUserProfileTags = false;
+        console.error('儲存標籤設定失敗:', err);
+        showGxToast('儲存標籤失敗，請檢查網路');
+      });
+  }
 
   function selectUser(userId, userName, rowId) {
     selectedUserId = userId;
@@ -1749,6 +3361,8 @@ function switchTab(tabId) {
     const currentLen = (localChatCache[userId] || []).length;
     readHistoryLength[userId] = currentLen;
     document.getElementById('chat-title').innerText = userName + " 的對話";
+
+    syncSelectedUserTagInputsFromCache();
 
     requestBackend({
       action: 'mark_chat_read',
@@ -1762,6 +3376,11 @@ function switchTab(tabId) {
    
     renderChatHistory(localChatCache[userId] || []);
     renderUserList();
+
+    const searchBar = document.getElementById('admin-chat-search-bar');
+    if (searchBar && searchBar.classList.contains('open')) {
+      runAdminChatSearch(true);
+    }
   }
 
 
@@ -1777,28 +3396,25 @@ function switchTab(tabId) {
     msgContainer.innerHTML = '';
     lastAdminDate = "";
 
-
-    if(history.length === 0) {
-        msgContainer.innerHTML = '<div style="text-align:center; color:#999; margin-top:20px;">尚無對話紀錄</div>';
-        return;
+    if (history.length === 0) {
+      msgContainer.innerHTML = '<div style="text-align:center; color:#999; margin-top:20px;">尚無對話紀錄</div>';
+      clearAdminChatSearchHighlights();
+      return;
     }
-
 
     history.forEach(msg => {
       const timeData = processMessageContent(msg.text);
       if (timeData.date !== lastAdminDate) {
-          const dateDiv = document.createElement('div');
-          dateDiv.className = 'date-divider';
-          dateDiv.innerHTML = `<span>${timeData.date}</span>`;
-          msgContainer.appendChild(dateDiv);
-          lastAdminDate = timeData.date;
+        const dateDiv = document.createElement('div');
+        dateDiv.className = 'date-divider';
+        dateDiv.innerHTML = `<span>${timeData.date}</span>`;
+        msgContainer.appendChild(dateDiv);
+        lastAdminDate = timeData.date;
       }
-
 
       const isRight = (msg.sender === 'ai' || msg.sender === 'admin');
       const wrapper = document.createElement('div');
       wrapper.className = 'msg-wrapper ' + (isRight ? 'right' : 'left');
-
 
       const bubble = document.createElement('div');
       bubble.classList.add('msg-bubble');
@@ -1820,14 +3436,18 @@ function switchTab(tabId) {
       timeDiv.className = 'msg-time';
       timeDiv.innerText = timeData.time;
 
-
       wrapper.appendChild(bubble);
       wrapper.appendChild(timeDiv);
       msgContainer.appendChild(wrapper);
     });
 
-
-    if(isAtBottom) scrollToBottom();
+    const searchBar = document.getElementById('admin-chat-search-bar');
+    const searchInput = document.getElementById('admin-chat-search-input');
+    if (searchBar && searchBar.classList.contains('open') && searchInput && searchInput.value.trim()) {
+      runAdminChatSearch(false);
+    } else if (isAtBottom) {
+      scrollToBottom();
+    }
   }
 
 
@@ -1843,44 +3463,41 @@ function switchTab(tabId) {
   function sendMessage() {
     if (!selectedUserId) return;
 
-
     const inputEl = document.getElementById('chat-input');
     const text = inputEl.value.trim();
+    const filesToSend = pendingFileObjs.map(f => ({
+      fileName: f.fileName,
+      mimeType: f.mimeType,
+      base64: f.base64
+    }));
    
-    if (!text && !pendingFileObj) return;
-
+    if (!text && filesToSend.length === 0) return;
 
     const msgContainer = document.getElementById('chat-messages');
    
     const timeData = processMessageContent("");
     if (timeData.date !== lastAdminDate) {
-        const dateDiv = document.createElement('div');
-        dateDiv.className = 'date-divider';
-        dateDiv.innerHTML = `<span>${timeData.date}</span>`;
-        msgContainer.appendChild(dateDiv);
-        lastAdminDate = timeData.date;
+      const dateDiv = document.createElement('div');
+      dateDiv.className = 'date-divider';
+      dateDiv.innerHTML = `<span>${timeData.date}</span>`;
+      msgContainer.appendChild(dateDiv);
+      lastAdminDate = timeData.date;
     }
-
 
     const wrapper = document.createElement('div');
     wrapper.className = 'msg-wrapper right';
-
 
     const bubble = document.createElement('div');
     bubble.classList.add('msg-bubble', 'msg-admin');
    
     let displayMsg = text;
-    let localPreview = "";
-    if (pendingFileObj) {
-      localPreview = buildLocalFilePreviewHtml(pendingFileObj, pendingFilePreviewUrl);
-    }
+    let localPreview = buildLocalFilesPreviewHtml(pendingFileObjs);
 
-    bubble.innerHTML = `<strong>${adminIcon}真人接管回覆：</strong><br>` + (displayMsg ? stripMarkdown(displayMsg) : "") + localPreview;
+    bubble.innerHTML = `<strong>${adminIcon}真人接管回覆：</strong><br>` + (displayMsg ? stripMarkdown(displayMsg) + (localPreview ? '<br>' : '') : '') + localPreview;
    
     const timeDiv = document.createElement('div');
     timeDiv.className = 'msg-time';
     timeDiv.innerText = timeData.time;
-
 
     wrapper.appendChild(bubble);
     wrapper.appendChild(timeDiv);
@@ -1889,35 +3506,35 @@ function switchTab(tabId) {
     scrollToBottom();
    
     if (!localChatCache[selectedUserId]) localChatCache[selectedUserId] = [];
-    localChatCache[selectedUserId].push({ sender: 'admin', text: displayMsg });
+    localChatCache[selectedUserId].push({ sender: 'admin', text: displayMsg || `[真人客服傳送了 ${filesToSend.length} 個檔案]` });
     readHistoryLength[selectedUserId] = localChatCache[selectedUserId].length;
-
+    const activeUserItem = localUserCache.find(u => u.userId === selectedUserId);
+    if (activeUserItem) activeUserItem.lastMessageTime = Date.now();
+    renderUserList();
 
     const payload = {
-       action: 'send_admin_override',
-       userId: selectedUserId,
-       _rowId: selectedUserRowId,
-       text: displayMsg
+      action: 'send_admin_override',
+      userId: selectedUserId,
+      _rowId: selectedUserRowId,
+      text: displayMsg,
+      fileObjs: filesToSend
     };
-
 
     inputEl.value = "";
     inputEl.focus();
     clearSelectedFile();
 
-
     pendingRequests++;
-
 
     requestBackend(payload)
     .then(res => {
-        pendingRequests--;
-        if(pendingRequests === 0) fetchDataBundle(true);
+      pendingRequests--;
+      if (pendingRequests === 0) fetchDataBundle(true);
     })
     .catch(err => {
-        pendingRequests--;
-        displayErrorInChat('chat-messages', '接管送出異常，請確認網路狀態。');
-        console.error(err);
+      pendingRequests--;
+      displayErrorInChat('chat-messages', '接管送出異常，請確認網路狀態。');
+      console.error(err);
     });
   }
 
@@ -1941,139 +3558,130 @@ function switchTab(tabId) {
   function sendClientMessage() {
     const inputEl = document.getElementById('client-chat-input');
     const text = inputEl.value.trim();
+    const filesToSend = pendingFileObjs.map(f => ({
+      fileName: f.fileName,
+      mimeType: f.mimeType,
+      base64: f.base64
+    }));
    
-    if (!text && !pendingFileObj) return;
-
+    if (!text && filesToSend.length === 0) return;
 
     const msgContainer = document.getElementById('client-chat-messages');
     const timeData = processMessageContent("");
     if (timeData.date !== lastClientDate) {
-        const dateDiv = document.createElement('div');
-        dateDiv.className = 'date-divider';
-        dateDiv.innerHTML = `<span>${timeData.date}</span>`;
-        msgContainer.appendChild(dateDiv);
-        lastClientDate = timeData.date;
+      const dateDiv = document.createElement('div');
+      dateDiv.className = 'date-divider';
+      dateDiv.innerHTML = `<span>${timeData.date}</span>`;
+      msgContainer.appendChild(dateDiv);
+      lastClientDate = timeData.date;
     }
-
 
     const wrapper = document.createElement('div');
     wrapper.className = 'msg-wrapper left';
-
 
     const bubble = document.createElement('div');
     bubble.classList.add('msg-bubble', 'msg-client');
    
     let displayMsg = text;
-    let localPreview = "";
-    if (pendingFileObj) {
-      localPreview = buildLocalFilePreviewHtml(pendingFileObj, pendingFilePreviewUrl);
-    }
+    let localPreview = buildLocalFilesPreviewHtml(pendingFileObjs);
 
-    bubble.innerHTML = (displayMsg ? stripMarkdown(displayMsg) : "") + localPreview;
+    bubble.innerHTML = (displayMsg ? stripMarkdown(displayMsg) + (localPreview ? '<br>' : '') : '') + localPreview;
    
     const timeDiv = document.createElement('div');
     timeDiv.className = 'msg-time';
     timeDiv.innerText = timeData.time;
-
 
     wrapper.appendChild(bubble);
     wrapper.appendChild(timeDiv);
     msgContainer.appendChild(wrapper);
     clientScrollToBottom();
    
+    const fallbackNames = filesToSend.map(f => f.fileName).join('、');
     const payload = {
       action: 'client_chat',
       email: currentUserEmail,
       name: currentUserName,
-      text: text || `[用戶傳送了多媒體/檔案：${pendingFileObj.fileName}]`,
-      fileObj: pendingFileObj
+      text: text || `[用戶傳送了 ${filesToSend.length} 個多媒體/檔案：${fallbackNames}]`,
+      fileObj: filesToSend[0] || null,
+      fileObjs: filesToSend
     };
-
 
     inputEl.value = "";
     clearSelectedFile();
     inputEl.focus();
 
-
     clientPendingCount++;
-
 
     clearTimeout(clientThinkingTimer);
     clientThinkingTimer = setTimeout(() => {
-        let pendingWrapper = document.getElementById('client-pending-wrapper');
-        if (!pendingWrapper && clientPendingCount > 0) {
-            pendingWrapper = document.createElement('div');
-            pendingWrapper.className = 'msg-wrapper right';
-            pendingWrapper.id = 'client-pending-wrapper';
+      let pendingWrapper = document.getElementById('client-pending-wrapper');
+      if (!pendingWrapper && clientPendingCount > 0) {
+        pendingWrapper = document.createElement('div');
+        pendingWrapper.className = 'msg-wrapper right';
+        pendingWrapper.id = 'client-pending-wrapper';
 
-
-            const pendingBubble = document.createElement('div');
-            pendingBubble.classList.add('msg-bubble', 'msg-ai', 'msg-pending');
-            pendingBubble.innerHTML = 'AI 正在思考與解析內容中...';
+        const pendingBubble = document.createElement('div');
+        pendingBubble.classList.add('msg-bubble', 'msg-ai', 'msg-pending');
+        pendingBubble.innerHTML = 'AI 正在思考與解析內容中...';
            
-            const pendingTime = document.createElement('div');
-            pendingTime.className = 'msg-time';
-            pendingTime.innerText = processMessageContent("").time;
+        const pendingTime = document.createElement('div');
+        pendingTime.className = 'msg-time';
+        pendingTime.innerText = processMessageContent("").time;
 
-
-            pendingWrapper.appendChild(pendingBubble);
-            pendingWrapper.appendChild(pendingTime);
-            msgContainer.appendChild(pendingWrapper);
-            clientScrollToBottom();
-        }
+        pendingWrapper.appendChild(pendingBubble);
+        pendingWrapper.appendChild(pendingTime);
+        msgContainer.appendChild(pendingWrapper);
+        clientScrollToBottom();
+      }
     }, 2000);
-
 
     requestBackend(payload)
     .then(data => {
-        clientPendingCount--;
+      clientPendingCount--;
+      clearTimeout(clientThinkingTimer);
+      const loadingEl = document.getElementById('client-pending-wrapper');
+      if (loadingEl) loadingEl.remove();
+
+      if (data && data.isSilent) {
+        if (currentUserRole === 'boss' || currentUserRole === 'assistant') fetchDataBundle(true);
+        return;
+      }
+
+      const replyTimeData = processMessageContent((data && data.reply) ? data.reply : "");
+      if (replyTimeData.date !== lastClientDate) {
+        const dateDiv = document.createElement('div');
+        dateDiv.className = 'date-divider';
+        dateDiv.innerHTML = `<span>${replyTimeData.date}</span>`;
+        msgContainer.appendChild(dateDiv);
+        lastClientDate = replyTimeData.date;
+      }
+
+      const repWrapper = document.createElement('div');
+      repWrapper.className = 'msg-wrapper right';
+
+      const aiBubble = document.createElement('div');
+      aiBubble.classList.add('msg-bubble', 'msg-ai');
+      aiBubble.innerHTML = formatMessageWithPreview(replyTimeData.text, data);
        
-        if (data && data.isSilent) return;
+      const repTime = document.createElement('div');
+      repTime.className = 'msg-time';
+      repTime.innerText = replyTimeData.time;
 
-
-        clearTimeout(clientThinkingTimer);
-        const loadingEl = document.getElementById('client-pending-wrapper');
-        if (loadingEl) loadingEl.remove();
-
-
-        const replyTimeData = processMessageContent((data && data.reply) ? data.reply : "");
-        if (replyTimeData.date !== lastClientDate) {
-            const dateDiv = document.createElement('div');
-            dateDiv.className = 'date-divider';
-            dateDiv.innerHTML = `<span>${replyTimeData.date}</span>`;
-            msgContainer.appendChild(dateDiv);
-            lastClientDate = replyTimeData.date;
-        }
-
-
-        const repWrapper = document.createElement('div');
-        repWrapper.className = 'msg-wrapper right';
-
-
-        const aiBubble = document.createElement('div');
-        aiBubble.classList.add('msg-bubble', 'msg-ai');
-        aiBubble.innerHTML = formatMessageWithPreview(replyTimeData.text, data);
+      repWrapper.appendChild(aiBubble);
+      repWrapper.appendChild(repTime);
+      msgContainer.appendChild(repWrapper);
        
-        const repTime = document.createElement('div');
-        repTime.className = 'msg-time';
-        repTime.innerText = replyTimeData.time;
-
-
-        repWrapper.appendChild(aiBubble);
-        repWrapper.appendChild(repTime);
-        msgContainer.appendChild(repWrapper);
-       
-        clientScrollToBottom();
-        if(currentUserRole === 'boss') fetchDataBundle(true);
+      clientScrollToBottom();
+      if (currentUserRole === 'boss' || currentUserRole === 'assistant') fetchDataBundle(true);
     })
     .catch(err => {
-        clientPendingCount--;
-        if (clientPendingCount === 0) {
-            const loadingEl = document.getElementById('client-pending-wrapper');
-            if (loadingEl) loadingEl.remove();
-            displayErrorInChat('client-chat-messages', '發送失敗，請確認網路狀態。');
-        }
-        console.error(err);
+      clientPendingCount--;
+      if (clientPendingCount === 0) {
+        const loadingEl = document.getElementById('client-pending-wrapper');
+        if (loadingEl) loadingEl.remove();
+        displayErrorInChat('client-chat-messages', '發送失敗，請確認網路狀態。');
+      }
+      console.error(err);
     });
   }
 
@@ -2084,7 +3692,7 @@ function switchTab(tabId) {
   }
 
 
-  // 老闆戰情室邏輯
+  
   function handleWarRoomKeyPress(event) {
     if (event.isComposing || event.keyCode === 229) return;
     if (event.key === "Enter" && !event.shiftKey) {
@@ -2097,137 +3705,127 @@ function switchTab(tabId) {
   function sendWarRoomMessage() {
     const inputEl = document.getElementById('warroom-chat-input');
     const text = inputEl.value.trim();
+    const filesToSend = pendingFileObjs.map(f => ({
+      fileName: f.fileName,
+      mimeType: f.mimeType,
+      base64: f.base64
+    }));
    
-    if (!text && !pendingFileObj) return;
-
+    if (!text && filesToSend.length === 0) return;
 
     const msgContainer = document.getElementById('warroom-chat-messages');
     const timeData = processMessageContent("");
     if (timeData.date !== lastWarRoomDate) {
-        const dateDiv = document.createElement('div');
-        dateDiv.className = 'date-divider';
-        dateDiv.innerHTML = `<span>${timeData.date}</span>`;
-        msgContainer.appendChild(dateDiv);
-        lastWarRoomDate = timeData.date;
+      const dateDiv = document.createElement('div');
+      dateDiv.className = 'date-divider';
+      dateDiv.innerHTML = `<span>${timeData.date}</span>`;
+      msgContainer.appendChild(dateDiv);
+      lastWarRoomDate = timeData.date;
     }
-
 
     const wrapper = document.createElement('div');
     wrapper.className = 'msg-wrapper right';
-
 
     const userBubble = document.createElement('div');
     userBubble.classList.add('msg-bubble', 'msg-admin');
    
     let displayMsg = text;
-    let localPreview = "";
-    if (pendingFileObj) {
-      localPreview = buildLocalFilePreviewHtml(pendingFileObj, pendingFilePreviewUrl);
-    }
+    let localPreview = buildLocalFilesPreviewHtml(pendingFileObjs);
 
-    userBubble.innerHTML = (displayMsg ? stripMarkdown(displayMsg) : "") + localPreview;
+    userBubble.innerHTML = (displayMsg ? stripMarkdown(displayMsg) + (localPreview ? '<br>' : '') : '') + localPreview;
    
     const timeDiv = document.createElement('div');
     timeDiv.className = 'msg-time';
     timeDiv.innerText = timeData.time;
-
 
     wrapper.appendChild(userBubble);
     wrapper.appendChild(timeDiv);
     msgContainer.appendChild(wrapper);
     warRoomScrollToBottom();
 
-
+    const actorTag = currentUserRole === 'assistant' ? '助理' : '老闆';
+    const fallbackNames = filesToSend.map(f => f.fileName).join('、');
     const payload = {
       action: 'war_room_chat',
-      userMessage: text || `[老闆傳送了圖片/檔案：${pendingFileObj.fileName}]`,
-      fileObj: pendingFileObj
+      role: currentUserRole,
+      email: currentUserEmail,
+      userMessage: text || `[${actorTag}傳送了 ${filesToSend.length} 個圖片/檔案：${fallbackNames}]`,
+      fileObj: filesToSend[0] || null,
+      fileObjs: filesToSend
     };
-
 
     inputEl.value = "";
     clearSelectedFile();
     inputEl.focus();
 
-
     warroomPendingCount++;
-
 
     clearTimeout(warroomThinkingTimer);
     warroomThinkingTimer = setTimeout(() => {
-        let pendingWrapper = document.getElementById('warroom-pending-wrapper');
-        if (!pendingWrapper && warroomPendingCount > 0) {
-            pendingWrapper = document.createElement('div');
-            pendingWrapper.className = 'msg-wrapper left';
-            pendingWrapper.id = 'warroom-pending-wrapper';
+      let pendingWrapper = document.getElementById('warroom-pending-wrapper');
+      if (!pendingWrapper && warroomPendingCount > 0) {
+        pendingWrapper = document.createElement('div');
+        pendingWrapper.className = 'msg-wrapper left';
+        pendingWrapper.id = 'warroom-pending-wrapper';
 
-
-            const pendingBubble = document.createElement('div');
-            pendingBubble.classList.add('msg-bubble', 'msg-warroom', 'msg-pending');
-            pendingBubble.innerHTML = '戰情室核心正在分析龐大資料與運算決策...';
+        const pendingBubble = document.createElement('div');
+        pendingBubble.classList.add('msg-bubble', 'msg-warroom', 'msg-pending');
+        pendingBubble.innerHTML = '戰情室核心正在分析龐大資料與運算決策...';
            
-            const pendingTime = document.createElement('div');
-            pendingTime.className = 'msg-time';
-            pendingTime.innerText = processMessageContent("").time;
+        const pendingTime = document.createElement('div');
+        pendingTime.className = 'msg-time';
+        pendingTime.innerText = processMessageContent("").time;
 
-
-            pendingWrapper.appendChild(pendingBubble);
-            pendingWrapper.appendChild(pendingTime);
-            msgContainer.appendChild(pendingWrapper);
-            warRoomScrollToBottom();
-        }
+        pendingWrapper.appendChild(pendingBubble);
+        pendingWrapper.appendChild(pendingTime);
+        msgContainer.appendChild(pendingWrapper);
+        warRoomScrollToBottom();
+      }
     }, 2000);
-
 
     requestBackend(payload)
     .then(data => {
-        warroomPendingCount--;
+      warroomPendingCount--;
+      clearTimeout(warroomThinkingTimer);
+      const loadingEl = document.getElementById('warroom-pending-wrapper');
+      if (loadingEl) loadingEl.remove();
+
+      if (data && data.isSilent) return;
+
+      const replyTimeData = processMessageContent((data && data.reply) ? data.reply : "");
+      if (replyTimeData.date !== lastWarRoomDate) {
+        const dateDiv = document.createElement('div');
+        dateDiv.className = 'date-divider';
+        dateDiv.innerHTML = `<span>${replyTimeData.date}</span>`;
+        msgContainer.appendChild(dateDiv);
+        lastWarRoomDate = replyTimeData.date;
+      }
+
+      const repWrapper = document.createElement('div');
+      repWrapper.className = 'msg-wrapper left';
+
+      const aiBubble = document.createElement('div');
+      aiBubble.classList.add('msg-bubble', 'msg-warroom');
+      aiBubble.innerHTML = `<strong>${advisorIcon}戰情顧問：</strong><br>` + formatMessageWithPreview(replyTimeData.text, data);
        
-        if (data && data.isSilent) return;
+      const repTime = document.createElement('div');
+      repTime.className = 'msg-time';
+      repTime.innerText = replyTimeData.time;
 
-
-        clearTimeout(warroomThinkingTimer);
-        const loadingEl = document.getElementById('warroom-pending-wrapper');
-        if (loadingEl) loadingEl.remove();
-
-
-        const replyTimeData = processMessageContent((data && data.reply) ? data.reply : "");
-        if (replyTimeData.date !== lastWarRoomDate) {
-            const dateDiv = document.createElement('div');
-            dateDiv.className = 'date-divider';
-            dateDiv.innerHTML = `<span>${replyTimeData.date}</span>`;
-            msgContainer.appendChild(dateDiv);
-            lastWarRoomDate = replyTimeData.date;
-        }
-
-
-        const repWrapper = document.createElement('div');
-        repWrapper.className = 'msg-wrapper left';
-
-
-        const aiBubble = document.createElement('div');
-        aiBubble.classList.add('msg-bubble', 'msg-warroom');
-        aiBubble.innerHTML = `<strong>${advisorIcon}戰情顧問：</strong><br>` + formatMessageWithPreview(replyTimeData.text, data);
+      repWrapper.appendChild(aiBubble);
+      repWrapper.appendChild(repTime);
+      msgContainer.appendChild(repWrapper);
        
-        const repTime = document.createElement('div');
-        repTime.className = 'msg-time';
-        repTime.innerText = replyTimeData.time;
-
-
-        repWrapper.appendChild(aiBubble);
-        repWrapper.appendChild(repTime);
-        msgContainer.appendChild(repWrapper);
-       
-        warRoomScrollToBottom();
+      warRoomScrollToBottom();
     })
     .catch(err => {
-        warroomPendingCount--;
-        if (warroomPendingCount === 0) {
-            const loadingEl = document.getElementById('warroom-pending-wrapper');
-            if (loadingEl) loadingEl.remove();
-            displayErrorInChat('warroom-chat-messages', '戰情室連線失敗，請檢查網路！');
-        }
-        console.error(err);
+      warroomPendingCount--;
+      if (warroomPendingCount === 0) {
+        const loadingEl = document.getElementById('warroom-pending-wrapper');
+        if (loadingEl) loadingEl.remove();
+        displayErrorInChat('warroom-chat-messages', '戰情室連線失敗，請檢查網路！');
+      }
+      console.error(err);
     });
   }
 
@@ -2236,37 +3834,124 @@ function switchTab(tabId) {
     const msgContainer = document.getElementById('warroom-chat-messages');
     msgContainer.scrollTop = msgContainer.scrollHeight;
   }
+
   
-  // 動態同步手機實際可視高度與位移（修正 iOS 鍵盤彈出白屏與任意縮放跑版）
+  // 動態同步 GitHub / GAS 雙環境、主畫面獨立模式（Standalone）與鍵盤彈起自適應
+  let baseViewportHeight = window.innerHeight || 0;
+
+
+  function initHomeScreenMetadata() {
+    if (document.getElementById('gx-dynamic-manifest')) return;
+    const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#ffffff"/><rect x="10" y="10" width="160" height="160" rx="32" fill="none" stroke="#3A7CB8" stroke-width="6"/><path d="M90 48L44 72l46 24 46-24-46-24zM44 114l46 24 46-24M44 93l46 24 46-24" fill="none" stroke="#3A7CB8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+    const appleIcon = document.createElement('link');
+    appleIcon.rel = 'apple-touch-icon';
+    appleIcon.href = iconDataUrl;
+    document.head.appendChild(appleIcon);
+
+    const manifestObj = {
+      name: 'AI智能特助',
+      short_name: 'AI特助',
+      display: 'standalone',
+      background_color: '#ffffff',
+      theme_color: '#ffffff',
+      icons: [{ src: iconDataUrl, sizes: '180x180', type: 'image/svg+xml' }]
+    };
+    const manifestLink = document.createElement('link');
+    manifestLink.id = 'gx-dynamic-manifest';
+    manifestLink.rel = 'manifest';
+    manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+    document.head.appendChild(manifestLink);
+  }
+  initHomeScreenMetadata();
+
+
+  function detectRuntimeAndStandaloneMode() {
+    const host = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : '';
+    const isEmbedded = (window.top !== window.self);
+    const isGasEnv = isEmbedded || host.includes('googleusercontent.com') || host.includes('script.google.com');
+
+    document.body.classList.toggle('env-gas', isGasEnv);
+    document.body.classList.toggle('env-github', !isGasEnv);
+
+    if (window.innerWidth > 768) {
+      document.body.classList.remove('is-standalone');
+      return;
+    }
+
+    const byMedia = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+    const byIosNav = window.navigator && window.navigator.standalone === true;
+    const screenH = (window.screen && window.screen.height) ? window.screen.height : 0;
+    const outerH = window.outerHeight || screenH;
+    const chromeHeight = (outerH && baseViewportHeight) ? (outerH - baseViewportHeight) : 999;
+    const byFullscreenHeuristic = chromeHeight >= 0 && chromeHeight <= (isGasEnv ? 56 : 24);
+
+    document.body.classList.toggle('is-standalone', Boolean(byMedia || byIosNav || byFullscreenHeuristic));
+  }
+
+
+  function detectStandaloneMode() {
+    detectRuntimeAndStandaloneMode();
+  }
+
+
   function syncAppViewport() {
     const vv = window.visualViewport;
     const h = Math.floor(vv ? vv.height : window.innerHeight);
     const topOffset = vv ? Math.max(0, Math.round(vv.offsetTop)) : 0;
+    if (h > baseViewportHeight) {
+      baseViewportHeight = h;
+    }
+    detectStandaloneMode();
     if (h > 0) {
       document.documentElement.style.setProperty('--app-height', h + 'px');
+      const isKbOpen = window.innerWidth <= 768 && baseViewportHeight > 0 && (baseViewportHeight - h > 130);
+      document.body.classList.toggle('keyboard-open', isKbOpen);
     }
     document.documentElement.style.setProperty('--vv-top', topOffset + 'px');
   }
   syncAppViewport();
   window.addEventListener('resize', syncAppViewport);
-  window.addEventListener('orientationchange', () => setTimeout(syncAppViewport, 120));
+  window.addEventListener('orientationchange', () => {
+    baseViewportHeight = 0;
+    setTimeout(syncAppViewport, 150);
+  });
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', syncAppViewport);
     window.visualViewport.addEventListener('scroll', syncAppViewport);
   }
+  document.addEventListener('focusout', () => {
+    setTimeout(() => {
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) {
+        document.body.classList.remove('keyboard-open');
+        window.scrollTo(0, 0);
+        syncAppViewport();
+      }
+    }, 140);
+  });
   document.addEventListener('focusin', (e) => {
-    if (e.target && e.target.classList && e.target.classList.contains('chat-input')) {
+    const target = e.target;
+    if (!target) return;
+    const tag = target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
       setTimeout(() => {
         window.scrollTo(0, 0);
         syncAppViewport();
-        const activeTab = document.querySelector('.tab-content.active-tab');
-        const msgBox = activeTab ? activeTab.querySelector('.chat-messages') : null;
-        if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
-      }, 120);
+        if (target.classList && target.classList.contains('chat-input')) {
+          const activeTab = document.querySelector('.tab-content.active-tab');
+          const msgBox = activeTab ? activeTab.querySelector('.chat-messages') : null;
+          if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
+        } else if (typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 220);
     }
   });
 
-  // 自動將現有 SVG 替換為極簡質感線條圖標 (Feather Icons)
+
+  // 自動將現有 SVG 替換為極簡質感線條圖標
   document.addEventListener('DOMContentLoaded', () => {
     const setLineIcon = (selector, pathHtml) => {
       document.querySelectorAll(selector).forEach(el => {
@@ -2274,7 +3959,6 @@ function switchTab(tabId) {
         el.setAttribute('viewBox', '0 0 24 24');
       });
     };
-    // 附件/多媒體/語音/發送 等替換為極簡線條
     setLineIcon('.icon-btn[title="多媒體"] svg', '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>');
     setLineIcon('.icon-btn[title="文件"] svg', '<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>');
     setLineIcon('.icon-btn[title="語音"] svg', '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line>');
