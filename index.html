@@ -80,6 +80,7 @@
     overflow: hidden;
     overscroll-behavior: none;
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -152,7 +153,7 @@
     margin-bottom: 14px;
     border: 1px solid var(--border-light);
     border-radius: 10px;
-    font-size: 1rem;
+    font-size: 16px;
     outline: none;
     transition: all 0.25s;
     background-color: #fafafa;
@@ -198,11 +199,14 @@
     border-bottom: 1px solid var(--border-light);
     z-index: 100;
     position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
   }
 
   .tab-btn {
-    flex: 1;
+    flex: 1 0 auto;
     min-height: 48px;
+    padding: 0 12px;
     background: transparent;
     border: none;
     font-size: 15px;
@@ -234,8 +238,8 @@
   .ai-switch-bar {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 0 14px;
+    gap: 10px;
+    padding: 0 12px;
     border-left: 1px solid var(--border-light);
     border-right: 1px solid var(--border-light);
     flex-shrink: 0;
@@ -344,6 +348,90 @@
     border-color: var(--gx-blue);
   }
 
+  .gx-unread-badge {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: #FF3B30;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-sizing: border-box;
+  }
+
+  .gx-unread-badge.is-visible {
+    display: inline-flex;
+  }
+
+  .gx-unread-badge.gx-unread-float {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    border: 1.5px solid #ffffff;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .gx-unread-badge.gx-badge-pop {
+    animation: gxBadgePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes gxBadgePop {
+    0% { transform: scale(0.75); }
+    65% { transform: scale(1.16); }
+    100% { transform: scale(1); }
+  }
+
+  .badge-perm-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border: none;
+    background: transparent;
+    color: #9e9e9e;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .badge-perm-btn:hover {
+    background-color: #fafafa;
+  }
+
+  .badge-perm-btn.is-granted {
+    color: #42c766;
+  }
+
+  .badge-perm-btn.is-denied {
+    color: #d32f2f;
+  }
+
+  .drawer-switch-row .badge-perm-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sidebar-header-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+  }
+
   .mobile-nav-backdrop {
     display: none;
     position: fixed;
@@ -361,7 +449,7 @@
     position: fixed;
     top: var(--vv-top, 0px);
     left: 0;
-    width: min(148px, 46vw);
+    width: min(172px, 56vw);
     height: 100dvh;
     height: var(--app-height, 100dvh);
     padding: calc(14px + var(--mobile-top-guard)) 14px calc(16px + var(--safe-bottom));
@@ -371,7 +459,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 8px;
     transform: translateX(-105%);
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 350;
@@ -399,6 +487,7 @@
     gap: 10px;
     cursor: pointer;
     transition: all 0.2s ease;
+    flex-shrink: 0;
   }
 
   .drawer-nav-btn:hover {
@@ -472,6 +561,7 @@
   .badge-client { background-color: #dcf8c6; color: #2b5a10; }
   .badge-ai { background-color: #e3f2fd; color: #0d47a1; }
   .badge-urgent { background-color: #ffebee; color: #c62828; border: 1px solid #ef9a9a; animation: pulse 2s infinite; }
+
   .badge-label {
     background-color: #f4f6f8;
     border: 1px solid var(--border-light);
@@ -542,8 +632,8 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    height: 38px;
-    padding: 0 11px;
+    min-height: 38px;
+    padding: 4px 11px;
     border: 1px solid #e5e8ec;
     border-radius: 10px;
     background-color: #f8fafc;
@@ -574,7 +664,7 @@
     min-width: 0;
     border: none;
     background: transparent;
-    font-size: 14px;
+    font-size: 15px;
     font-family: inherit;
     color: var(--text-dark);
     outline: none;
@@ -586,69 +676,10 @@
     font-size: 13px;
   }
 
-  @media (max-width: 768px) {
-    #view-admin .chat-header {
-      padding: 0;
-      min-height: 0;
-      gap: 0;
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .admin-header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      padding: calc(10px + var(--mobile-top-guard)) 12px 10px 16px;
-      min-height: calc(58px + var(--mobile-top-guard));
-      box-sizing: border-box;
-    }
-    #view-admin #chat-title {
-      order: 1;
-      flex: 1;
-      min-width: 0;
-    }
-    #admin-search-toggle-btn {
-      order: 2;
-      flex-shrink: 0;
-    }
-    .admin-tag-inputs-wrap {
-      order: 2;
-      width: 100%;
-      max-width: 100%;
-      padding: 8px 12px 10px;
-      gap: 8px;
-      border-top: 1px solid #f0f2f5;
-      background-color: #fafbfc;
-      box-sizing: border-box;
-    }
-    .admin-tag-field {
-      flex: 1 1 0;
-      min-width: 0;
-      height: 38px;
-      padding: 0 10px;
-      background-color: #ffffff;
-      border-color: #e4e8ec;
-    }
-    .admin-tag-input {
-      font-size: 16px;
-    }
-    body.keyboard-open.has-mobile-nav #view-admin .admin-header-top {
-      padding-top: 6px;
-      padding-bottom: 6px;
-      min-height: 48px;
-    }
-    body.keyboard-open #view-admin .admin-tag-inputs-wrap {
-      padding: 6px 12px 8px;
-    }
-  }
-
-   
   .header-icon-btn {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
     border-radius: 10px;
     border: 1px solid #e5e8ec;
     background-color: #ffffff;
@@ -661,6 +692,7 @@
     transition: all 0.2s ease;
     flex-shrink: 0;
   }
+
   .header-icon-btn:hover,
   .header-icon-btn.active {
     border-color: var(--gx-blue);
@@ -671,6 +703,7 @@
   .chat-search-bar {
     display: none;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
     padding: 8px 12px;
     background-color: #ffffff;
@@ -680,13 +713,15 @@
     box-sizing: border-box;
     z-index: 9;
   }
+
   .chat-search-bar.open {
     display: flex;
   }
+
   .chat-search-input {
-    flex: 1;
+    flex: 1 1 160px;
     min-width: 0;
-    min-height: 38px;
+    min-height: 40px;
     padding: 6px 12px;
     border: 1px solid var(--border-light);
     border-radius: 10px;
@@ -696,10 +731,12 @@
     outline: none;
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
+
   .chat-search-input:focus {
     background-color: #ffffff;
     border-color: var(--gx-blue);
   }
+
   .chat-search-count {
     font-size: 12px;
     color: #888;
@@ -708,10 +745,11 @@
     padding: 0 4px;
     flex-shrink: 0;
   }
+
   .chat-search-nav-btn {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
     border-radius: 10px;
     border: 1px solid var(--border-light);
     background-color: #ffffff;
@@ -724,11 +762,13 @@
     flex-shrink: 0;
     transition: all 0.2s ease;
   }
+
   .chat-search-nav-btn:hover:not(:disabled) {
     border-color: var(--gx-blue);
     color: var(--gx-blue);
     background-color: #f7fbff;
   }
+
   .chat-search-nav-btn:disabled {
     opacity: 0.4;
     cursor: not-allowed;
@@ -740,18 +780,24 @@
     padding: 0 2px;
     border-radius: 3px;
   }
+
   .msg-bubble.search-match-active {
     box-shadow: 0 0 0 2px var(--gx-yellow);
   }
+
   .msg-bubble.search-match-active mark.chat-search-mark {
     background-color: var(--gx-yellow);
   }
 
+
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+
 
   .badge svg { width: 14px; height: 14px; margin-right: 4px; fill: currentColor; }
 
+
   .chat-area { flex: 1; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--chat-bg); position: relative; }
+
 
   .chat-header {
     background-color: #ffffff; color: var(--text-dark); padding: 15px 20px 15px 45px; text-align: left;
@@ -821,7 +867,7 @@
   .msg-ai { border: 1px solid var(--bot-msg-border); color: var(--text-dark); border-bottom-right-radius: 4px; }
   .msg-admin { border: 1px solid var(--admin-msg-border); color: var(--text-dark); border-bottom-right-radius: 4px; }
   .msg-warroom { border: 1px solid var(--warroom-msg-border); color: var(--text-dark); border-bottom-left-radius: 4px; }
-
+ 
   .msg-pending { opacity: 0.8; animation: breathe 1.5s infinite ease-in-out; }
   @keyframes breathe { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
 
@@ -1036,39 +1082,131 @@
     font-weight: bold;
   }
 
+  .msg-bubble.msg-media-only {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 14px;
+    max-width: min(300px, 75%);
+    flex-shrink: 0;
+  }
+
   .chat-media-wrap {
     margin-top: 8px;
     display: flex;
     flex-direction: column;
     gap: 6px;
     max-width: 100%;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .chat-media-wrap:first-child {
+    margin-top: 0;
   }
 
   .chat-media-img {
     display: block;
-    max-width: 100%;
-    max-height: 240px;
+    max-width: min(280px, 100%);
+    max-height: 320px;
     width: auto;
     height: auto;
     object-fit: contain;
-    border-radius: 10px;
+    border-radius: 14px;
     border: 1px solid var(--border-light);
+    background-color: #f4f6f9;
     cursor: zoom-in;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.22s ease;
+  }
+
+  .chat-media-img.is-loading {
+    width: min(220px, 64vw);
+    min-width: 160px;
+    height: 150px;
+    min-height: 112px;
+    object-fit: cover;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%23b5bec9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21 15 16 10 5 21'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 32px 32px;
+    animation: gxMediaPulse 1.4s infinite ease-in-out;
+  }
+
+  .chat-media-img.is-loaded {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    background-color: #ffffff;
+    background-image: none;
+    animation: none;
+    opacity: 1;
   }
 
   .chat-media-img:hover {
-    opacity: 0.9;
+    opacity: 0.92;
   }
 
   .chat-sticker-img {
     display: block;
+    width: 124px;
+    height: 124px;
+    min-width: 88px;
+    min-height: 88px;
     max-width: 132px;
     max-height: 132px;
-    width: auto;
-    height: auto;
     object-fit: contain;
+    background-color: transparent;
     cursor: zoom-in;
+  }
+
+  .chat-sticker-img.is-loading {
+    border-radius: 14px;
+    background-color: #f4f6f9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%23b5bec9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21 15 16 10 5 21'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 28px 28px;
+    animation: gxMediaPulse 1.4s infinite ease-in-out;
+  }
+
+  .chat-sticker-img.is-loaded {
+    background-color: transparent;
+    background-image: none;
+    animation: none;
+  }
+
+  .chat-media-fallback {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background-color: #fafafa;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.4;
+    text-decoration: none;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    box-sizing: border-box;
+  }
+
+  a.chat-media-fallback {
+    color: var(--gx-blue);
+  }
+
+  a.chat-media-fallback:hover {
+    background-color: #f0f6fc;
+    border-color: var(--gx-blue);
+  }
+
+  @keyframes gxMediaPulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
   }
 
   .sticker-caption-note {
@@ -1233,6 +1371,638 @@
     background: rgba(255, 255, 255, 0.3);
   }
 
+  .pending-thumb-img {
+    cursor: pointer;
+  }
+
+   
+  .gx-ed-overlay {
+    display: none;
+    position: fixed;
+    top: var(--vv-top, 0px);
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    height: var(--app-height, 100dvh);
+    background-color: rgba(11, 12, 15, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 10050;
+    flex-direction: column;
+    overflow: hidden;
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .gx-ed-overlay.active {
+    display: flex;
+  }
+
+  .gx-ed-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 58px;
+    padding: 8px 12px;
+    flex-shrink: 0;
+    z-index: 6;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gx-ed-top-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .gx-ed-icon-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: rgba(24, 26, 32, 0.78);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.12s ease;
+  }
+
+  .gx-ed-icon-btn:hover:not(:disabled) {
+    background-color: rgba(58, 124, 184, 0.35);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .gx-ed-icon-btn:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  .gx-ed-icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .gx-ed-icon-btn.is-active {
+    background-color: var(--gx-blue);
+    border-color: var(--gx-blue);
+    color: #ffffff;
+  }
+
+  .gx-ed-icon-btn.is-danger {
+    color: #ff6b63;
+    border-color: rgba(255, 107, 99, 0.45);
+  }
+
+  .gx-ed-icon-btn.is-danger:hover:not(:disabled) {
+    background-color: rgba(211, 47, 47, 0.28);
+    border-color: #ff6b63;
+  }
+
+  .gx-ed-icon-btn.is-send {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--gx-blue);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .gx-ed-icon-btn.is-send:hover:not(:disabled) {
+    background-color: var(--gx-blue);
+    border-color: var(--gx-blue);
+    color: #ffffff;
+  }
+
+  .gx-ed-icon-btn.is-confirm {
+    background-color: var(--gx-green);
+    border-color: var(--gx-green);
+    color: #1f2b09;
+  }
+
+  .gx-ed-workspace {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .gx-ed-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 64px 8px 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .gx-ed-canvas {
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48);
+    touch-action: none;
+    background-color: #16181d;
+    max-width: none;
+  }
+
+   
+  .gx-ed-rail {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 8;
+    max-height: calc(100% - 12px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 2px;
+  }
+
+  .gx-ed-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+   
+  .gx-ed-crop-layer {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .gx-ed-crop-layer.active {
+    display: block;
+  }
+
+  .gx-ed-crop-box {
+    position: absolute;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.56);
+    pointer-events: auto;
+    touch-action: none;
+    cursor: move;
+    box-sizing: border-box;
+  }
+
+  .gx-ed-crop-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.32) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.32) 1px, transparent 1px);
+    background-size: 33.333% 33.333%;
+    background-position: -0.5px -0.5px;
+  }
+
+  .gx-ed-crop-handle {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    touch-action: none;
+    pointer-events: auto;
+    box-sizing: border-box;
+  }
+
+  .gx-ed-crop-handle::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: #ffffff;
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .gx-ed-crop-handle[data-handle="nw"] { top: -10px; left: -10px; cursor: nwse-resize; }
+  .gx-ed-crop-handle[data-handle="nw"]::after { top: 8px; left: 8px; border-top-width: 3.5px; border-left-width: 3.5px; }
+
+  .gx-ed-crop-handle[data-handle="ne"] { top: -10px; right: -10px; cursor: nesw-resize; }
+  .gx-ed-crop-handle[data-handle="ne"]::after { top: 8px; right: 8px; border-top-width: 3.5px; border-right-width: 3.5px; }
+
+  .gx-ed-crop-handle[data-handle="sw"] { bottom: -10px; left: -10px; cursor: nesw-resize; }
+  .gx-ed-crop-handle[data-handle="sw"]::after { bottom: 8px; left: 8px; border-bottom-width: 3.5px; border-left-width: 3.5px; }
+
+  .gx-ed-crop-handle[data-handle="se"] { bottom: -10px; right: -10px; cursor: nwse-resize; }
+  .gx-ed-crop-handle[data-handle="se"]::after { bottom: 8px; right: 8px; border-bottom-width: 3.5px; border-right-width: 3.5px; }
+
+   
+  .gx-ed-subpanel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 14px;
+    background-color: rgba(18, 20, 26, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+    z-index: 7;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gx-ed-subpanel.active {
+    display: flex;
+  }
+
+  .gx-ed-subrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .gx-ed-swatch {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .gx-ed-swatch.is-active {
+    border-color: #ffffff;
+    transform: scale(1.14);
+    box-shadow: 0 0 0 2px var(--gx-blue);
+  }
+
+  .gx-ed-size-btn {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: rgba(255, 255, 255, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .gx-ed-size-btn.is-active {
+    border-color: var(--gx-blue);
+    background-color: rgba(58, 124, 184, 0.34);
+  }
+
+  .gx-ed-size-dot {
+    border-radius: 50%;
+    background-color: #ffffff;
+    display: block;
+  }
+
+  .gx-ed-field-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .gx-ed-label-2 {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .gx-ed-select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(32, 35, 42, 0.96);
+    color: #ffffff;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .gx-ed-filter-strip {
+    display: flex;
+    align-items: center;
+    justify-content: safe center;
+    gap: 10px;
+    overflow-x: auto;
+    width: 100%;
+    padding: 2px 0;
+    scrollbar-width: none;
+  }
+
+  .gx-ed-filter-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gx-ed-filter-btn {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    min-height: 54px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    background-color: #1c1f26;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .gx-ed-filter-btn.is-active {
+    border-color: var(--gx-blue);
+    transform: scale(1.06);
+  }
+
+  .gx-ed-filter-btn canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+   
+  .gx-ed-bottombar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 68px;
+    padding: 10px 14px;
+    flex-shrink: 0;
+    z-index: 6;
+    background-color: rgba(11, 12, 15, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gx-ed-bottom-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+   
+  .gx-ed-text-modal {
+    display: none;
+    position: fixed;
+    top: var(--vv-top, 0px);
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    height: var(--app-height, 100dvh);
+    background-color: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 10080;
+    align-items: center;
+    justify-content: center;
+    padding: calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+    box-sizing: border-box;
+  }
+
+  .gx-ed-text-modal.active {
+    display: flex;
+  }
+
+  .gx-ed-text-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 100%;
+    overflow-y: auto;
+    background-color: #1c1f26;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  .gx-ed-text-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .gx-ed-textarea {
+    width: 100%;
+    min-height: 92px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .gx-ed-textarea:focus {
+    border-color: var(--gx-blue);
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .gx-ed-bg-chip {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .gx-ed-bg-chip.is-active {
+    border-color: var(--gx-blue);
+    box-shadow: 0 0 0 2px rgba(58, 124, 184, 0.35);
+  }
+
+  .gx-ed-text-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  @media (min-width: 769px) {
+    .gx-ed-stage {
+      padding: 14px 80px;
+    }
+    .gx-ed-rail {
+      right: 18px;
+      gap: 12px;
+    }
+  }
+
+  @media (max-height: 580px) {
+    .gx-ed-rail {
+      gap: 6px;
+    }
+    .gx-ed-topbar {
+      min-height: 52px;
+      padding: 4px 10px;
+    }
+    .gx-ed-bottombar {
+      min-height: 58px;
+      padding: 6px 12px;
+    }
+  }
+
+   
+  .gx-ed-ocr-modal {
+    display: none;
+    position: fixed;
+    top: var(--vv-top, 0px);
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    height: var(--app-height, 100dvh);
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 10090;
+    align-items: center;
+    justify-content: center;
+    padding: calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+    box-sizing: border-box;
+  }
+
+  .gx-ed-ocr-modal.active {
+    display: flex;
+  }
+
+  .gx-ed-ocr-card {
+    width: 100%;
+    max-width: 480px;
+    max-height: 100%;
+    overflow-y: auto;
+    background-color: #1c1f26;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  .gx-ed-ocr-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .gx-ed-ocr-status {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .gx-ed-ocr-status.active {
+    display: flex;
+  }
+
+  .gx-ed-ocr-spinner {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-top-color: var(--gx-blue);
+    animation: gxEdSpin 0.8s linear infinite;
+  }
+
+  @keyframes gxEdSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .gx-ed-ocr-textarea {
+    width: 100%;
+    min-height: 160px;
+    max-height: 46dvh;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.6;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .gx-ed-ocr-textarea:focus {
+    border-color: var(--gx-blue);
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .gx-ed-ocr-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
   .icon-btn.recording svg {
     stroke: #d32f2f;
     animation: pulse 1.2s infinite;
@@ -1307,30 +2077,6 @@
     color: #ffffff;
   }
 
-   
-  .gx-toast {
-    position: fixed;
-    bottom: calc(24px + var(--safe-bottom));
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background-color: #2d2d2d;
-    color: #ffffff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 14px;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.25s ease;
-    z-index: 9000;
-    max-width: 90vw;
-    text-align: center;
-  }
-
-  .gx-toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
   @media (max-width: 768px) {
     #tab-navbar {
       display: none !important;
@@ -1358,8 +2104,22 @@
       line-height: 1.35;
       flex-wrap: wrap;
     }
-    body.has-mobile-nav #view-admin .chat-header {
-      padding-left: 104px;
+    #view-admin .chat-header {
+      padding: 0 !important;
+      min-height: 0;
+      gap: 0;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .admin-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: calc(10px + var(--mobile-top-guard)) 12px 10px 104px;
+      min-height: calc(60px + var(--mobile-top-guard));
+      box-sizing: border-box;
     }
     body.has-mobile-nav #view-admin .back-btn {
       top: calc(12px + var(--mobile-top-guard));
@@ -1369,6 +2129,38 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+    #view-admin #chat-title {
+      order: 1;
+      flex: 1;
+      min-width: 0;
+    }
+    #admin-search-toggle-btn {
+      order: 2;
+      flex-shrink: 0;
+    }
+    .admin-tag-inputs-wrap {
+      order: 2;
+      width: 100%;
+      max-width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 12px 10px;
+      gap: 8px;
+      border-top: 1px solid #f0f2f5;
+      background-color: #fafbfc;
+      box-sizing: border-box;
+    }
+    .admin-tag-field {
+      width: 100%;
+      flex: none;
+      min-height: 40px;
+      padding: 4px 12px;
+      background-color: #ffffff;
+      border-color: #e4e8ec;
+    }
+    .admin-tag-input {
+      font-size: 16px;
     }
     body:not(.has-mobile-nav) .chat-header {
       padding-top: calc(14px + var(--mobile-top-guard));
@@ -1392,7 +2184,11 @@
     .chat-area { width: 100%; height: 100%; }
     .back-btn { display: inline-flex; align-items: center; justify-content: center; }
     .chat-messages { padding: 14px 12px; gap: 12px; }
-    .msg-bubble { max-width: 84%; padding: 10px 14px; font-size: clamp(0.9rem, 3.8vw, 1rem); overflow-wrap: break-word; word-break: break-word; }
+    .msg-bubble { max-width: 84%; padding: 10px 14px; font-size: clamp(0.9rem, 3.8vw, 1rem); overflow-wrap: break-word; word-break: break-word; min-width: 0; }
+    .msg-bubble.msg-media-only { max-width: min(260px, 74vw); padding: 0; }
+    .chat-media-img { max-width: min(250px, 70vw); max-height: 300px; }
+    .chat-media-img.is-loading { width: min(210px, 60vw); height: 144px; }
+    .chat-sticker-img { width: 112px; height: 112px; }
     .user-item { padding: 14px 16px; gap: 10px; }
     .user-name { font-size: clamp(0.9rem, 3.8vw, 1rem); }
 
@@ -1407,8 +2203,16 @@
     body.keyboard-open .mobile-hamburger-btn {
       top: calc(4px + var(--vv-top, 0px));
     }
+    body.keyboard-open.has-mobile-nav #view-admin .admin-header-top {
+      padding-top: 6px;
+      padding-bottom: 6px;
+      min-height: 48px;
+    }
     body.keyboard-open.has-mobile-nav #view-admin .back-btn {
       top: 6px;
+    }
+    body.keyboard-open #view-admin .admin-tag-inputs-wrap {
+      display: none !important;
     }
     body.keyboard-open .chat-messages {
       padding: 8px 10px;
@@ -1434,6 +2238,30 @@
     .icon-btn { padding: 4px; }
     .send-btn { width: 36px; height: 36px; }
   }
+
+   
+  .gx-toast {
+    position: fixed;
+    bottom: calc(24px + var(--safe-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background-color: #2d2d2d;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 9000;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .gx-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 </style>
 </head>
 <body>
@@ -1455,6 +2283,7 @@
 
 <button id="mobile-hamburger-btn" class="mobile-hamburger-btn" onclick="toggleMobileNav(true)" title="開啟選單" aria-label="開啟選單">
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  <span id="mobile-hamburger-badge" class="gx-unread-badge gx-unread-float" aria-live="polite"></span>
 </button>
 
 <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" onclick="toggleMobileNav(false)"></div>
@@ -1467,6 +2296,7 @@
   <button id="drawer-btn-admin" class="drawer-nav-btn active" onclick="switchTab('admin')" title="訊息" aria-label="訊息">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
     <span>訊息</span>
+    <span id="drawer-unread-badge" class="gx-unread-badge" style="margin-left: auto;" aria-live="polite"></span>
   </button>
   <button id="drawer-btn-client" class="drawer-nav-btn" onclick="switchTab('client')" title="測試" aria-label="測試">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
@@ -1489,6 +2319,9 @@
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
       <span class="gx-pill-track"><span class="gx-pill-thumb"></span></span>
     </button>
+    <button type="button" id="drawer-badge-perm-btn" class="badge-perm-btn" onclick="requestBadgeNotificationPermission(event)" title="點擊開啟桌面紅點數字通知" aria-label="點擊開啟桌面紅點數字通知">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+    </button>
   </div>
   <button id="drawer-btn-logout" class="drawer-nav-btn danger" onclick="logout()" title="登出" aria-label="登出">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
@@ -1501,6 +2334,7 @@
   <button id="btn-admin" class="tab-btn active" onclick="switchTab('admin')" title="訊息" aria-label="訊息">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
     <span>訊息</span>
+    <span id="desktop-unread-badge" class="gx-unread-badge" aria-live="polite"></span>
   </button>
   <button id="btn-client" class="tab-btn" onclick="switchTab('client')" title="測試" aria-label="測試">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
@@ -1523,6 +2357,9 @@
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
       <span class="gx-pill-track"><span class="gx-pill-thumb"></span></span>
     </button>
+    <button type="button" id="desktop-badge-perm-btn" class="badge-perm-btn" onclick="requestBadgeNotificationPermission(event)" title="點擊開啟桌面紅點數字通知" aria-label="點擊開啟桌面紅點數字通知">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+    </button>
   </div>
   <button id="btn-logout" class="tab-btn" onclick="logout()" style="flex: 0.7; color: #d32f2f;" title="登出" aria-label="登出">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
@@ -1534,7 +2371,7 @@
 <div id="view-admin" class="tab-content">
   <div id="app-container">
     <div id="sidebar" class="sidebar">
-      <div class="sidebar-header">系統監控台</div>
+      <div class="sidebar-header"><span class="sidebar-header-inner"><span>系統監控台</span><span id="sidebar-unread-badge" class="gx-unread-badge" aria-live="polite"></span></span></div>
       <div id="user-list" class="user-list">
         <div style="padding: 20px; text-align: center; color: #888;">正在載入資料庫...</div>
       </div>
@@ -1553,11 +2390,11 @@
         <div id="admin-tag-inputs-wrap" class="admin-tag-inputs-wrap" style="display: none;">
           <label class="admin-tag-field" for="admin-tag-name-input">
             <span class="admin-tag-label">姓名</span>
-            <input type="text" id="admin-tag-name-input" class="admin-tag-input" placeholder="請輸入姓名。" onchange="saveAdminUserProfileTags()" onkeydown="handleAdminTagInputKey(event, this)">
+            <input type="text" id="admin-tag-name-input" class="admin-tag-input" placeholder="請輸入客戶實際姓名。" onchange="saveAdminUserProfileTags()" onkeydown="handleAdminTagInputKey(event, this)">
           </label>
           <label class="admin-tag-field" for="admin-tag-ref-input">
             <span class="admin-tag-label">轉介</span>
-            <input type="text" id="admin-tag-ref-input" class="admin-tag-input" placeholder="請輸入轉介人。" onchange="saveAdminUserProfileTags()" onkeydown="handleAdminTagInputKey(event, this)">
+            <input type="text" id="admin-tag-ref-input" class="admin-tag-input" placeholder="請輸入轉介紹人名稱。" onchange="saveAdminUserProfileTags()" onkeydown="handleAdminTagInputKey(event, this)">
           </label>
         </div>
       </div>
@@ -1588,20 +2425,20 @@
 
       <div class="chat-input-area">
         <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*')" title="批量或分次上傳圖片與影音" aria-label="批量或分次上傳圖片與影音">
-          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
         </button>
         <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip')" title="批量或分次上傳檔案" aria-label="批量或分次上傳檔案">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
         </button>
         <button id="mic-btn" class="icon-btn" onclick="toggleVoiceRecording(this)" title="語音" aria-label="語音">
-          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
         </button>
 
 
         <textarea id="chat-input" class="chat-input" placeholder="輸入訊息強制接管... (Shift+Enter 換行)" onkeydown="handleKeyPress(event)"></textarea>
        
         <button id="send-btn" class="send-btn" onclick="sendMessage()">
-          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
         </button>
       </div>
     </div>
@@ -1628,20 +2465,20 @@
 
     <div class="chat-input-area">
       <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*')" title="批量或分次上傳圖片與影音" aria-label="批量或分次上傳圖片與影音">
-        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
       </button>
       <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip')" title="批量或分次上傳檔案" aria-label="批量或分次上傳檔案">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
       </button>
       <button class="icon-btn" onclick="toggleVoiceRecording(this)" title="語音" aria-label="語音">
-        <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
       </button>
 
 
       <textarea id="client-chat-input" class="chat-input" placeholder="請輸入訊息... (Shift+Enter 換行)" onkeydown="handleClientKeyPress(event)"></textarea>
      
       <button id="client-send-btn" class="send-btn" onclick="sendClientMessage()">
-        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
       </button>
     </div>
   </div>
@@ -1666,20 +2503,20 @@
 
     <div class="chat-input-area">
       <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*')" title="批量或分次上傳圖片與影音" aria-label="批量或分次上傳圖片與影音">
-        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
       </button>
       <button class="icon-btn" onclick="triggerAddGlobalFiles('image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip')" title="批量或分次上傳檔案" aria-label="批量或分次上傳檔案">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
       </button>
       <button class="icon-btn" onclick="toggleVoiceRecording(this)" title="語音" aria-label="語音">
-        <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
       </button>
 
 
       <textarea id="warroom-chat-input" class="chat-input" placeholder="輸入您的指令或提問... (Shift+Enter 換行)" onkeydown="handleWarRoomKeyPress(event)"></textarea>
      
       <button id="warroom-send-btn" class="send-btn" onclick="sendWarRoomMessage()">
-        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
       </button>
     </div>
   </div>
@@ -1698,9 +2535,270 @@
   <img id="lightbox-img" src="" alt="放大預覽">
 </div>
 
+<div id="gx-img-editor" class="gx-ed-overlay" role="dialog" aria-modal="true" aria-label="圖片編輯器">
+  <div class="gx-ed-topbar">
+    <div class="gx-ed-top-group">
+      <button type="button" id="gx-ed-back-btn" class="gx-ed-icon-btn" onclick="gxEdHandleBack()" title="返回或取消目前工具" aria-label="返回或取消目前工具">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button type="button" id="gx-ed-undo-btn" class="gx-ed-icon-btn" onclick="gxEdUndo()" disabled title="復原上一步" aria-label="復原上一步">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      </button>
+      <button type="button" id="gx-ed-redo-btn" class="gx-ed-icon-btn" onclick="gxEdRedo()" disabled title="重做下一步" aria-label="重做下一步">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+      </button>
+    </div>
+    <div class="gx-ed-top-group">
+      <button type="button" id="gx-ed-del-item-btn" class="gx-ed-icon-btn is-danger" onclick="gxEdDeleteSelectedItem()" style="display: none;" title="取消並刪除選取之文字或標記" aria-label="取消並刪除選取之文字或標記">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+      </button>
+      <button type="button" id="gx-ed-close-btn" class="gx-ed-icon-btn" onclick="closePendingImageEditor()" title="關閉編輯器" aria-label="關閉編輯器">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="gx-ed-workspace">
+    <div id="gx-ed-stage" class="gx-ed-stage">
+      <canvas id="gx-ed-canvas" class="gx-ed-canvas"></canvas>
+      <div id="gx-ed-crop-layer" class="gx-ed-crop-layer">
+        <div id="gx-ed-crop-box" class="gx-ed-crop-box" data-handle="move">
+          <div class="gx-ed-crop-grid"></div>
+          <div class="gx-ed-crop-handle" data-handle="nw"></div>
+          <div class="gx-ed-crop-handle" data-handle="ne"></div>
+          <div class="gx-ed-crop-handle" data-handle="sw"></div>
+          <div class="gx-ed-crop-handle" data-handle="se"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gx-ed-rail" aria-label="圖片編輯工具列">
+      <button type="button" id="gx-ed-tool-crop" class="gx-ed-icon-btn" onclick="gxEdSetTool('crop')" title="裁切與旋轉" aria-label="裁切與旋轉">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"></path><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"></path></svg>
+      </button>
+      <button type="button" id="gx-ed-tool-stamp" class="gx-ed-icon-btn" onclick="gxEdSetTool('stamp')" title="向量標記貼圖" aria-label="向量標記貼圖">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"></path><circle cx="9" cy="10" r="0.8" fill="currentColor"></circle><circle cx="15" cy="10" r="0.8" fill="currentColor"></circle></svg>
+      </button>
+      <button type="button" id="gx-ed-tool-text" class="gx-ed-icon-btn" onclick="gxEdSetTool('text')" title="新增或編輯文字" aria-label="新增或編輯文字">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+      </button>
+      <button type="button" id="gx-ed-tool-draw" class="gx-ed-icon-btn" onclick="gxEdSetTool('draw')" title="線條塗鴉與橡皮擦" aria-label="線條塗鴉與橡皮擦">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path></svg>
+      </button>
+      <button type="button" id="gx-ed-tool-mosaic" class="gx-ed-icon-btn" onclick="gxEdSetTool('mosaic')" title="馬賽克模糊遮蔽" aria-label="馬賽克模糊遮蔽">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><rect x="3" y="3" width="6" height="6" fill="currentColor"></rect><rect x="15" y="3" width="6" height="6" fill="currentColor"></rect><rect x="9" y="9" width="6" height="6" fill="currentColor"></rect><rect x="3" y="15" width="6" height="6" fill="currentColor"></rect><rect x="15" y="15" width="6" height="6" fill="currentColor"></rect></svg>
+      </button>
+      <button type="button" id="gx-ed-tool-filter" class="gx-ed-icon-btn" onclick="gxEdSetTool('filter')" title="濾鏡色調調整" aria-label="濾鏡色調調整">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"></circle><circle cx="8" cy="15" r="5"></circle><circle cx="16" cy="15" r="5"></circle></svg>
+      </button>
+      <button type="button" id="gx-ed-tool-ocr" class="gx-ed-icon-btn" onclick="gxEdRunOcr()" title="轉為文字" aria-label="轉為文字">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path><path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="15" x2="13" y2="15"></line></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="gx-ed-subpanel-crop" class="gx-ed-subpanel">
+    <div class="gx-ed-subrow">
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdRotate(-1)" title="向左旋轉90度" aria-label="向左旋轉90度">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 2v6h6"></path><path d="M2.66 15.57a10 10 0 1 0 .57-8.38"></path></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdRotate(1)" title="向右旋轉90度" aria-label="向右旋轉90度">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"></path><path d="M21.34 15.57a10 10 0 1 1-.57-8.38"></path></svg>
+      </button>
+      <label class="gx-ed-field-inline" for="gx-ed-crop-aspect">
+        <span class="gx-ed-label-2">比例</span>
+        <select id="gx-ed-crop-aspect" class="gx-ed-select" onchange="gxEdChangeCropAspect(this.value)">
+          <option value="free">自由比例</option>
+          <option value="1">1:1</option>
+          <option value="0.8">4:5</option>
+          <option value="1.7777778">16:9</option>
+          <option value="0.5625">9:16</option>
+        </select>
+      </label>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdCancelCrop()" title="取消裁切" aria-label="取消裁切">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn is-confirm" onclick="gxEdCommitCrop()" title="套用裁切" aria-label="套用裁切">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="gx-ed-subpanel-stamp" class="gx-ed-subpanel">
+    <div class="gx-ed-subrow">
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdAddStamp('circle')" title="加入圓圈標記" aria-label="加入圓圈標記">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"></circle></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdAddStamp('rect')" title="加入方框標記" aria-label="加入方框標記">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="2"></rect></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdAddStamp('arrow')" title="加入箭頭標記" aria-label="加入箭頭標記">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="10 5 19 5 19 14"></polyline></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdAddStamp('check')" title="加入勾選標記" aria-label="加入勾選標記">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdAddStamp('cross')" title="加入叉號標記" aria-label="加入叉號標記">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdAddStamp('star')" title="加入星號標記" aria-label="加入星號標記">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdResizeSelected(-0.02)" title="縮小標記" aria-label="縮小標記">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdResizeSelected(0.02)" title="放大標記" aria-label="放大標記">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+    </div>
+    <div id="gx-ed-stamp-colors" class="gx-ed-subrow"></div>
+  </div>
+
+  <div id="gx-ed-subpanel-text" class="gx-ed-subpanel">
+    <div class="gx-ed-subrow">
+      <button type="button" class="gx-ed-icon-btn is-active" onclick="gxEdOpenTextModal(false)" title="新增文字" aria-label="新增文字">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+      <button type="button" id="gx-ed-text-edit-btn" class="gx-ed-icon-btn" onclick="gxEdOpenTextModal(true)" disabled title="修改選取文字" aria-label="修改選取文字">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+      </button>
+      <button type="button" id="gx-ed-text-minus-btn" class="gx-ed-icon-btn" onclick="gxEdResizeSelected(-0.012)" disabled title="縮小文字" aria-label="縮小文字">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+      <button type="button" id="gx-ed-text-plus-btn" class="gx-ed-icon-btn" onclick="gxEdResizeSelected(0.012)" disabled title="放大文字" aria-label="放大文字">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+      <button type="button" id="gx-ed-text-bg-btn" class="gx-ed-icon-btn" onclick="gxEdCycleSelectedTextBg()" disabled title="切換文字底色" aria-label="切換文字底色">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+      </button>
+      <button type="button" id="gx-ed-text-del-btn" class="gx-ed-icon-btn is-danger" onclick="gxEdDeleteSelectedItem()" disabled title="取消並刪除選取文字" aria-label="取消並刪除選取文字">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+      </button>
+    </div>
+    <div id="gx-ed-text-colors" class="gx-ed-subrow"></div>
+  </div>
+
+  <div id="gx-ed-subpanel-draw" class="gx-ed-subpanel">
+    <div class="gx-ed-subrow">
+      <button type="button" id="gx-ed-draw-pen-btn" class="gx-ed-icon-btn is-active" onclick="gxEdSetDrawMode('pen')" title="畫筆繪製線條" aria-label="畫筆繪製線條">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>
+      </button>
+      <button type="button" id="gx-ed-draw-erase-btn" class="gx-ed-icon-btn" onclick="gxEdSetDrawMode('erase')" title="橡皮擦擦除線條" aria-label="橡皮擦擦除線條">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a1 1 0 0 1 0-1.4l9.6-9.6a1 1 0 0 1 1.4 0l6.6 6.6a1 1 0 0 1 0 1.4L14 20"></path><path d="M6.5 12.5l5 5"></path></svg>
+      </button>
+      <button type="button" class="gx-ed-size-btn" data-dsize="0.006" onclick="gxEdSetBrushSize(0.006, this)" title="細線條" aria-label="細線條"><span class="gx-ed-size-dot" style="width:6px;height:6px;"></span></button>
+      <button type="button" class="gx-ed-size-btn is-active" data-dsize="0.012" onclick="gxEdSetBrushSize(0.012, this)" title="中線條" aria-label="中線條"><span class="gx-ed-size-dot" style="width:11px;height:11px;"></span></button>
+      <button type="button" class="gx-ed-size-btn" data-dsize="0.022" onclick="gxEdSetBrushSize(0.022, this)" title="粗線條" aria-label="粗線條"><span class="gx-ed-size-dot" style="width:17px;height:17px;"></span></button>
+      <button type="button" class="gx-ed-size-btn" data-dsize="0.036" onclick="gxEdSetBrushSize(0.036, this)" title="特粗線條" aria-label="特粗線條"><span class="gx-ed-size-dot" style="width:23px;height:23px;"></span></button>
+      <button type="button" class="gx-ed-icon-btn is-danger" onclick="gxEdClearDrawLayer()" title="清空所有塗鴉線條" aria-label="清空所有塗鴉線條">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+      </button>
+    </div>
+    <div id="gx-ed-draw-colors" class="gx-ed-subrow"></div>
+  </div>
+
+  <div id="gx-ed-subpanel-mosaic" class="gx-ed-subpanel">
+    <div class="gx-ed-subrow">
+      <button type="button" id="gx-ed-mosaic-paint-btn" class="gx-ed-icon-btn is-active" onclick="gxEdSetMosaicMode('paint')" title="塗抹馬賽克" aria-label="塗抹馬賽克">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"></rect><rect x="3" y="3" width="6" height="6" fill="currentColor"></rect><rect x="9" y="9" width="6" height="6" fill="currentColor"></rect><rect x="15" y="15" width="6" height="6" fill="currentColor"></rect></svg>
+      </button>
+      <button type="button" id="gx-ed-mosaic-erase-btn" class="gx-ed-icon-btn" onclick="gxEdSetMosaicMode('erase')" title="擦除馬賽克" aria-label="擦除馬賽克">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a1 1 0 0 1 0-1.4l9.6-9.6a1 1 0 0 1 1.4 0l6.6 6.6a1 1 0 0 1 0 1.4L14 20"></path><path d="M6.5 12.5l5 5"></path></svg>
+      </button>
+      <button type="button" class="gx-ed-size-btn" data-msize="0.025" onclick="gxEdSetMosaicSize(0.025, this)" title="小範圍遮蔽" aria-label="小範圍遮蔽"><span class="gx-ed-size-dot" style="width:9px;height:9px;"></span></button>
+      <button type="button" class="gx-ed-size-btn is-active" data-msize="0.045" onclick="gxEdSetMosaicSize(0.045, this)" title="中範圍遮蔽" aria-label="中範圍遮蔽"><span class="gx-ed-size-dot" style="width:15px;height:15px;"></span></button>
+      <button type="button" class="gx-ed-size-btn" data-msize="0.075" onclick="gxEdSetMosaicSize(0.075, this)" title="大範圍遮蔽" aria-label="大範圍遮蔽"><span class="gx-ed-size-dot" style="width:22px;height:22px;"></span></button>
+      <button type="button" class="gx-ed-icon-btn is-danger" onclick="gxEdClearMosaicLayer()" title="清空所有馬賽克" aria-label="清空所有馬賽克">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="gx-ed-subpanel-filter" class="gx-ed-subpanel">
+    <div id="gx-ed-filter-strip" class="gx-ed-filter-strip"></div>
+  </div>
+
+  <div class="gx-ed-bottombar">
+    <div class="gx-ed-bottom-group">
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdDownload()" title="下載編輯後圖片" aria-label="下載編輯後圖片">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      </button>
+    </div>
+    <div class="gx-ed-bottom-group">
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdSaveToPending()" title="套用回預備區" aria-label="套用回預備區">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn is-send" onclick="gxEdDirectSend()" title="直接發送出去" aria-label="直接發送出去">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="gx-ed-text-modal" class="gx-ed-text-modal" onclick="if(event.target===this) gxEdCloseTextModal()">
+  <div class="gx-ed-text-card">
+    <div class="gx-ed-text-field">
+      <label class="gx-ed-label-2" for="gx-ed-text-input">文字</label>
+      <textarea id="gx-ed-text-input" class="gx-ed-textarea" placeholder="請輸入要壓在圖片上的文字內容。"></textarea>
+    </div>
+    <div class="gx-ed-text-field">
+      <span class="gx-ed-label-2">顏色</span>
+      <div id="gx-ed-modal-colors" class="gx-ed-subrow" style="justify-content: flex-start;"></div>
+    </div>
+    <div class="gx-ed-text-field">
+      <span class="gx-ed-label-2">底色</span>
+      <div id="gx-ed-modal-bgs" class="gx-ed-subrow" style="justify-content: flex-start;">
+        <button type="button" class="gx-ed-bg-chip" data-bg="none" onclick="gxEdSetModalBg('none')" style="background:transparent;" title="無底色" aria-label="無底色">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"></line></svg>
+        </button>
+        <button type="button" class="gx-ed-bg-chip" data-bg="dark" onclick="gxEdSetModalBg('dark')" style="background:rgba(20,22,26,0.92);" title="深色底襯" aria-label="深色底襯"></button>
+        <button type="button" class="gx-ed-bg-chip" data-bg="white" onclick="gxEdSetModalBg('white')" style="background:#ffffff;" title="白色底襯" aria-label="白色底襯"></button>
+        <button type="button" class="gx-ed-bg-chip" data-bg="blue" onclick="gxEdSetModalBg('blue')" style="background:#3A7CB8;" title="藍色底襯" aria-label="藍色底襯"></button>
+      </div>
+    </div>
+    <div class="gx-ed-text-actions">
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdCloseTextModal()" title="取消" aria-label="取消">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <button type="button" class="gx-ed-icon-btn is-confirm" onclick="gxEdConfirmTextModal()" title="確認文字" aria-label="確認文字">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="gx-ed-ocr-modal" class="gx-ed-ocr-modal" role="dialog" aria-modal="true" aria-label="文字辨識結果" onclick="if(event.target===this) gxEdCloseOcrModal()">
+  <div class="gx-ed-ocr-card">
+    <div class="gx-ed-ocr-header">
+      <span class="gx-ed-label-2">結果</span>
+      <button type="button" class="gx-ed-icon-btn" onclick="gxEdCloseOcrModal()" title="關閉" aria-label="關閉">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div id="gx-ed-ocr-status" class="gx-ed-ocr-status">
+      <span id="gx-ed-ocr-spinner" class="gx-ed-ocr-spinner"></span>
+      <span id="gx-ed-ocr-status-text">正在辨識圖片中的文字內容，請稍候。</span>
+    </div>
+    <div class="gx-ed-text-field">
+      <label class="gx-ed-label-2" for="gx-ed-ocr-input">文字</label>
+      <textarea id="gx-ed-ocr-input" class="gx-ed-ocr-textarea" placeholder="請檢視或微調辨識出的圖片文字內容。"></textarea>
+    </div>
+    <div class="gx-ed-ocr-actions">
+      <button type="button" id="gx-ed-ocr-copy-btn" class="gx-ed-icon-btn" onclick="gxEdCopyOcrText()" disabled title="複製文字" aria-label="複製文字">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </button>
+      <button type="button" id="gx-ed-ocr-stamp-btn" class="gx-ed-icon-btn" onclick="gxEdApplyOcrToImage()" disabled title="貼到圖片上" aria-label="貼到圖片上">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+      </button>
+      <button type="button" id="gx-ed-ocr-insert-btn" class="gx-ed-icon-btn is-confirm" onclick="gxEdInsertOcrToChat()" disabled title="帶入訊息輸入框" aria-label="帶入訊息輸入框">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"></polyline><path d="M20 4v7a4 4 0 0 1-4 4H4"></path></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
 <input type="file" id="global-file-upload" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" style="display: none;" onchange="handleFileUpload(event)">
 <input type="file" id="global-file-replace" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" style="display: none;" onchange="handleReplaceFileUpload(event)">
-
 
 <script>
   
@@ -1744,14 +2842,13 @@
   const advisorIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: text-bottom; margin-right: 4px;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`;
 
 
-  // 全局變數
+  
   let systemBotName = "智能客服";
   let pendingFileObjs = [];
   let pendingReplaceIndex = -1;
   let lastClientDate = "";
   let lastAdminDate = "";
   let lastWarRoomDate = "";
-  let toastTimer = null;
 
 
   
@@ -1759,25 +2856,6 @@
   let warroomPendingCount = 0;
   let clientThinkingTimer = null;
   let warroomThinkingTimer = null;
-
-
-  function showGxToast(msg) {
-    const el = document.getElementById('gx-toast');
-    if (!el) return;
-    el.innerText = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-  }
-
-
-  function escapeHtmlText(str) {
-    return String(str || '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"');
-  }
 
 
   function displayErrorInChat(containerId, errorMsg) {
@@ -1796,9 +2874,10 @@
     localStorage.removeItem('growthx_user_role');
    
     if (pollingInterval) {
-      clearInterval(pollingInterval);
-      pollingInterval = null;
+        clearInterval(pollingInterval);
+        pollingInterval = null;
     }
+
 
     currentUserEmail = "";
     currentUserName = "";
@@ -1807,6 +2886,7 @@
     selectedUserRowId = null;
     localChatCache = {};
     localUserCache = [];
+
 
     document.getElementById('login-msg').innerText = "";
     document.getElementById('login-name').value = "";
@@ -1817,8 +2897,8 @@
     toggleMobileNav(false);
     document.getElementById('tab-navbar').style.display = 'none';
     document.querySelectorAll('.tab-content').forEach(view => view.classList.remove('active-tab'));
+    resetUnreadBadgeOnLogout();
   }
-
 
   function toggleMobileNav(forceOpen) {
     const drawer = document.getElementById('mobile-nav-drawer');
@@ -1827,25 +2907,6 @@
     const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
     drawer.classList.toggle('open', shouldOpen);
     backdrop.classList.toggle('open', shouldOpen);
-  }
-
-
-  function switchTab(tabId) {
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.drawer-nav-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(view => view.classList.remove('active-tab'));
-
-    const desktopBtn = document.getElementById('btn-' + tabId);
-    if (desktopBtn) desktopBtn.classList.add('active');
-
-    const drawerBtn = document.getElementById('drawer-btn-' + tabId);
-    if (drawerBtn) drawerBtn.classList.add('active');
-
-    const targetView = document.getElementById('view-' + tabId);
-    if (targetView) targetView.classList.add('active-tab');
-
-    toggleMobileNav(false);
-    syncAppViewport();
   }
 
 
@@ -1923,7 +2984,8 @@
     .then(data => {
       if (data && data.botName) {
         systemBotName = data.botName;
-        document.title = systemBotName + " 企業助理與戰略系統";
+        baseDocumentTitle = systemBotName + " 企業助理與戰略系統";
+        syncDocumentTitleWithBadge(lastTotalUnreadCount);
         document.getElementById('login-title').innerText = systemBotName;
         document.getElementById('client-chat-title').innerText = systemBotName;
       }
@@ -1933,9 +2995,11 @@
     })
     .catch(err => console.error("系統參數載入失敗", err));
 
+
     const savedEmail = localStorage.getItem('growthx_user_email');
     const savedName = localStorage.getItem('growthx_user_name');
     const savedRole = localStorage.getItem('growthx_user_role');
+
 
     if (savedEmail && savedName && savedRole) {
       currentUserEmail = savedEmail;
@@ -1950,6 +3014,8 @@
           ? '助理戰情室 - 麥肯錫高階戰略顧問'
           : '老闆戰情室 - 麥肯錫高階戰略顧問';
         switchTab('admin');
+        updateBadgePermButtonUI();
+        bindAutoBadgeAuthOnFirstGesture_();
         fetchDataBundle(false);
         loadWarRoomHistory();
         pollingInterval = setInterval(() => { fetchDataBundle(true); }, 5000);
@@ -1959,6 +3025,7 @@
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-tab'));
         document.getElementById('view-client').classList.add('active-tab');
         document.getElementById('client-chat-title').innerText = systemBotName;
+        resetUnreadBadgeOnLogout();
         loadClientHistory(currentUserEmail);
       }
     }
@@ -1980,9 +3047,9 @@
    
     const timeMatch = rawText.match(/\[(\d{4}-\d{2}-\d{2})\s(\d{2}:\d{2}):\d{2}\]/);
     if (timeMatch) {
-      msgDate = timeMatch[1];
-      msgTime = timeMatch[2];
-      cleanText = rawText.replace(/\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]/g, '');
+        msgDate = timeMatch[1];
+        msgTime = timeMatch[2];
+        cleanText = rawText.replace(/\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]/g, '');
     }
     return { date: msgDate, time: msgTime, text: cleanText };
   }
@@ -1997,7 +3064,6 @@
                .replace(/\n/g, '<br>');
   }
 
-
   function openMediaLightbox(src) {
     if (!src) return;
     const lightbox = document.getElementById('media-lightbox');
@@ -2006,7 +3072,6 @@
     lightbox.classList.add('active');
   }
 
-
   function closeMediaLightbox() {
     const lightbox = document.getElementById('media-lightbox');
     const imgEl = document.getElementById('lightbox-img');
@@ -2014,15 +3079,1678 @@
     imgEl.src = '';
   }
 
-
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeMediaLightbox();
+    if (e.key !== 'Escape') return;
+    var ocrModal = document.getElementById('gx-ed-ocr-modal');
+    if (ocrModal && ocrModal.classList.contains('active')) {
+      gxEdCloseOcrModal();
+      return;
+    }
+    var textModal = document.getElementById('gx-ed-text-modal');
+    if (textModal && textModal.classList.contains('active')) {
+      gxEdCloseTextModal();
+      return;
+    }
+    var editor = document.getElementById('gx-img-editor');
+    if (editor && editor.classList.contains('active')) {
+      gxEdHandleBack();
+      return;
+    }
+    closeMediaLightbox();
   });
 
+  
+  
+  
+  var GX_ED_MAX_DIM = 1440;
+  var GX_ED_MAX_HISTORY = 15;
+  var GX_ED_COLORS = [
+    { hex: '#FF3B30', name: '紅色' },
+    { hex: '#E9D53D', name: '黃色' },
+    { hex: '#A3C644', name: '綠色' },
+    { hex: '#3A7CB8', name: '藍色' },
+    { hex: '#623D8A', name: '紫色' },
+    { hex: '#FFFFFF', name: '白色' },
+    { hex: '#14161A', name: '黑色' }
+  ];
+  var GX_ED_FILTERS = [
+    { key: 'none', name: '原圖' },
+    { key: 'vivid', name: '鮮明' },
+    { key: 'warm', name: '暖陽' },
+    { key: 'cool', name: '冷調' },
+    { key: 'mono', name: '黑白' },
+    { key: 'soft', name: '柔光' }
+  ];
+  var GX_ED_BG_CYCLE = ['dark', 'white', 'blue', 'none'];
+
+  var gxEd = {
+    bound: false,
+    isOpen: false,
+    busy: false,
+    pendingIndex: -1,
+    activeTab: 'admin',
+    fileName: 'edited_image.jpg',
+    tool: 'none',
+    baseDataUrl: '',
+    baseImg: null,
+    baseW: 1,
+    baseH: 1,
+    dispW: 1,
+    dispH: 1,
+    filteredCanvas: null,
+    mosaicSourceCanvas: null,
+    drawCanvas: null,
+    mosaicCanvas: null,
+    texts: [],
+    stamps: [],
+    filter: 'none',
+    selectedKind: '',
+    selectedId: '',
+    drawMode: 'pen',
+    drawColor: '#FF3B30',
+    brushRatio: 0.012,
+    mosaicMode: 'paint',
+    mosaicRatio: 0.045,
+    stampColor: '#FF3B30',
+    modalEditExisting: false,
+    modalColor: '#FFFFFF',
+    modalBg: 'dark',
+    cropRect: { x: 0.06, y: 0.06, w: 0.88, h: 0.88 },
+    cropAspect: 'free',
+    undoStack: [],
+    redoStack: [],
+    pointerActive: false,
+    pointerAction: '',
+    lastPt: null,
+    dragStart: null,
+    dragOrigin: null,
+    dragMoved: false,
+    cropDragState: null,
+    lastTapInfo: { id: '', time: 0 }
+  };
+
+  function gxEdGenId() {
+    return 'gx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function gxEdCreateCanvas(w, h) {
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w));
+    c.height = Math.max(1, Math.round(h));
+    return c;
+  }
+
+  function gxEdLoadImage(src) {
+    return new Promise(function(resolve, reject) {
+      var img = new Image();
+      img.onload = function() { resolve(img); };
+      img.onerror = function() { reject(new Error('image_load_failed')); };
+      img.src = src;
+    });
+  }
+
+  function gxEdBuildSwatches(containerId, activeHex, onPick) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    box.innerHTML = '';
+    for (var i = 0; i < GX_ED_COLORS.length; i++) {
+      (function(colorInfo) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gx-ed-swatch' + (colorInfo.hex.toLowerCase() === String(activeHex).toLowerCase() ? ' is-active' : '');
+        btn.style.backgroundColor = colorInfo.hex;
+        btn.title = colorInfo.name;
+        btn.setAttribute('aria-label', colorInfo.name);
+        btn.onclick = function() { onPick(colorInfo.hex); };
+        box.appendChild(btn);
+      })(GX_ED_COLORS[i]);
+    }
+  }
+
+  function gxEdRefreshColorStrips() {
+    gxEdBuildSwatches('gx-ed-draw-colors', gxEd.drawColor, function(hex) {
+      gxEd.drawColor = hex;
+      if (gxEd.drawMode === 'erase') gxEdSetDrawMode('pen');
+      gxEdRefreshColorStrips();
+    });
+    gxEdBuildSwatches('gx-ed-stamp-colors', gxEd.stampColor, function(hex) {
+      gxEd.stampColor = hex;
+      var sItem = gxEdFindSelected('stamp');
+      if (sItem) {
+        sItem.color = hex;
+        gxEdPushSnapshot();
+        gxEdRender();
+      }
+      gxEdRefreshColorStrips();
+    });
+    var activeText = gxEdFindSelected('text');
+    var tColor = activeText ? activeText.color : gxEd.modalColor;
+    gxEdBuildSwatches('gx-ed-text-colors', tColor, function(hex) {
+      gxEd.modalColor = hex;
+      var cur = gxEdFindSelected('text');
+      if (cur) {
+        cur.color = hex;
+        gxEdPushSnapshot();
+        gxEdRender();
+      }
+      gxEdRefreshColorStrips();
+    });
+    gxEdBuildSwatches('gx-ed-modal-colors', gxEd.modalColor, function(hex) {
+      gxEd.modalColor = hex;
+      gxEdRefreshColorStrips();
+    });
+  }
+
+  function gxEdBindEvents() {
+    if (gxEd.bound) return;
+    gxEd.bound = true;
+
+    var canvas = document.getElementById('gx-ed-canvas');
+    if (canvas) {
+      canvas.addEventListener('pointerdown', gxEdOnCanvasPointerDown);
+      canvas.addEventListener('pointermove', gxEdOnCanvasPointerMove);
+      canvas.addEventListener('pointerup', gxEdOnCanvasPointerUp);
+      canvas.addEventListener('pointercancel', gxEdOnCanvasPointerUp);
+    }
+
+    var cropBox = document.getElementById('gx-ed-crop-box');
+    if (cropBox) {
+      cropBox.addEventListener('pointerdown', gxEdOnCropPointerDown);
+      cropBox.addEventListener('pointermove', gxEdOnCropPointerMove);
+      cropBox.addEventListener('pointerup', gxEdOnCropPointerUp);
+      cropBox.addEventListener('pointercancel', gxEdOnCropPointerUp);
+    }
+
+    window.addEventListener('resize', function() {
+      if (gxEd.isOpen) {
+        gxEdLayoutCanvas();
+        gxEdRender();
+      }
+    });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', function() {
+        if (gxEd.isOpen) {
+          gxEdLayoutCanvas();
+          gxEdRender();
+        }
+      });
+    }
+  }
+
+  function openPendingImageEditor(idx) {
+    if (!Array.isArray(pendingFileObjs) || idx < 0 || idx >= pendingFileObjs.length) return;
+    var item = pendingFileObjs[idx];
+    if (!item || !item.previewUrl || !String(item.mimeType || '').startsWith('image/')) return;
+
+    gxEdBindEvents();
+
+    var activeTabEl = document.querySelector('.tab-content.active-tab');
+    if (activeTabEl && activeTabEl.id === 'view-client') gxEd.activeTab = 'client';
+    else if (activeTabEl && activeTabEl.id === 'view-warroom') gxEd.activeTab = 'warroom';
+    else gxEd.activeTab = 'admin';
+
+    gxEd.pendingIndex = idx;
+    gxEd.fileName = item.fileName || 'image.jpg';
+    gxEd.tool = 'none';
+    gxEd.texts = [];
+    gxEd.stamps = [];
+    gxEd.filter = 'none';
+    gxEd.selectedKind = '';
+    gxEd.selectedId = '';
+    gxEd.drawMode = 'pen';
+    gxEd.mosaicMode = 'paint';
+    gxEd.cropAspect = 'free';
+    gxEd.cropRect = { x: 0.06, y: 0.06, w: 0.88, h: 0.88 };
+    gxEd.undoStack = [];
+    gxEd.redoStack = [];
+    gxEd.busy = true;
+
+    gxEdLoadImage(item.previewUrl).then(function(img) {
+      var nw = img.naturalWidth || img.width || 1;
+      var nh = img.naturalHeight || img.height || 1;
+      var scale = Math.min(1, GX_ED_MAX_DIM / Math.max(nw, nh));
+      var w = Math.max(1, Math.round(nw * scale));
+      var h = Math.max(1, Math.round(nh * scale));
+
+      var initCanvas = gxEdCreateCanvas(w, h);
+      var ictx = initCanvas.getContext('2d');
+      ictx.drawImage(img, 0, 0, w, h);
+
+      gxEd.baseW = w;
+      gxEd.baseH = h;
+      gxEd.baseDataUrl = initCanvas.toDataURL('image/jpeg', 0.92);
+      gxEd.drawCanvas = gxEdCreateCanvas(w, h);
+      gxEd.mosaicCanvas = gxEdCreateCanvas(w, h);
+
+      return gxEdLoadImage(gxEd.baseDataUrl);
+    }).then(function(normImg) {
+      gxEd.baseImg = normImg;
+      gxEdRebuildFilteredBase();
+      gxEdPushSnapshot();
+
+      var overlay = document.getElementById('gx-img-editor');
+      overlay.classList.add('active');
+      gxEd.isOpen = true;
+      gxEd.busy = false;
+
+      gxEdRefreshColorStrips();
+      gxEdSyncToolUI();
+      setTimeout(function() {
+        gxEdLayoutCanvas();
+        gxEdRender();
+      }, 20);
+    }).catch(function() {
+      gxEd.busy = false;
+      showGxToast('圖片載入失敗，無法開啟編輯器。');
+    });
+  }
+
+  function closePendingImageEditor() {
+    var overlay = document.getElementById('gx-img-editor');
+    if (overlay) overlay.classList.remove('active');
+    gxEdCloseOcrModal();
+    gxEdCloseTextModal();
+    gxEd.isOpen = false;
+    gxEd.tool = 'none';
+    gxEd.selectedKind = '';
+    gxEd.selectedId = '';
+    var cropLayer = document.getElementById('gx-ed-crop-layer');
+    if (cropLayer) cropLayer.classList.remove('active');
+  }
+
+  function gxEdHandleBack() {
+    if (gxEd.tool !== 'none') {
+      if (gxEd.tool === 'crop') {
+        gxEdCancelCrop();
+      } else {
+        gxEdSetTool('none');
+      }
+      return;
+    }
+    closePendingImageEditor();
+  }
+
+  function gxEdApplyPixelFilter(ctx, w, h, filterKey) {
+    if (!filterKey || filterKey === 'none') return;
+    var imgData;
+    try {
+      imgData = ctx.getImageData(0, 0, w, h);
+    } catch (e) {
+      return;
+    }
+    var d = imgData.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var r = d[i];
+      var g = d[i + 1];
+      var b = d[i + 2];
+      if (filterKey === 'vivid') {
+        r = (r - 128) * 1.14 + 128;
+        g = (g - 128) * 1.14 + 128;
+        b = (b - 128) * 1.14 + 128;
+        var avg = (r + g + b) / 3;
+        r = avg + (r - avg) * 1.22;
+        g = avg + (g - avg) * 1.22;
+        b = avg + (b - avg) * 1.22;
+      } else if (filterKey === 'warm') {
+        r += 18;
+        g += 7;
+        b -= 15;
+      } else if (filterKey === 'cool') {
+        r -= 14;
+        g += 4;
+        b += 20;
+      } else if (filterKey === 'mono') {
+        var lum = r * 0.299 + g * 0.587 + b * 0.114;
+        r = lum;
+        g = lum;
+        b = lum;
+      } else if (filterKey === 'soft') {
+        r = r * 0.9 + 22;
+        g = g * 0.9 + 20;
+        b = g * 0.9 + 18;
+      }
+      d[i] = r < 0 ? 0 : (r > 255 ? 255 : r);
+      d[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+      d[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function gxEdRebuildFilteredBase() {
+    if (!gxEd.baseImg) return;
+    var fc = gxEdCreateCanvas(gxEd.baseW, gxEd.baseH);
+    var fctx = fc.getContext('2d');
+    fctx.drawImage(gxEd.baseImg, 0, 0, gxEd.baseW, gxEd.baseH);
+    gxEdApplyPixelFilter(fctx, gxEd.baseW, gxEd.baseH, gxEd.filter);
+    gxEd.filteredCanvas = fc;
+
+    var blockSize = Math.max(8, Math.round(Math.min(gxEd.baseW, gxEd.baseH) * 0.022));
+    var sw = Math.max(1, Math.round(gxEd.baseW / blockSize));
+    var sh = Math.max(1, Math.round(gxEd.baseH / blockSize));
+    var mc = gxEdCreateCanvas(sw, sh);
+    var mctx = mc.getContext('2d');
+    mctx.drawImage(fc, 0, 0, sw, sh);
+    gxEd.mosaicSourceCanvas = mc;
+  }
+
+  function gxEdPushSnapshot() {
+    if (!gxEd.baseDataUrl || !gxEd.drawCanvas || !gxEd.mosaicCanvas) return;
+    var snap = {
+      baseDataUrl: gxEd.baseDataUrl,
+      baseW: gxEd.baseW,
+      baseH: gxEd.baseH,
+      drawDataUrl: gxEd.drawCanvas.toDataURL('image/png'),
+      mosaicDataUrl: gxEd.mosaicCanvas.toDataURL('image/png'),
+      texts: JSON.parse(JSON.stringify(gxEd.texts || [])),
+      stamps: JSON.parse(JSON.stringify(gxEd.stamps || [])),
+      filter: gxEd.filter || 'none'
+    };
+    gxEd.undoStack.push(snap);
+    if (gxEd.undoStack.length > GX_ED_MAX_HISTORY) {
+      gxEd.undoStack.shift();
+    }
+    gxEd.redoStack = [];
+    gxEdSyncHistoryButtons();
+  }
+
+  function gxEdRestoreSnapshot(snap) {
+    if (!snap || gxEd.busy) return;
+    gxEd.busy = true;
+    Promise.all([
+      gxEdLoadImage(snap.baseDataUrl),
+      gxEdLoadImage(snap.drawDataUrl),
+      gxEdLoadImage(snap.mosaicDataUrl)
+    ]).then(function(imgs) {
+      gxEd.baseImg = imgs[0];
+      gxEd.baseDataUrl = snap.baseDataUrl;
+      gxEd.baseW = snap.baseW;
+      gxEd.baseH = snap.baseH;
+      gxEd.drawCanvas = gxEdCreateCanvas(snap.baseW, snap.baseH);
+      gxEd.drawCanvas.getContext('2d').drawImage(imgs[1], 0, 0, snap.baseW, snap.baseH);
+      gxEd.mosaicCanvas = gxEdCreateCanvas(snap.baseW, snap.baseH);
+      gxEd.mosaicCanvas.getContext('2d').drawImage(imgs[2], 0, 0, snap.baseW, snap.baseH);
+      gxEd.texts = JSON.parse(JSON.stringify(snap.texts || []));
+      gxEd.stamps = JSON.parse(JSON.stringify(snap.stamps || []));
+      gxEd.filter = snap.filter || 'none';
+      gxEd.selectedKind = '';
+      gxEd.selectedId = '';
+      gxEdRebuildFilteredBase();
+      gxEd.busy = false;
+      gxEdSyncHistoryButtons();
+      gxEdSyncItemButtons();
+      gxEdLayoutCanvas();
+      gxEdRender();
+      if (gxEd.tool === 'filter') gxEdRenderFilterThumbs();
+    }).catch(function() {
+      gxEd.busy = false;
+    });
+  }
+
+  function gxEdUndo() {
+    if (gxEd.busy || gxEd.undoStack.length <= 1) return;
+    var cur = gxEd.undoStack.pop();
+    gxEd.redoStack.push(cur);
+    gxEdRestoreSnapshot(gxEd.undoStack[gxEd.undoStack.length - 1]);
+  }
+
+  function gxEdRedo() {
+    if (gxEd.busy || gxEd.redoStack.length === 0) return;
+    var next = gxEd.redoStack.pop();
+    gxEd.undoStack.push(next);
+    gxEdRestoreSnapshot(next);
+  }
+
+  function gxEdSyncHistoryButtons() {
+    var undoBtn = document.getElementById('gx-ed-undo-btn');
+    var redoBtn = document.getElementById('gx-ed-redo-btn');
+    if (undoBtn) undoBtn.disabled = gxEd.undoStack.length <= 1;
+    if (redoBtn) redoBtn.disabled = gxEd.redoStack.length === 0;
+  }
+
+  function gxEdSetTool(toolName) {
+    var next = (gxEd.tool === toolName && toolName !== 'none') ? 'none' : toolName;
+    gxEd.tool = next;
+    if (next === 'crop') {
+      gxEd.cropRect = { x: 0.06, y: 0.06, w: 0.88, h: 0.88 };
+      gxEd.cropAspect = 'free';
+      var sel = document.getElementById('gx-ed-crop-aspect');
+      if (sel) sel.value = 'free';
+      gxEd.selectedKind = '';
+      gxEd.selectedId = '';
+    } else if (next === 'draw') {
+      gxEd.selectedKind = '';
+      gxEd.selectedId = '';
+    } else if (next === 'mosaic') {
+      gxEd.selectedKind = '';
+      gxEd.selectedId = '';
+    } else if (next === 'filter') {
+      gxEdRenderFilterThumbs();
+    }
+    gxEdSyncToolUI();
+    gxEdLayoutCanvas();
+    gxEdRender();
+  }
+
+  function gxEdSyncToolUI() {
+    var toolIds = ['crop', 'stamp', 'text', 'draw', 'mosaic', 'filter'];
+    for (var i = 0; i < toolIds.length; i++) {
+      var k = toolIds[i];
+      var railBtn = document.getElementById('gx-ed-tool-' + k);
+      var subPanel = document.getElementById('gx-ed-subpanel-' + k);
+      if (railBtn) railBtn.classList.toggle('is-active', gxEd.tool === k);
+      if (subPanel) subPanel.classList.toggle('active', gxEd.tool === k);
+    }
+    var cropLayer = document.getElementById('gx-ed-crop-layer');
+    if (cropLayer) cropLayer.classList.toggle('active', gxEd.tool === 'crop');
+    gxEdSyncItemButtons();
+  }
+
+  function gxEdSyncItemButtons() {
+    var hasSel = Boolean(gxEd.selectedId && gxEd.selectedKind);
+    var isTextSel = Boolean(hasSel && gxEd.selectedKind === 'text');
+    var topDel = document.getElementById('gx-ed-del-item-btn');
+    if (topDel) topDel.style.display = hasSel ? 'inline-flex' : 'none';
+
+    var editBtn = document.getElementById('gx-ed-text-edit-btn');
+    var minusBtn = document.getElementById('gx-ed-text-minus-btn');
+    var plusBtn = document.getElementById('gx-ed-text-plus-btn');
+    var bgBtn = document.getElementById('gx-ed-text-bg-btn');
+    var delBtn = document.getElementById('gx-ed-text-del-btn');
+    if (editBtn) editBtn.disabled = !isTextSel;
+    if (minusBtn) minusBtn.disabled = !isTextSel;
+    if (plusBtn) plusBtn.disabled = !isTextSel;
+    if (bgBtn) bgBtn.disabled = !isTextSel;
+    if (delBtn) delBtn.disabled = !isTextSel;
+  }
+
+  function gxEdLayoutCanvas() {
+    var stage = document.getElementById('gx-ed-stage');
+    var canvas = document.getElementById('gx-ed-canvas');
+    if (!stage || !canvas || !gxEd.baseW || !gxEd.baseH) return;
+
+    var cs = window.getComputedStyle(stage);
+    var padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    var padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    var availW = Math.max(120, stage.clientWidth - padX);
+    var availH = Math.max(120, stage.clientHeight - padY);
+
+    var scale = Math.min(availW / gxEd.baseW, availH / gxEd.baseH);
+    var dispW = Math.max(1, Math.round(gxEd.baseW * scale));
+    var dispH = Math.max(1, Math.round(gxEd.baseH * scale));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    gxEd.dispW = dispW;
+    gxEd.dispH = dispH;
+    canvas.style.width = dispW + 'px';
+    canvas.style.height = dispH + 'px';
+    canvas.width = Math.max(1, Math.round(dispW * dpr));
+    canvas.height = Math.max(1, Math.round(dispH * dpr));
+
+    if (gxEd.tool === 'crop') {
+      gxEdUpdateCropBoxDOM();
+    }
+  }
+
+  function gxEdGetTextMetrics(ctx, t, targetW, targetH) {
+    var minSide = Math.min(targetW, targetH);
+    var fontSize = Math.max(12, Math.round(minSide * (t.sizeRatio || 0.065)));
+    ctx.font = '600 ' + fontSize + 'px "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif';
+    var lines = String(t.text || '').split('\n');
+    var maxLineW = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var w = ctx.measureText(lines[i] || ' ').width;
+      if (w > maxLineW) maxLineW = w;
+    }
+    var lineH = Math.round(fontSize * 1.3);
+    var padX = Math.round(fontSize * 0.45);
+    var padY = Math.round(fontSize * 0.25);
+    var boxW = maxLineW + padX * 2;
+    var boxH = lines.length * lineH + padY * 2;
+    return {
+      fontSize: fontSize,
+      lines: lines,
+      lineH: lineH,
+      padX: padX,
+      padY: padY,
+      boxW: boxW,
+      boxH: boxH,
+      cx: t.x * targetW,
+      cy: t.y * targetH
+    };
+  }
+
+  function gxEdDrawStampShape(ctx, s, targetW, targetH) {
+    var minSide = Math.min(targetW, targetH);
+    var r = Math.max(16, Math.round(minSide * (s.sizeRatio || 0.11)));
+    var cx = s.x * targetW;
+    var cy = s.y * targetH;
+    var lw = Math.max(3, Math.round(r * 0.15));
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = s.color || '#FF3B30';
+    ctx.fillStyle = s.color || '#FF3B30';
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(0,0,0,0.28)';
+    ctx.shadowBlur = Math.max(2, lw * 0.8);
+
+    if (s.type === 'circle') {
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (s.type === 'rect') {
+      drawRoundedRectPath(ctx, -r * 0.85, -r * 0.65, r * 1.7, r * 1.3, r * 0.16);
+      ctx.stroke();
+    } else if (s.type === 'arrow') {
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.78, r * 0.78);
+      ctx.lineTo(r * 0.72, -r * 0.72);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(r * 0.05, -r * 0.74);
+      ctx.lineTo(r * 0.74, -r * 0.74);
+      ctx.lineTo(r * 0.74, -r * 0.05);
+      ctx.stroke();
+    } else if (s.type === 'check') {
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.68, r * 0.05);
+      ctx.lineTo(-r * 0.16, r * 0.58);
+      ctx.lineTo(r * 0.75, -r * 0.54);
+      ctx.stroke();
+    } else if (s.type === 'cross') {
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.62, -r * 0.62);
+      ctx.lineTo(r * 0.62, r * 0.62);
+      ctx.moveTo(r * 0.62, -r * 0.62);
+      ctx.lineTo(-r * 0.62, r * 0.62);
+      ctx.stroke();
+    } else if (s.type === 'star') {
+      ctx.beginPath();
+      for (var p = 0; p < 10; p++) {
+        var ang = (Math.PI / 5) * p - Math.PI / 2;
+        var rad = (p % 2 === 0) ? r * 0.88 : r * 0.4;
+        var px = Math.cos(ang) * rad;
+        var py = Math.sin(ang) * rad;
+        if (p === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.restore();
+    return { cx: cx, cy: cy, boxW: r * 2, boxH: r * 2 };
+  }
+
+  function gxEdCompositeToCanvas(ctx, targetW, targetH, showSelection) {
+    ctx.clearRect(0, 0, targetW, targetH);
+    if (gxEd.filteredCanvas) {
+      ctx.drawImage(gxEd.filteredCanvas, 0, 0, targetW, targetH);
+    } else if (gxEd.baseImg) {
+      ctx.drawImage(gxEd.baseImg, 0, 0, targetW, targetH);
+    }
+    if (gxEd.mosaicCanvas) {
+      ctx.drawImage(gxEd.mosaicCanvas, 0, 0, targetW, targetH);
+    }
+    if (gxEd.drawCanvas) {
+      ctx.drawImage(gxEd.drawCanvas, 0, 0, targetW, targetH);
+    }
+
+    for (var sIdx = 0; sIdx < gxEd.stamps.length; sIdx++) {
+      var st = gxEd.stamps[sIdx];
+      var sBox = gxEdDrawStampShape(ctx, st, targetW, targetH);
+      if (showSelection && gxEd.selectedKind === 'stamp' && gxEd.selectedId === st.id) {
+        gxEdDrawSelectionBox(ctx, sBox.cx, sBox.cy, sBox.boxW + 10, sBox.boxH + 10);
+      }
+    }
+
+    for (var tIdx = 0; tIdx < gxEd.texts.length; tIdx++) {
+      var t = gxEd.texts[tIdx];
+      var m = gxEdGetTextMetrics(ctx, t, targetW, targetH);
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '600 ' + m.fontSize + 'px "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif';
+
+      if (t.bgMode === 'dark' || t.bgMode === 'white' || t.bgMode === 'blue') {
+        drawRoundedRectPath(ctx, m.cx - m.boxW / 2, m.cy - m.boxH / 2, m.boxW, m.boxH, Math.max(8, m.fontSize * 0.34));
+        if (t.bgMode === 'dark') ctx.fillStyle = 'rgba(20, 22, 26, 0.8)';
+        else if (t.bgMode === 'white') ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        else ctx.fillStyle = '#3A7CB8';
+        ctx.fill();
+      } else {
+        ctx.shadowColor = String(t.color).toLowerCase() === '#14161a' ? 'rgba(255,255,255,0.65)' : 'rgba(0,0,0,0.62)';
+        ctx.shadowBlur = Math.max(3, m.fontSize * 0.16);
+      }
+
+      ctx.fillStyle = t.color || '#FFFFFF';
+      var startY = m.cy - ((m.lines.length - 1) * m.lineH) / 2;
+      for (var ln = 0; ln < m.lines.length; ln++) {
+        ctx.fillText(m.lines[ln], m.cx, startY + ln * m.lineH);
+      }
+      ctx.restore();
+
+      if (showSelection && gxEd.selectedKind === 'text' && gxEd.selectedId === t.id) {
+        gxEdDrawSelectionBox(ctx, m.cx, m.cy, m.boxW + 10, m.boxH + 10);
+      }
+    }
+  }
+
+  function gxEdDrawSelectionBox(ctx, cx, cy, w, h) {
+    ctx.save();
+    ctx.strokeStyle = '#3A7CB8';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 6]);
+    drawRoundedRectPath(ctx, cx - w / 2, cy - h / 2, w, h, 10);
+    ctx.stroke();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function gxEdRender() {
+    var canvas = document.getElementById('gx-ed-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    gxEdCompositeToCanvas(ctx, canvas.width, canvas.height, gxEd.tool !== 'crop');
+  }
+
+  function gxEdFindSelected(kind) {
+    if (!gxEd.selectedId || (kind && gxEd.selectedKind !== kind)) return null;
+    var arr = gxEd.selectedKind === 'stamp' ? gxEd.stamps : gxEd.texts;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i].id === gxEd.selectedId) return arr[i];
+    }
+    return null;
+  }
+
+  function gxEdHitTestItem(normX, normY) {
+    var canvas = document.getElementById('gx-ed-canvas');
+    if (!canvas) return null;
+    var ctx = canvas.getContext('2d');
+    var targetW = gxEd.baseW;
+    var targetH = gxEd.baseH;
+    var px = normX * targetW;
+    var py = normY * targetH;
+    var pad = Math.max(18, Math.min(targetW, targetH) * 0.03);
+
+    for (var i = gxEd.texts.length - 1; i >= 0; i--) {
+      var t = gxEd.texts[i];
+      var m = gxEdGetTextMetrics(ctx, t, targetW, targetH);
+      if (Math.abs(px - m.cx) <= m.boxW / 2 + pad && Math.abs(py - m.cy) <= m.boxH / 2 + pad) {
+        return { kind: 'text', item: t };
+      }
+    }
+    for (var j = gxEd.stamps.length - 1; j >= 0; j--) {
+      var s = gxEd.stamps[j];
+      var half = Math.max(16, Math.round(Math.min(targetW, targetH) * (s.sizeRatio || 0.11)));
+      if (Math.abs(px - s.x * targetW) <= half + pad && Math.abs(py - s.y * targetH) <= half + pad) {
+        return { kind: 'stamp', item: s };
+      }
+    }
+    return null;
+  }
+
+  function gxEdGetPointerNorm(e) {
+    var canvas = document.getElementById('gx-ed-canvas');
+    var rect = canvas.getBoundingClientRect();
+    var nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+    var ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
+    return { nx: nx, ny: ny, ix: nx * gxEd.baseW, iy: ny * gxEd.baseH };
+  }
+
+  function gxEdStrokeOnLayer(targetCanvas, fromPt, toPt, mode, color, radiusPx) {
+    if (!targetCanvas) return;
+    var ctx = targetCanvas.getContext('2d');
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = Math.max(2, radiusPx * 2);
+    if (mode === 'erase') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = color;
+    }
+    ctx.beginPath();
+    ctx.moveTo(fromPt.ix, fromPt.iy);
+    if (fromPt.ix === toPt.ix && fromPt.iy === toPt.iy) {
+      ctx.lineTo(toPt.ix + 0.1, toPt.iy + 0.1);
+    } else {
+      ctx.lineTo(toPt.ix, toPt.iy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function gxEdPaintMosaicSegment(fromPt, toPt, radiusPx, isErase) {
+    if (!gxEd.mosaicCanvas || !gxEd.mosaicSourceCanvas) return;
+    if (isErase) {
+      gxEdStrokeOnLayer(gxEd.mosaicCanvas, fromPt, toPt, 'erase', '#000', radiusPx);
+      return;
+    }
+    var mctx = gxEd.mosaicCanvas.getContext('2d');
+    var dx = toPt.ix - fromPt.ix;
+    var dy = toPt.iy - fromPt.iy;
+    var dist = Math.hypot(dx, dy);
+    var step = Math.max(4, radiusPx * 0.45);
+    var count = Math.max(1, Math.ceil(dist / step));
+    for (var i = 0; i <= count; i++) {
+      var ratio = i / count;
+      var px = fromPt.ix + dx * ratio;
+      var py = fromPt.iy + dy * ratio;
+      mctx.save();
+      mctx.globalCompositeOperation = 'source-over';
+      mctx.beginPath();
+      mctx.arc(px, py, radiusPx, 0, Math.PI * 2);
+      mctx.clip();
+      mctx.imageSmoothingEnabled = false;
+      mctx.drawImage(gxEd.mosaicSourceCanvas, 0, 0, gxEd.baseW, gxEd.baseH);
+      mctx.restore();
+    }
+  }
+
+  function gxEdOnCanvasPointerDown(e) {
+    if (gxEd.busy || gxEd.tool === 'crop') return;
+    e.preventDefault();
+    var canvas = e.currentTarget;
+    if (canvas && typeof canvas.setPointerCapture === 'function') {
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+
+    var pt = gxEdGetPointerNorm(e);
+    gxEd.pointerActive = true;
+    gxEd.dragMoved = false;
+
+    if (gxEd.tool === 'draw') {
+      gxEd.pointerAction = 'draw';
+      gxEd.lastPt = pt;
+      var dr = Math.max(2, Math.min(gxEd.baseW, gxEd.baseH) * gxEd.brushRatio * 0.5);
+      gxEdStrokeOnLayer(gxEd.drawCanvas, pt, pt, gxEd.drawMode, gxEd.drawColor, dr);
+      if (gxEd.drawMode === 'erase') {
+        gxEdPaintMosaicSegment(pt, pt, dr * 1.4, true);
+      }
+      gxEdRender();
+      return;
+    }
+
+    if (gxEd.tool === 'mosaic') {
+      gxEd.pointerAction = 'mosaic';
+      gxEd.lastPt = pt;
+      var mr = Math.max(10, Math.min(gxEd.baseW, gxEd.baseH) * gxEd.mosaicRatio);
+      gxEdPaintMosaicSegment(pt, pt, mr, gxEd.mosaicMode === 'erase');
+      gxEdRender();
+      return;
+    }
+
+    var hit = gxEdHitTestItem(pt.nx, pt.ny);
+    if (hit) {
+      gxEd.selectedKind = hit.kind;
+      gxEd.selectedId = hit.item.id;
+      gxEd.pointerAction = 'drag_item';
+      gxEd.dragStart = pt;
+      gxEd.dragOrigin = { x: hit.item.x, y: hit.item.y };
+      gxEdRefreshColorStrips();
+      gxEdSyncItemButtons();
+      gxEdRender();
+    } else {
+      gxEd.selectedKind = '';
+      gxEd.selectedId = '';
+      gxEd.pointerAction = '';
+      gxEdSyncItemButtons();
+      gxEdRender();
+    }
+  }
+
+  function gxEdOnCanvasPointerMove(e) {
+    if (!gxEd.pointerActive || gxEd.busy) return;
+    e.preventDefault();
+    var pt = gxEdGetPointerNorm(e);
+
+    if (gxEd.pointerAction === 'draw' && gxEd.lastPt) {
+      var dr = Math.max(2, Math.min(gxEd.baseW, gxEd.baseH) * gxEd.brushRatio * 0.5);
+      gxEdStrokeOnLayer(gxEd.drawCanvas, gxEd.lastPt, pt, gxEd.drawMode, gxEd.drawColor, dr);
+      if (gxEd.drawMode === 'erase') {
+        gxEdPaintMosaicSegment(gxEd.lastPt, pt, dr * 1.4, true);
+      }
+      gxEd.lastPt = pt;
+      gxEd.dragMoved = true;
+      gxEdRender();
+    } else if (gxEd.pointerAction === 'mosaic' && gxEd.lastPt) {
+      var mr = Math.max(10, Math.min(gxEd.baseW, gxEd.baseH) * gxEd.mosaicRatio);
+      gxEdPaintMosaicSegment(gxEd.lastPt, pt, mr, gxEd.mosaicMode === 'erase');
+      gxEd.lastPt = pt;
+      gxEd.dragMoved = true;
+      gxEdRender();
+    } else if (gxEd.pointerAction === 'drag_item' && gxEd.dragStart && gxEd.dragOrigin) {
+      var dx = pt.nx - gxEd.dragStart.nx;
+      var dy = pt.ny - gxEd.dragStart.ny;
+      if (Math.hypot(dx * gxEd.dispW, dy * gxEd.dispH) > 4) {
+        gxEd.dragMoved = true;
+      }
+      var sel = gxEdFindSelected();
+      if (sel) {
+        sel.x = Math.max(0.03, Math.min(0.97, gxEd.dragOrigin.x + dx));
+        sel.y = Math.max(0.03, Math.min(0.97, gxEd.dragOrigin.y + dy));
+        gxEdRender();
+      }
+    }
+  }
+
+  function gxEdOnCanvasPointerUp() {
+    if (!gxEd.pointerActive) return;
+    var action = gxEd.pointerAction;
+    var moved = gxEd.dragMoved;
+    gxEd.pointerActive = false;
+    gxEd.pointerAction = '';
+    gxEd.lastPt = null;
+
+    if (action === 'draw' || action === 'mosaic') {
+      gxEdPushSnapshot();
+    } else if (action === 'drag_item') {
+      if (moved) {
+        gxEdPushSnapshot();
+      } else if (gxEd.selectedKind === 'text' && gxEd.selectedId) {
+        var now = Date.now();
+        if (gxEd.lastTapInfo.id === gxEd.selectedId && (now - gxEd.lastTapInfo.time) < 420) {
+          gxEdOpenTextModal(true);
+          gxEd.lastTapInfo = { id: '', time: 0 };
+        } else {
+          gxEd.lastTapInfo = { id: gxEd.selectedId, time: now };
+        }
+      }
+    }
+  }
+
+  
+  function gxEdSetDrawMode(mode) {
+    gxEd.drawMode = mode === 'erase' ? 'erase' : 'pen';
+    var penBtn = document.getElementById('gx-ed-draw-pen-btn');
+    var eraseBtn = document.getElementById('gx-ed-draw-erase-btn');
+    if (penBtn) penBtn.classList.toggle('is-active', gxEd.drawMode === 'pen');
+    if (eraseBtn) eraseBtn.classList.toggle('is-active', gxEd.drawMode === 'erase');
+  }
+
+  function gxEdSetBrushSize(ratio, btnEl) {
+    gxEd.brushRatio = Number(ratio) || 0.012;
+    document.querySelectorAll('#gx-ed-subpanel-draw .gx-ed-size-btn').forEach(function(b) {
+      b.classList.toggle('is-active', b === btnEl);
+    });
+  }
+
+  function gxEdClearDrawLayer() {
+    if (!gxEd.drawCanvas) return;
+    gxEd.drawCanvas.getContext('2d').clearRect(0, 0, gxEd.baseW, gxEd.baseH);
+    gxEdPushSnapshot();
+    gxEdRender();
+    showGxToast('已清除塗鴉線條。');
+  }
+
+  
+  function gxEdSetMosaicMode(mode) {
+    gxEd.mosaicMode = mode === 'erase' ? 'erase' : 'paint';
+    var paintBtn = document.getElementById('gx-ed-mosaic-paint-btn');
+    var eraseBtn = document.getElementById('gx-ed-mosaic-erase-btn');
+    if (paintBtn) paintBtn.classList.toggle('is-active', gxEd.mosaicMode === 'paint');
+    if (eraseBtn) eraseBtn.classList.toggle('is-active', gxEd.mosaicMode === 'erase');
+  }
+
+  function gxEdSetMosaicSize(ratio, btnEl) {
+    gxEd.mosaicRatio = Number(ratio) || 0.045;
+    document.querySelectorAll('#gx-ed-subpanel-mosaic .gx-ed-size-btn').forEach(function(b) {
+      b.classList.toggle('is-active', b === btnEl);
+    });
+  }
+
+  function gxEdClearMosaicLayer() {
+    if (!gxEd.mosaicCanvas) return;
+    gxEd.mosaicCanvas.getContext('2d').clearRect(0, 0, gxEd.baseW, gxEd.baseH);
+    gxEdPushSnapshot();
+    gxEdRender();
+    showGxToast('已清除馬賽克遮蔽。');
+  }
+
+  
+  function gxEdOpenTextModal(editSelected) {
+    var modal = document.getElementById('gx-ed-text-modal');
+    var input = document.getElementById('gx-ed-text-input');
+    if (!modal || !input) return;
+
+    var curText = editSelected ? gxEdFindSelected('text') : null;
+    if (curText) {
+      gxEd.modalEditExisting = true;
+      input.value = curText.text || '';
+      gxEd.modalColor = curText.color || '#FFFFFF';
+      gxEd.modalBg = curText.bgMode || 'dark';
+    } else {
+      gxEd.modalEditExisting = false;
+      input.value = '';
+      if (!gxEd.modalColor) gxEd.modalColor = '#FFFFFF';
+      if (!gxEd.modalBg) gxEd.modalBg = 'dark';
+    }
+
+    gxEdRefreshColorStrips();
+    gxEdSyncModalBgUI();
+    modal.classList.add('active');
+    setTimeout(function() { input.focus(); }, 60);
+  }
+
+  function gxEdCloseTextModal() {
+    var modal = document.getElementById('gx-ed-text-modal');
+    if (modal) modal.classList.remove('active');
+  }
+
+  function gxEdSetModalBg(bgMode) {
+    gxEd.modalBg = bgMode || 'none';
+    if (bgMode === 'white' && String(gxEd.modalColor).toLowerCase() === '#ffffff') {
+      gxEd.modalColor = '#14161A';
+    } else if ((bgMode === 'dark' || bgMode === 'blue') && String(gxEd.modalColor).toLowerCase() === '#14161a') {
+      gxEd.modalColor = '#FFFFFF';
+    }
+    gxEdRefreshColorStrips();
+    gxEdSyncModalBgUI();
+  }
+
+  function gxEdSyncModalBgUI() {
+    document.querySelectorAll('#gx-ed-modal-bgs .gx-ed-bg-chip').forEach(function(chip) {
+      chip.classList.toggle('is-active', chip.getAttribute('data-bg') === gxEd.modalBg);
+    });
+  }
+
+  function gxEdConfirmTextModal() {
+    var input = document.getElementById('gx-ed-text-input');
+    var val = input ? String(input.value || '').trim() : '';
+    if (!val) {
+      if (gxEd.modalEditExisting) {
+        gxEdDeleteSelectedItem();
+      }
+      gxEdCloseTextModal();
+      return;
+    }
+
+    if (gxEd.modalEditExisting) {
+      var cur = gxEdFindSelected('text');
+      if (cur) {
+        cur.text = val;
+        cur.color = gxEd.modalColor;
+        cur.bgMode = gxEd.modalBg;
+      }
+    } else {
+      var newId = gxEdGenId();
+      gxEd.texts.push({
+        id: newId,
+        text: val,
+        x: 0.5,
+        y: 0.5,
+        color: gxEd.modalColor,
+        bgMode: gxEd.modalBg,
+        sizeRatio: 0.065
+      });
+      gxEd.selectedKind = 'text';
+      gxEd.selectedId = newId;
+    }
+
+    gxEdCloseTextModal();
+    gxEdSyncItemButtons();
+    gxEdRefreshColorStrips();
+    gxEdPushSnapshot();
+    gxEdRender();
+  }
+
+  function gxEdCycleSelectedTextBg() {
+    var cur = gxEdFindSelected('text');
+    if (!cur) return;
+    var idx = GX_ED_BG_CYCLE.indexOf(cur.bgMode || 'none');
+    cur.bgMode = GX_ED_BG_CYCLE[(idx + 1) % GX_ED_BG_CYCLE.length];
+    if (cur.bgMode === 'white' && String(cur.color).toLowerCase() === '#ffffff') {
+      cur.color = '#14161A';
+    } else if ((cur.bgMode === 'dark' || cur.bgMode === 'blue') && String(cur.color).toLowerCase() === '#14161a') {
+      cur.color = '#FFFFFF';
+    }
+    gxEdPushSnapshot();
+    gxEdRender();
+  }
+
+  function gxEdAddStamp(stampType) {
+    var newId = gxEdGenId();
+    gxEd.stamps.push({
+      id: newId,
+      type: stampType,
+      x: 0.5,
+      y: 0.5,
+      color: gxEd.stampColor,
+      sizeRatio: 0.11
+    });
+    gxEd.selectedKind = 'stamp';
+    gxEd.selectedId = newId;
+    gxEdSyncItemButtons();
+    gxEdPushSnapshot();
+    gxEdRender();
+  }
+
+  function gxEdResizeSelected(delta) {
+    var sel = gxEdFindSelected();
+    if (!sel) return;
+    var minVal = gxEd.selectedKind === 'stamp' ? 0.05 : 0.028;
+    var maxVal = gxEd.selectedKind === 'stamp' ? 0.36 : 0.18;
+    sel.sizeRatio = Math.max(minVal, Math.min(maxVal, (sel.sizeRatio || 0.065) + delta));
+    gxEdPushSnapshot();
+    gxEdRender();
+  }
+
+  function gxEdDeleteSelectedItem() {
+    if (!gxEd.selectedId) return;
+    if (gxEd.selectedKind === 'text') {
+      gxEd.texts = gxEd.texts.filter(function(t) { return t.id !== gxEd.selectedId; });
+    } else if (gxEd.selectedKind === 'stamp') {
+      gxEd.stamps = gxEd.stamps.filter(function(s) { return s.id !== gxEd.selectedId; });
+    }
+    gxEd.selectedKind = '';
+    gxEd.selectedId = '';
+    gxEdSyncItemButtons();
+    gxEdPushSnapshot();
+    gxEdRender();
+    showGxToast('已刪除選取項目。');
+  }
+
+  
+  function gxEdRenderFilterThumbs() {
+    var strip = document.getElementById('gx-ed-filter-strip');
+    if (!strip || !gxEd.baseImg) return;
+    strip.innerHTML = '';
+
+    var thumbSize = 54;
+    for (var i = 0; i < GX_ED_FILTERS.length; i++) {
+      (function(flt) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gx-ed-filter-btn' + (gxEd.filter === flt.key ? ' is-active' : '');
+        btn.title = flt.name;
+        btn.setAttribute('aria-label', flt.name);
+
+        var tc = gxEdCreateCanvas(thumbSize, thumbSize);
+        var tctx = tc.getContext('2d');
+        var srcMin = Math.min(gxEd.baseW, gxEd.baseH);
+        var sx = (gxEd.baseW - srcMin) / 2;
+        var sy = (gxEd.baseH - srcMin) / 2;
+        tctx.drawImage(gxEd.baseImg, sx, sy, srcMin, srcMin, 0, 0, thumbSize, thumbSize);
+        gxEdApplyPixelFilter(tctx, thumbSize, thumbSize, flt.key);
+
+        btn.appendChild(tc);
+        btn.onclick = function() {
+          gxEd.filter = flt.key;
+          gxEdRebuildFilteredBase();
+          gxEdPushSnapshot();
+          gxEdRender();
+          gxEdRenderFilterThumbs();
+        };
+        strip.appendChild(btn);
+      })(GX_ED_FILTERS[i]);
+    }
+  }
+
+  
+  function gxEdUpdateCropBoxDOM() {
+    var stage = document.getElementById('gx-ed-stage');
+    var canvas = document.getElementById('gx-ed-canvas');
+    var box = document.getElementById('gx-ed-crop-box');
+    if (!stage || !canvas || !box) return;
+
+    var sRect = stage.getBoundingClientRect();
+    var cRect = canvas.getBoundingClientRect();
+    var offsetX = cRect.left - sRect.left;
+    var offsetY = cRect.top - sRect.top;
+
+    box.style.left = (offsetX + gxEd.cropRect.x * cRect.width) + 'px';
+    box.style.top = (offsetY + gxEd.cropRect.y * cRect.height) + 'px';
+    box.style.width = (gxEd.cropRect.w * cRect.width) + 'px';
+    box.style.height = (gxEd.cropRect.h * cRect.height) + 'px';
+  }
+
+  function gxEdChangeCropAspect(aspectVal) {
+    gxEd.cropAspect = aspectVal || 'free';
+    if (gxEd.cropAspect !== 'free') {
+      var targetR = parseFloat(gxEd.cropAspect);
+      if (targetR > 0) {
+        var imgR = gxEd.baseW / Math.max(1, gxEd.baseH);
+        var w = 0.86;
+        var h = (w * imgR) / targetR;
+        if (h > 0.86) {
+          h = 0.86;
+          w = (h * targetR) / imgR;
+        }
+        gxEd.cropRect = {
+          x: Math.max(0, (1 - w) / 2),
+          y: Math.max(0, (1 - h) / 2),
+          w: Math.min(1, w),
+          h: Math.min(1, h)
+        };
+      }
+    }
+    gxEdUpdateCropBoxDOM();
+  }
+
+  function gxEdOnCropPointerDown(e) {
+    if (gxEd.tool !== 'crop' || gxEd.busy) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var handleEl = e.target.closest('[data-handle]');
+    var handle = handleEl ? handleEl.getAttribute('data-handle') : 'move';
+    var cropBox = document.getElementById('gx-ed-crop-box');
+    if (cropBox && typeof cropBox.setPointerCapture === 'function') {
+      try { cropBox.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    gxEd.cropDragState = {
+      handle: handle,
+      startX: e.clientX,
+      startY: e.clientY,
+      origin: {
+        x: gxEd.cropRect.x,
+        y: gxEd.cropRect.y,
+        w: gxEd.cropRect.w,
+        h: gxEd.cropRect.h
+      }
+    };
+  }
+
+  function gxEdOnCropPointerMove(e) {
+    if (!gxEd.cropDragState) return;
+    e.preventDefault();
+    var canvas = document.getElementById('gx-ed-canvas');
+    var cRect = canvas.getBoundingClientRect();
+    var dx = (e.clientX - gxEd.cropDragState.startX) / Math.max(1, cRect.width);
+    var dy = (e.clientY - gxEd.cropDragState.startY) / Math.max(1, cRect.height);
+    var o = gxEd.cropDragState.origin;
+    var h = gxEd.cropDragState.handle;
+    var minFrac = 0.12;
+    var x = o.x;
+    var y = o.y;
+    var w = o.w;
+    var ht = o.h;
+
+    if (h === 'move') {
+      x = Math.max(0, Math.min(1 - w, o.x + dx));
+      y = Math.max(0, Math.min(1 - ht, o.y + dy));
+    } else {
+      var right = o.x + o.w;
+      var bottom = o.y + o.h;
+      if (h === 'nw' || h === 'sw') {
+        x = Math.max(0, Math.min(right - minFrac, o.x + dx));
+        w = right - x;
+      }
+      if (h === 'ne' || h === 'se') {
+        w = Math.max(minFrac, Math.min(1 - o.x, o.w + dx));
+      }
+      if (h === 'nw' || h === 'ne') {
+        y = Math.max(0, Math.min(bottom - minFrac, o.y + dy));
+        ht = bottom - y;
+      }
+      if (h === 'sw' || h === 'se') {
+        ht = Math.max(minFrac, Math.min(1 - o.y, o.h + dy));
+      }
+
+      if (gxEd.cropAspect !== 'free') {
+        var targetR = parseFloat(gxEd.cropAspect);
+        var imgR = gxEd.baseW / Math.max(1, gxEd.baseH);
+        if (targetR > 0) {
+          var newH = (w * imgR) / targetR;
+          if (y + newH > 1) {
+            newH = 1 - y;
+            w = (newH * targetR) / imgR;
+          }
+          if (h === 'nw' || h === 'ne') {
+            y = Math.max(0, bottom - newH);
+            ht = bottom - y;
+          } else {
+            ht = Math.max(minFrac, newH);
+          }
+          if (h === 'nw' || h === 'sw') {
+            x = Math.max(0, right - w);
+            w = right - x;
+          }
+        }
+      }
+    }
+
+    gxEd.cropRect = { x: x, y: y, w: w, h: ht };
+    gxEdUpdateCropBoxDOM();
+  }
+
+  function gxEdOnCropPointerUp() {
+    gxEd.cropDragState = null;
+  }
+
+  function gxEdCancelCrop() {
+    gxEd.tool = 'none';
+    gxEdSyncToolUI();
+    gxEdLayoutCanvas();
+    gxEdRender();
+  }
+
+  function gxEdRotate(dir) {
+    if (gxEd.busy || !gxEd.baseImg) return;
+    gxEd.busy = true;
+
+    var oldW = gxEd.baseW;
+    var oldH = gxEd.baseH;
+    var newW = oldH;
+    var newH = oldW;
+
+    var rotateCanvas = function(srcImgOrCanvas) {
+      var rc = gxEdCreateCanvas(newW, newH);
+      var rctx = rc.getContext('2d');
+      rctx.save();
+      if (dir > 0) {
+        rctx.translate(newW, 0);
+        rctx.rotate(Math.PI / 2);
+      } else {
+        rctx.translate(0, newH);
+        rctx.rotate(-Math.PI / 2);
+      }
+      rctx.drawImage(srcImgOrCanvas, 0, 0, oldW, oldH);
+      rctx.restore();
+      return rc;
+    };
+
+    var newBase = rotateCanvas(gxEd.baseImg);
+    var newDraw = rotateCanvas(gxEd.drawCanvas);
+    var newMosaic = rotateCanvas(gxEd.mosaicCanvas);
+    var newBaseUrl = newBase.toDataURL('image/jpeg', 0.92);
+
+    var mapCoord = function(item) {
+      var ox = item.x;
+      var oy = item.y;
+      if (dir > 0) {
+        item.x = 1 - oy;
+        item.y = ox;
+      } else {
+        item.x = oy;
+        item.y = 1 - ox;
+      }
+    };
+    gxEd.texts.forEach(mapCoord);
+    gxEd.stamps.forEach(mapCoord);
+
+    gxEdLoadImage(newBaseUrl).then(function(img) {
+      gxEd.baseImg = img;
+      gxEd.baseDataUrl = newBaseUrl;
+      gxEd.baseW = newW;
+      gxEd.baseH = newH;
+      gxEd.drawCanvas = newDraw;
+      gxEd.mosaicCanvas = newMosaic;
+      gxEd.cropRect = { x: 0.06, y: 0.06, w: 0.88, h: 0.88 };
+      gxEdRebuildFilteredBase();
+      gxEdPushSnapshot();
+      gxEd.busy = false;
+      gxEdLayoutCanvas();
+      gxEdRender();
+    }).catch(function() {
+      gxEd.busy = false;
+    });
+  }
+
+  function gxEdCommitCrop() {
+    if (gxEd.busy || !gxEd.baseImg) return;
+    gxEd.busy = true;
+
+    var r = gxEd.cropRect;
+    var oldW = gxEd.baseW;
+    var oldH = gxEd.baseH;
+    var sx = Math.round(r.x * oldW);
+    var sy = Math.round(r.y * oldH);
+    var sw = Math.max(20, Math.round(r.w * oldW));
+    var sh = Math.max(20, Math.round(r.h * oldH));
+
+    var outScale = Math.min(1, GX_ED_MAX_DIM / Math.max(sw, sh));
+    var newW = Math.max(20, Math.round(sw * outScale));
+    var newH = Math.max(20, Math.round(sh * outScale));
+
+    var sliceCanvas = function(src) {
+      var c = gxEdCreateCanvas(newW, newH);
+      c.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, newW, newH);
+      return c;
+    };
+
+    var newBase = sliceCanvas(gxEd.baseImg);
+    var newDraw = sliceCanvas(gxEd.drawCanvas);
+    var newMosaic = sliceCanvas(gxEd.mosaicCanvas);
+    var newBaseUrl = newBase.toDataURL('image/jpeg', 0.92);
+
+    var oldMin = Math.min(oldW, oldH);
+    var newMin = Math.min(newW, newH);
+    var remapList = function(list) {
+      var kept = [];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        var nx = (it.x - r.x) / Math.max(0.01, r.w);
+        var ny = (it.y - r.y) / Math.max(0.01, r.h);
+        if (nx >= -0.18 && nx <= 1.18 && ny >= -0.18 && ny <= 1.18) {
+          it.x = Math.max(0.04, Math.min(0.96, nx));
+          it.y = Math.max(0.04, Math.min(0.96, ny));
+          it.sizeRatio = (it.sizeRatio * oldMin * outScale) / Math.max(1, newMin);
+          kept.push(it);
+        }
+      }
+      return kept;
+    };
+    gxEd.texts = remapList(gxEd.texts);
+    gxEd.stamps = remapList(gxEd.stamps);
+
+    gxEdLoadImage(newBaseUrl).then(function(img) {
+      gxEd.baseImg = img;
+      gxEd.baseDataUrl = newBaseUrl;
+      gxEd.baseW = newW;
+      gxEd.baseH = newH;
+      gxEd.drawCanvas = newDraw;
+      gxEd.mosaicCanvas = newMosaic;
+      gxEd.tool = 'none';
+      gxEdRebuildFilteredBase();
+      gxEdPushSnapshot();
+      gxEd.busy = false;
+      gxEdSyncToolUI();
+      gxEdLayoutCanvas();
+      gxEdRender();
+      showGxToast('已套用裁切範圍。');
+    }).catch(function() {
+      gxEd.busy = false;
+    });
+  }
+
+  
+  function gxEdExportDataUrl() {
+    var outCanvas = gxEdCreateCanvas(gxEd.baseW, gxEd.baseH);
+    var octx = outCanvas.getContext('2d');
+    gxEdCompositeToCanvas(octx, gxEd.baseW, gxEd.baseH, false);
+    return outCanvas.toDataURL('image/jpeg', 0.88);
+  }
+
+  function gxEdBuildOutputFileName() {
+    var base = String(gxEd.fileName || 'image').replace(/\.[^.]+$/, '').replace(/_edited$/, '');
+    return (base || 'image') + '_edited.jpg';
+  }
+
+  function gxEdDataUrlToBlob(dataUrl) {
+    var parts = String(dataUrl || '').split(',');
+    var mimeMatch = (parts[0] || '').match(/:(.*?);/);
+    var mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+    var binary = atob(parts[1] || '');
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return new Blob([bytes], { type: mime });
+  }
+
+  function gxEdTriggerAnchorDownload(blob, fileName) {
+    var objUrl = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = objUrl;
+    a.download = fileName;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function() { URL.revokeObjectURL(objUrl); }, 2000);
+    showGxToast('已開始下載編輯後圖片。');
+  }
+
+  function gxEdDownload() {
+    if (gxEd.busy || !gxEd.baseImg) return;
+    var dataUrl = gxEdExportDataUrl();
+    var blob = gxEdDataUrlToBlob(dataUrl);
+    var fileName = gxEdBuildOutputFileName();
+
+    if (typeof isIosDevice === 'function' && isIosDevice() && typeof File === 'function' && navigator.share) {
+      try {
+        var fileObj = new File([blob], fileName, { type: 'image/jpeg' });
+        if (!navigator.canShare || navigator.canShare({ files: [fileObj] })) {
+          navigator.share({ files: [fileObj] }).catch(function(err) {
+            if (!err || err.name !== 'AbortError') {
+              gxEdTriggerAnchorDownload(blob, fileName);
+            }
+          });
+          return;
+        }
+      } catch (e) {}
+    }
+
+    gxEdTriggerAnchorDownload(blob, fileName);
+  }
+
+  function gxEdApplyToPending() {
+    if (gxEd.pendingIndex < 0 || gxEd.pendingIndex >= pendingFileObjs.length) return false;
+    var dataUrl = gxEdExportDataUrl();
+    pendingFileObjs[gxEd.pendingIndex] = {
+      fileName: gxEdBuildOutputFileName(),
+      mimeType: 'image/jpeg',
+      durationSec: 0,
+      previewUrl: dataUrl,
+      base64: dataUrl.split(',')[1] || ''
+    };
+    renderAllFilePreviews();
+    return true;
+  }
+
+  function gxEdSaveToPending() {
+    if (gxEd.busy || !gxEd.baseImg) return;
+    if (gxEdApplyToPending()) {
+      showGxToast('已更新預備區圖片。');
+    }
+    closePendingImageEditor();
+  }
+
+  function gxEdDirectSend() {
+    if (gxEd.busy || !gxEd.baseImg) return;
+    var targetTab = gxEd.activeTab;
+    var saved = gxEdApplyToPending();
+    closePendingImageEditor();
+    if (!saved) return;
+
+    if (targetTab === 'admin') {
+      if (!selectedUserId) {
+        showGxToast('已更新預備區圖片，請先選擇左側客戶再發送。');
+        return;
+      }
+      sendMessage();
+    } else if (targetTab === 'client') {
+      sendClientMessage();
+    } else if (targetTab === 'warroom') {
+      sendWarRoomMessage();
+    }
+  }
+
+  
+  var gxEdOcrState = { reqId: 0, loading: false };
+
+  function gxEdSetOcrActionBtnsDisabled(disabled) {
+    var ids = ['gx-ed-ocr-copy-btn', 'gx-ed-ocr-stamp-btn', 'gx-ed-ocr-insert-btn'];
+    for (var i = 0; i < ids.length; i++) {
+      var btn = document.getElementById(ids[i]);
+      if (btn) btn.disabled = Boolean(disabled);
+    }
+  }
+
+  function gxEdSetOcrStatus(msgText, isLoading) {
+    var statusBox = document.getElementById('gx-ed-ocr-status');
+    var spinner = document.getElementById('gx-ed-ocr-spinner');
+    var txtEl = document.getElementById('gx-ed-ocr-status-text');
+    if (!statusBox || !txtEl) return;
+
+    if (!msgText) {
+      statusBox.classList.remove('active');
+      txtEl.innerText = '';
+      if (spinner) spinner.style.display = 'none';
+      return;
+    }
+    statusBox.classList.add('active');
+    txtEl.innerText = msgText;
+    if (spinner) spinner.style.display = isLoading ? 'inline-block' : 'none';
+  }
+
+  function gxEdRunOcr() {
+    if (gxEd.busy || !gxEd.baseImg) {
+      showGxToast('圖片處理中，請稍候再試。');
+      return;
+    }
+
+    var modal = document.getElementById('gx-ed-ocr-modal');
+    var inputEl = document.getElementById('gx-ed-ocr-input');
+    if (!modal || !inputEl) return;
+
+    var myReqId = ++gxEdOcrState.reqId;
+    gxEdOcrState.loading = true;
+    inputEl.value = '';
+    gxEdSetOcrActionBtnsDisabled(true);
+    gxEdSetOcrStatus('正在辨識圖片中的文字內容，請稍候。', true);
+    modal.classList.add('active');
+
+    var dataUrl = '';
+    try {
+      dataUrl = gxEdExportDataUrl();
+    } catch (e) {
+      gxEdOcrState.loading = false;
+      gxEdSetOcrStatus('圖片匯出失敗，請重試一次。', false);
+      return;
+    }
+
+    var base64Str = dataUrl.split(',')[1] || '';
+    requestBackend({
+      action: 'ocr_image_to_text',
+      mimeType: 'image/jpeg',
+      base64: base64Str
+    })
+      .then(function(res) {
+        if (myReqId !== gxEdOcrState.reqId) return;
+        gxEdOcrState.loading = false;
+
+        if (!res || !res.ok) {
+          gxEdSetOcrStatus((res && res.msg) ? res.msg : '文字辨識失敗，請稍候再試。', false);
+          return;
+        }
+        if (res.empty || !String(res.text || '').trim()) {
+          gxEdSetOcrStatus(res.msg || '圖片中未偵測到可辨識文字。', false);
+          return;
+        }
+
+        inputEl.value = String(res.text).trim();
+        gxEdSetOcrStatus('', false);
+        gxEdSetOcrActionBtnsDisabled(false);
+      })
+      .catch(function() {
+        if (myReqId !== gxEdOcrState.reqId) return;
+        gxEdOcrState.loading = false;
+        gxEdSetOcrStatus('連線異常，無法完成文字辨識。', false);
+      });
+  }
+
+  function gxEdCloseOcrModal() {
+    gxEdOcrState.reqId++;
+    gxEdOcrState.loading = false;
+    var modal = document.getElementById('gx-ed-ocr-modal');
+    if (modal) modal.classList.remove('active');
+    gxEdSetOcrStatus('', false);
+  }
+
+  function gxEdFallbackCopy(inputEl, textVal) {
+    try {
+      inputEl.focus();
+      inputEl.select();
+      inputEl.setSelectionRange(0, textVal.length);
+      var ok = document.execCommand('copy');
+      if (ok) {
+        showGxToast('已複製辨識文字。');
+      } else {
+        showGxToast('請長按文字框手動選取複製。');
+      }
+    } catch (e) {
+      showGxToast('請長按文字框手動選取複製。');
+    }
+  }
+
+  function gxEdCopyOcrText() {
+    var inputEl = document.getElementById('gx-ed-ocr-input');
+    var textVal = inputEl ? String(inputEl.value || '').trim() : '';
+    if (!textVal) {
+      showGxToast('目前沒有可複製的文字。');
+      return;
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(textVal)
+        .then(function() {
+          showGxToast('已複製辨識文字。');
+        })
+        .catch(function() {
+          gxEdFallbackCopy(inputEl, textVal);
+        });
+    } else {
+      gxEdFallbackCopy(inputEl, textVal);
+    }
+  }
+
+  function gxEdInsertOcrToChat() {
+    var inputEl = document.getElementById('gx-ed-ocr-input');
+    var textVal = inputEl ? String(inputEl.value || '').trim() : '';
+    if (!textVal) {
+      showGxToast('目前沒有可帶入的文字。');
+      return;
+    }
+
+    var targetId = 'chat-input';
+    if (gxEd.activeTab === 'client') targetId = 'client-chat-input';
+    else if (gxEd.activeTab === 'warroom') targetId = 'warroom-chat-input';
+
+    var chatBox = document.getElementById(targetId);
+    if (chatBox) {
+      var prev = String(chatBox.value || '').trim();
+      chatBox.value = prev ? (prev + '\n' + textVal) : textVal;
+    }
+
+    closePendingImageEditor();
+    if (chatBox) {
+      setTimeout(function() { chatBox.focus(); }, 60);
+    }
+    showGxToast('已帶入訊息輸入框。');
+  }
+
+  function gxEdApplyOcrToImage() {
+    var inputEl = document.getElementById('gx-ed-ocr-input');
+    var textVal = inputEl ? String(inputEl.value || '').trim() : '';
+    if (!textVal) {
+      showGxToast('目前沒有可貼上的文字。');
+      return;
+    }
+
+    var newId = gxEdGenId();
+    gxEd.texts.push({
+      id: newId,
+      text: textVal,
+      x: 0.5,
+      y: 0.5,
+      color: gxEd.modalColor || '#FFFFFF',
+      bgMode: gxEd.modalBg || 'dark',
+      sizeRatio: 0.052
+    });
+    gxEd.selectedKind = 'text';
+    gxEd.selectedId = newId;
+
+    gxEdCloseOcrModal();
+    gxEd.tool = 'text';
+    gxEdSyncToolUI();
+    gxEdRefreshColorStrips();
+    gxEdPushSnapshot();
+    gxEdLayoutCanvas();
+    gxEdRender();
+    showGxToast('已貼至圖片上，可自由拖曳調整。');
+  }
 
   const voicePlaySvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
   const voicePauseSvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
-
 
   function formatAudioTime(sec) {
     if (!isFinite(sec) || sec < 0) return "0:00";
@@ -2030,7 +4758,6 @@
     const s = Math.floor(sec % 60);
     return m + ":" + String(s).padStart(2, "0");
   }
-
 
   function toggleVoicePlay(btn) {
     const player = btn.closest('.voice-player');
@@ -2059,7 +4786,6 @@
     }
   }
 
-
   function getEffectiveAudioDuration(audioEl) {
     if (!audioEl) return 0;
     const known = Number(audioEl.dataset.duration || 0);
@@ -2072,7 +4798,6 @@
     return isFinite(known) && known > 0 ? known : 0;
   }
 
-
   function updateVoiceDuration(audioEl) {
     const player = audioEl.closest('.voice-player');
     const durEl = player ? player.querySelector('.voice-duration') : null;
@@ -2081,7 +4806,6 @@
       durEl.innerText = formatAudioTime(effectiveDur);
     }
   }
-
 
   function updateVoiceProgress(audioEl) {
     const player = audioEl.closest('.voice-player');
@@ -2096,7 +4820,6 @@
     }
   }
 
-
   function resetVoicePlayer(audioEl) {
     const player = audioEl.closest('.voice-player');
     const btn = player.querySelector('.voice-play-btn');
@@ -2110,7 +4833,6 @@
     if (curEl) curEl.innerText = '0:00';
   }
 
-
   function seekVoiceAudio(event, trackEl) {
     const player = trackEl.closest('.voice-player');
     const audio = player.querySelector('audio');
@@ -2122,7 +4844,6 @@
     updateVoiceProgress(audio);
   }
 
-
   function handleVoiceError(audioEl) {
     const player = audioEl.closest('.voice-player');
     const fallback = player ? player.nextElementSibling : null;
@@ -2132,12 +4853,10 @@
     }
   }
 
-
   function extractVoiceDurationFromText(text) {
     const m = String(text || '').match(/voice_\d+_(\d+)s\./i);
     return m && m[1] ? (parseInt(m[1], 10) || 0) : 0;
   }
-
 
   function buildVoicePlayerHtml(audioSrc, fallbackUrl, knownDurationSec) {
     const sec = Number(knownDurationSec) || 0;
@@ -2147,7 +4866,6 @@
       : "";
     return `<div class="chat-media-wrap"><div class="voice-player"><audio preload="metadata" data-duration="${sec}" src="${audioSrc}" onloadedmetadata="updateVoiceDuration(this)" ondurationchange="updateVoiceDuration(this)" ontimeupdate="updateVoiceProgress(this)" onended="resetVoicePlayer(this)" onerror="handleVoiceError(this)"></audio><button type="button" class="voice-play-btn" onclick="toggleVoicePlay(this)" aria-label="播放或暫停">${voicePlaySvg}</button><div class="voice-track-wrap"><div class="voice-progress-bg" onclick="seekVoiceAudio(event, this)"><div class="voice-progress-fill"></div></div><div class="voice-time"><span class="voice-current">0:00</span><span class="voice-duration">${initialDurText}</span></div></div></div>${fallbackHtml}</div>`;
   }
-
 
   function buildLocalFilePreviewHtml(fileObj, previewUrl) {
     if (!fileObj) return "";
@@ -2167,76 +4885,257 @@
     return `<div class="chat-media-wrap"><span class="chat-file-card"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>${safeName}</span></div>`;
   }
 
+  const driveMediaDataCache = new Map();
+  const driveMediaInflightMap = new Map();
+  const fallbackImgSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>';
+  const fallbackFileSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>';
+
+  function escapeAttrSafe(str) {
+    var amp = String.fromCharCode(38);
+    return String(str || '')
+      .replace(/&/g, amp + 'amp;')
+      .replace(/"/g, amp + 'quot;')
+      .replace(/</g, amp + 'lt;')
+      .replace(/>/g, amp + 'gt;')
+      .replace(/'/g, amp + '#39;');
+  }
 
   function extractDriveFileId(url) {
     if (!url) return "";
     const dMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
     if (dMatch && dMatch[1]) return dMatch[1];
+    const lh3Match = url.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+    if (lh3Match && lh3Match[1]) return lh3Match[1];
     const idMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
     if (idMatch && idMatch[1]) return idMatch[1];
     return "";
   }
 
+  function handleChatImgLoad(imgEl) {
+    if (!imgEl) return;
+    if (imgEl.complete && imgEl.naturalWidth === 0) {
+      handleChatImgError(imgEl);
+      return;
+    }
+    imgEl.classList.remove('is-loading');
+    imgEl.classList.add('is-loaded');
+  }
+
+  function replaceImgWithFallbackCard(imgEl, isNonImageFile) {
+    const wrap = imgEl ? imgEl.closest('.chat-media-wrap') : null;
+    if (!wrap) return;
+    const viewUrl = imgEl.dataset.viewUrl || '';
+    const isSticker = imgEl.dataset.isSticker === '1';
+    const rawLabel = imgEl.dataset.label || '';
+    const displayLabel = isNonImageFile
+      ? (rawLabel || '開啟雲端檔案')
+      : (isSticker ? '貼圖無法預覽' : (rawLabel && rawLabel !== '開啟雲端檔案' ? rawLabel : '開啟原始圖片'));
+    const iconSvg = isNonImageFile ? fallbackFileSvg : fallbackImgSvg;
+
+    if (viewUrl) {
+      wrap.innerHTML = `<a href="${escapeAttrSafe(viewUrl)}" target="_blank" rel="noopener noreferrer" class="chat-media-fallback">${iconSvg}<span>${escapeHtmlText(displayLabel)}</span></a>`;
+    } else {
+      wrap.innerHTML = `<span class="chat-media-fallback">${iconSvg}<span>${escapeHtmlText(displayLabel)}</span></span>`;
+    }
+
+    const bubbleEl = wrap.closest('.msg-bubble');
+    if (bubbleEl) {
+      bubbleEl.classList.remove('msg-media-only');
+    }
+  }
+
+  function fetchDriveMediaViaBackend(driveId) {
+    if (driveMediaDataCache.has(driveId)) {
+      return Promise.resolve({ ok: true, dataUrl: driveMediaDataCache.get(driveId) });
+    }
+    if (driveMediaInflightMap.has(driveId)) {
+      return driveMediaInflightMap.get(driveId);
+    }
+    const req = requestBackend({ action: 'get_drive_media_data', fileId: driveId })
+      .then(res => {
+        driveMediaInflightMap.delete(driveId);
+        if (res && res.ok && res.dataUrl) {
+          driveMediaDataCache.set(driveId, res.dataUrl);
+          return res;
+        }
+        return res || { ok: false, reason: 'empty' };
+      })
+      .catch(() => {
+        driveMediaInflightMap.delete(driveId);
+        return { ok: false, reason: 'network_error' };
+      });
+    driveMediaInflightMap.set(driveId, req);
+    return req;
+  }
+
+  function getChatImgFallbackUrls(imgEl) {
+    const driveId = imgEl.dataset.driveId || '';
+    const stickerId = imgEl.dataset.stickerId || '';
+    const viewUrl = imgEl.dataset.viewUrl || '';
+    const isSticker = imgEl.dataset.isSticker === '1';
+    const list = [];
+    const pushUnique = (u) => {
+      if (u && !list.includes(u)) list.push(u);
+    };
+
+    if (isSticker && stickerId) {
+      pushUnique(`https://stickershop.line-scdn.net/stickershop/v1/sticker/${stickerId}/iPhone/sticker@2x.png`);
+      pushUnique(`https://stickershop.line-scdn.net/stickershop/v1/sticker/${stickerId}/ANDROID/sticker.png`);
+      pushUnique(`https://stickershop.line-scdn.net/stickershop/v1/sticker/${stickerId}/iPhone/sticker.png`);
+    }
+    if (driveId) {
+      const sizeTag = isSticker ? 'w400' : 'w1000';
+      const thumbTag = isSticker ? 'w400' : 'w1000';
+      pushUnique(`https://lh3.googleusercontent.com/d/${driveId}=${sizeTag}`);
+      pushUnique(`https://drive.google.com/thumbnail?id=${driveId}&sz=${thumbTag}`);
+      if (!isSticker) {
+        pushUnique(`https://drive.google.com/uc?export=view&id=${driveId}`);
+      }
+    }
+    if (isSticker && viewUrl && viewUrl.includes('stickershop.line-scdn.net')) {
+      pushUnique(viewUrl);
+    }
+    return list;
+  }
+
+  function handleChatImgError(imgEl) {
+    if (!imgEl) return;
+    const state = imgEl.dataset.step || '0';
+    if (state === 'fetching' || state === 'done') return;
+
+    const currentIdx = parseInt(state, 10) || 0;
+    const chain = getChatImgFallbackUrls(imgEl);
+    const nextIdx = currentIdx + 1;
+
+    if (nextIdx < chain.length) {
+      imgEl.dataset.step = String(nextIdx);
+      imgEl.src = chain[nextIdx];
+      return;
+    }
+
+    const driveId = imgEl.dataset.driveId || '';
+    if (driveId) {
+      imgEl.dataset.step = 'fetching';
+      fetchDriveMediaViaBackend(driveId).then(res => {
+        if (!document.body.contains(imgEl)) return;
+        if (res && res.ok && res.dataUrl) {
+          imgEl.dataset.step = 'done';
+          imgEl.src = res.dataUrl;
+          handleChatImgLoad(imgEl);
+        } else {
+          imgEl.dataset.step = 'done';
+          replaceImgWithFallbackCard(imgEl, Boolean(res && res.reason === 'not_image'));
+        }
+      });
+      return;
+    }
+
+    imgEl.dataset.step = 'done';
+    replaceImgWithFallbackCard(imgEl, false);
+  }
+
+  function finalizeBubbleMediaLayout(bubbleEl) {
+    if (!bubbleEl) return;
+    const mediaImgs = bubbleEl.querySelectorAll('img.chat-media-img, img.chat-sticker-img');
+    if (mediaImgs.length === 0) return;
+
+    mediaImgs.forEach(img => {
+      if (img.complete && img.naturalWidth > 0) {
+        handleChatImgLoad(img);
+      } else if (img.complete && img.naturalWidth === 0) {
+        handleChatImgError(img);
+      }
+    });
+
+    const visibleText = (bubbleEl.textContent || '').trim();
+    if (!visibleText) {
+      bubbleEl.classList.add('msg-media-only');
+    }
+  }
 
   function buildRemoteMediaPreviewHtml(url, rawText, msgObj) {
     if (!url) return "";
-    const cleanUrl = url.replace(/[)"'<>]+$/g, "");
+    const cleanUrl = url.replace(/[)"'<>\]，。、]+$/g, "");
     const driveId = extractDriveFileId(cleanUrl);
     const escapedRaw = String(rawText || "");
+    const metaTextForDetect = escapedRaw
+      .replace(/\[解析紀錄\]：[\s\S]*?(?=\n\[|\n【|$)/g, '')
+      .replace(/\[貼圖解析紀錄\]：[\s\S]*?(?=\n\[|\n【|$)/g, '')
+      .replace(/【(?:老闆|助理)上傳之檔案解析】：[\s\S]*?(?=\n\[|\n【|$)/g, '')
+      .replace(/\[(?:老闆|助理)上傳之檔案解析\]：[\s\S]*?(?=\n\[|\n【|$)/g, '')
+      .replace(/【(?:老闆|助理)傳送之貼圖解析】：[\s\S]*?(?=\n\[|\n【|$)/g, '');
     const escapedUrlPattern = cleanUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const fileLabelMatch = escapedRaw.match(new RegExp(`(?:夾帶檔案|上傳之檔案)\\(([^)]+)\\)[】\\]]*\\s*(?:網址)?：\\s*${escapedUrlPattern}`));
+    const fileLabelMatch = metaTextForDetect.match(new RegExp(`(?:夾帶檔案|客戶上傳檔案|客戶傳送LINE貼圖|上傳之檔案)(?:\\(\\d+\\/\\d+\\))?(?:\\((.+?)\\))?[】\\]]*\\s*(?:網址)?：\\s*${escapedUrlPattern}`));
     const displayFileName = fileLabelMatch && fileLabelMatch[1] ? fileLabelMatch[1] : "開啟雲端檔案";
-    const isStickerHint = /傳送LINE貼圖|傳送之貼圖|LINE_Sticker_/i.test(escapedRaw) || cleanUrl.includes("stickershop.line-scdn.net");
-    const isAudioHint = /\.(mp3|wav|m4a|ogg|aac|webm)|voice_|語音逐字稿/i.test(displayFileName + " " + escapedRaw) ||
+    const isStickerHint = /傳送LINE貼圖|傳送之貼圖|LINE_Sticker_/i.test(displayFileName + " " + metaTextForDetect) || cleanUrl.includes("stickershop.line-scdn.net");
+    const isAudioHint = /\.(mp3|wav|m4a|ogg|aac|webm)|voice_/i.test(displayFileName + " " + cleanUrl) ||
       (msgObj && msgObj.mimeType && String(msgObj.mimeType).startsWith("audio/"));
     const isDocHint = /\.(pdf|doc|docx|xls|xlsx|ppt|pptx|txt|csv|zip|rar)$/i.test(displayFileName);
-    const knownDurSec = extractVoiceDurationFromText(displayFileName + " " + escapedRaw);
+    const knownDurSec = extractVoiceDurationFromText(displayFileName + " " + metaTextForDetect);
+
+    if (driveId && isAudioHint) {
+      return buildVoicePlayerHtml(`https://drive.google.com/uc?export=download&id=${driveId}`, cleanUrl, knownDurSec);
+    }
+    if (driveId && isDocHint) {
+      return `<div class="chat-media-wrap"><a href="${escapeAttrSafe(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="chat-file-card">${escapeHtmlText(displayFileName)}</a></div>`;
+    }
+
+    if (isStickerHint) {
+      const stickerIdMatch = (cleanUrl + " " + displayFileName + " " + metaTextForDetect).match(/(?:\/sticker\/|LINE_Sticker_)(\d+)/i);
+      const stickerId = stickerIdMatch && stickerIdMatch[1] ? stickerIdMatch[1] : "";
+      const cachedSticker = driveId ? driveMediaDataCache.get(driveId) : "";
+      if (cachedSticker) {
+        return `<div class="chat-media-wrap"><img src="${escapeAttrSafe(cachedSticker)}" alt="LINE貼圖" class="chat-sticker-img is-loaded" referrerpolicy="no-referrer" decoding="async" onclick="openMediaLightbox(this.src)"></div>`;
+      }
+      const initialStickerSrc = stickerId
+        ? `https://stickershop.line-scdn.net/stickershop/v1/sticker/${stickerId}/iPhone/sticker@2x.png`
+        : (driveId ? `https://lh3.googleusercontent.com/d/${driveId}=w400` : cleanUrl);
+      return `<div class="chat-media-wrap"><img src="${escapeAttrSafe(initialStickerSrc)}" alt="LINE貼圖" class="chat-sticker-img is-loading" data-is-sticker="1" data-sticker-id="${escapeAttrSafe(stickerId)}" data-drive-id="${escapeAttrSafe(driveId)}" data-view-url="${escapeAttrSafe(cleanUrl)}" data-label="LINE貼圖" data-step="0" referrerpolicy="no-referrer" decoding="async" onclick="openMediaLightbox(this.src)" onload="handleChatImgLoad(this)" onerror="handleChatImgError(this)"></div>`;
+    }
 
     if (driveId) {
-      if (isStickerHint) {
-        const stickerThumbUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w400`;
-        return `<div class="chat-media-wrap"><img src="${stickerThumbUrl}" alt="LINE貼圖" class="chat-sticker-img" onclick="openMediaLightbox(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card" style="display:none;">開啟貼圖檔案</a></div>`;
+      const cachedImg = driveMediaDataCache.get(driveId);
+      if (cachedImg) {
+        return `<div class="chat-media-wrap"><img src="${escapeAttrSafe(cachedImg)}" alt="${escapeAttrSafe(displayFileName)}" class="chat-media-img is-loaded" referrerpolicy="no-referrer" decoding="async" onclick="openMediaLightbox(this.src)"></div>`;
       }
-      if (isAudioHint) {
-        return buildVoicePlayerHtml(`https://drive.google.com/uc?export=download&id=${driveId}`, cleanUrl, knownDurSec);
-      }
-      if (isDocHint) {
-        return `<div class="chat-media-wrap"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card">${escapeHtmlText(displayFileName)}</a></div>`;
-      }
-      const thumbUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`;
-      return `<div class="chat-media-wrap"><img src="${thumbUrl}" alt="${escapeHtmlText(displayFileName)}" class="chat-media-img" onclick="openMediaLightbox(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card" style="display:none;">${escapeHtmlText(displayFileName)}</a></div>`;
+      const initialImgSrc = `https://lh3.googleusercontent.com/d/${driveId}=w1000`;
+      return `<div class="chat-media-wrap"><img src="${escapeAttrSafe(initialImgSrc)}" alt="${escapeAttrSafe(displayFileName)}" class="chat-media-img is-loading" data-is-sticker="0" data-drive-id="${escapeAttrSafe(driveId)}" data-view-url="${escapeAttrSafe(cleanUrl)}" data-label="${escapeAttrSafe(displayFileName)}" data-step="0" referrerpolicy="no-referrer" decoding="async" onclick="openMediaLightbox(this.src)" onload="handleChatImgLoad(this)" onerror="handleChatImgError(this)"></div>`;
     }
-    if (isStickerHint) {
-      return `<div class="chat-media-wrap"><img src="${cleanUrl}" alt="LINE貼圖" class="chat-sticker-img" onclick="openMediaLightbox(this.src)"></div>`;
-    }
+
     if (/^data:image\/|\.(jpg|jpeg|png|gif|webp|bmp)(\?.*)?$/i.test(cleanUrl) || cleanUrl.includes("lh3.googleusercontent.com")) {
-      return `<div class="chat-media-wrap"><img src="${cleanUrl}" alt="圖片預覽" class="chat-media-img" onclick="openMediaLightbox(this.src)"></div>`;
+      return `<div class="chat-media-wrap"><img src="${escapeAttrSafe(cleanUrl)}" alt="圖片預覽" class="chat-media-img is-loading" data-is-sticker="0" data-view-url="${escapeAttrSafe(cleanUrl)}" data-label="開啟原始圖片" data-step="0" referrerpolicy="no-referrer" decoding="async" onclick="openMediaLightbox(this.src)" onload="handleChatImgLoad(this)" onerror="handleChatImgError(this)"></div>`;
     }
     if (/\.(mp4|mov)(\?.*)?$/i.test(cleanUrl)) {
-      return `<div class="chat-media-wrap"><video src="${cleanUrl}" controls class="chat-media-video"></video></div>`;
+      return `<div class="chat-media-wrap"><video src="${escapeAttrSafe(cleanUrl)}" controls playsinline class="chat-media-video"></video></div>`;
     }
     if (/^data:audio\/|\.(mp3|wav|m4a|ogg|aac|webm)(\?.*)?$/i.test(cleanUrl)) {
       return buildVoicePlayerHtml(cleanUrl, cleanUrl, knownDurSec);
     }
-    return `<div class="chat-media-wrap"><a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="chat-file-card">開啟附件連結</a></div>`;
+    return `<div class="chat-media-wrap"><a href="${escapeAttrSafe(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="chat-file-card">開啟附件連結</a></div>`;
   }
-
 
   function isMultimediaUrl(url) {
     if (!url) return false;
-    const cleanUrl = url.replace(/[)"'<>]+$/g, "");
+    const cleanUrl = url.replace(/[)"'<>\]，。、]+$/g, "");
     if (extractDriveFileId(cleanUrl)) return true;
+    if (cleanUrl.includes("stickershop.line-scdn.net")) return true;
     if (/^data:(image|audio|video)\/|\.(jpg|jpeg|png|gif|webp|bmp|mp4|webm|mov|mp3|wav|m4a|ogg|aac)(\?.*)?$/i.test(cleanUrl)) return true;
     if (cleanUrl.includes("lh3.googleusercontent.com")) return true;
     return false;
   }
 
-
   function formatMessageWithPreview(rawText, msgObj) {
     const rawStr = String(rawText || "");
     const urls = new Set();
     const textMatches = rawStr.match(/https?:\/\/[^\s<>"']+/g) || [];
-    textMatches.forEach(u => urls.add(u.replace(/[)"'<>]+$/g, "")));
+    textMatches.forEach(u => urls.add(u.replace(/[)"'<>\]，。、]+$/g, "")));
+
+    if (urls.size === 0) {
+      const embeddedStickerMatch = rawStr.match(/LINE_Sticker_(\d+)/i);
+      if (embeddedStickerMatch && embeddedStickerMatch[1]) {
+        urls.add(`https://stickershop.line-scdn.net/stickershop/v1/sticker/${embeddedStickerMatch[1]}/ANDROID/sticker.png`);
+      }
+    }
 
     if (msgObj) {
       ['fileUrl', 'mediaUrl', 'imageUrl', 'attachmentUrl'].forEach(k => {
@@ -2250,39 +5149,39 @@
     let hasMultimedia = false;
     urls.forEach(u => {
       if (isMultimediaUrl(u)) hasMultimedia = true;
-      if (u.includes("stickershop.line-scdn.net")) {
-        const cleanStickerUrl = u.replace(/[)"'<>]+$/g, "");
-        hasMultimedia = true;
-        mediaHtml += `<div class="chat-media-wrap"><img src="${cleanStickerUrl}" alt="LINE貼圖" class="chat-sticker-img" onclick="openMediaLightbox(this.src)"></div>`;
-      } else {
-        mediaHtml += buildRemoteMediaPreviewHtml(u, rawStr, msgObj);
-      }
+      mediaHtml += buildRemoteMediaPreviewHtml(u, rawStr, msgObj);
     });
 
-    const stickerSummaryMatch = rawStr.match(/(?:\[貼圖解析紀錄\]|【(?:老闆|助理)傳送之貼圖解析】)：\s*([^\n]+(?:\n(?!\[|【)[^\n]+)*)/);
-    const stickerCaptionHtml = stickerSummaryMatch && stickerSummaryMatch[1]
-      ? `<div class="sticker-caption-note">${escapeHtmlText(stickerSummaryMatch[1].trim())}</div>`
-      : "";
+    const cleanVisibleText = rawStr
+      .replace(/\[系統提示：[^\]]*\]/g, '')
+      .replace(/\[系統通知：[^\]]*\][^\n]*/g, '')
+      .replace(/\[用戶傳送了 \d+ 個多媒體\/檔案：[^\]]*\]/g, '')
+      .replace(/\[(?:老闆|助理)傳送了 \d+ 個圖片\/檔案：[^\]]*\]/g, '')
+      .replace(/\[解析紀錄\]：[\s\S]*?(?=\n\[|\n【|$)/g, '')
+      .replace(/\[貼圖解析紀錄\]：[\s\S]*?(?=\n\[|\n【|$)/g, '')
+      .replace(/【(?:老闆|助理)上傳之檔案(?:\([^)]*\))?】：[^\n]*/g, '')
+      .replace(/【(?:老闆|助理)上傳之檔案解析】：[\s\S]*?(?=\n\[|\n【|$)/g, '')
+      .replace(/\[(?:老闆|助理)上傳之檔案解析\]：[\s\S]*?(?=\n\[|\n【|$)/g, '')
+      .replace(/【(?:老闆|助理)傳送之貼圖】：[^\n]*/g, '')
+      .replace(/【(?:老闆|助理)傳送之貼圖解析】：[\s\S]*?(?=\n\[|\n【|$)/g, '')
+      .replace(/【(?:老闆|助理)文字訊息】：\s*/g, '')
+      .replace(/https?:\/\/[^\s<>"']+/g, '')
+      .trim();
 
     if (hasMultimedia) {
-      const cleanedText = rawStr
-        .replace(/\[系統通知：[^\]]*\][^\n]*/g, '')
-        .replace(/\[用戶傳送了 \d+ 個多媒體\/檔案：[^\]]*\]/g, '')
-        .replace(/\[(?:老闆|助理)傳送了 \d+ 個圖片\/檔案：[^\]]*\]/g, '')
-        .replace(/\[解析紀錄\]：[\s\S]*?(?=【(?:老闆|助理)文字訊息】|$)/g, '')
-        .replace(/\[貼圖解析紀錄\]：[\s\S]*/g, '')
-        .replace(/【(?:老闆|助理)上傳之檔案(?:\([^)]*\))?】：[^\n]*/g, '')
-        .replace(/【(?:老闆|助理)上傳之檔案解析】：[\s\S]*?(?=【(?:老闆|助理)文字訊息】|$)/g, '')
-        .replace(/\[(?:老闆|助理)上傳之檔案解析\]：[\s\S]*?(?=【(?:老闆|助理)文字訊息】|$)/g, '')
-        .replace(/【(?:老闆|助理)傳送之貼圖】：[^\n]*/g, '')
-        .replace(/【(?:老闆|助理)傳送之貼圖解析】：[\s\S]*?(?=【(?:老闆|助理)文字訊息】|$)/g, '')
-        .replace(/【(?:老闆|助理)文字訊息】：\s*/g, '')
-        .replace(/https?:\/\/[^\s<>"']+/g, '')
-        .trim();
-      return (cleanedText ? stripMarkdown(cleanedText) + '<br>' : '') + mediaHtml + stickerCaptionHtml;
+      return (cleanVisibleText ? stripMarkdown(cleanVisibleText) + '<br>' : '') + mediaHtml;
     }
 
-    return stripMarkdown(rawStr) + mediaHtml + stickerCaptionHtml;
+    if (!cleanVisibleText) {
+      if (/貼圖/.test(rawStr)) {
+        return `<div class="chat-media-wrap"><span class="chat-media-fallback">${fallbackImgSvg}<span>貼圖無法預覽</span></span></div>`;
+      }
+      if (/檔案儲存失敗|未設定存檔資料夾|上傳檔案|上傳之檔案|夾帶檔案/.test(rawStr)) {
+        return `<div class="chat-media-wrap"><span class="chat-media-fallback">${fallbackImgSvg}<span>圖片未成功存檔，暫無預覽</span></span></div>`;
+      }
+    }
+
+    return stripMarkdown(cleanVisibleText) + mediaHtml;
   }
 
 
@@ -2337,16 +5236,64 @@
   }
 
 
+  function compressImageDataUrl(dataUrl, mimeType) {
+    return new Promise(resolve => {
+      if (!mimeType || !mimeType.startsWith('image/') || mimeType === 'image/gif') {
+        resolve({ dataUrl: dataUrl, mimeType: mimeType || 'application/octet-stream' });
+        return;
+      }
+      const img = new Image();
+      img.onload = function() {
+        const maxSide = 1600;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressedUrl = canvas.toDataURL('image/jpeg', 0.84);
+        resolve({ dataUrl: compressedUrl, mimeType: 'image/jpeg' });
+      };
+      img.onerror = function() {
+        resolve({ dataUrl: dataUrl, mimeType: mimeType });
+      };
+      img.src = dataUrl;
+    });
+  }
+
+
   function readSelectedFileAsObj(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = async function(e) {
-        const dataUrl = String(e.target.result || '');
-        const mime = file.type || 'application/octet-stream';
+        const rawUrl = String(e.target.result || '');
+        const rawMime = file.type || 'application/octet-stream';
         let finalName = file.name || '未命名檔案';
         let durationSec = extractVoiceDurationFromText(finalName);
 
-        if ((mime.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac|webm)$/i.test(finalName)) && typeof file.arrayBuffer === 'function') {
+        if (rawMime.startsWith('image/')) {
+          const compressed = await compressImageDataUrl(rawUrl, rawMime);
+          resolve({
+            fileName: finalName,
+            mimeType: compressed.mimeType,
+            durationSec: 0,
+            previewUrl: compressed.dataUrl,
+            base64: compressed.dataUrl.split(',')[1] || ''
+          });
+          return;
+        }
+
+        if ((rawMime.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac|webm)$/i.test(finalName)) && typeof file.arrayBuffer === 'function') {
           try {
             const buf = await file.arrayBuffer();
             const probed = await probeAudioDurationFromArrayBuffer(buf, durationSec);
@@ -2366,10 +5313,10 @@
 
         resolve({
           fileName: finalName,
-          mimeType: mime,
+          mimeType: rawMime,
           durationSec: durationSec,
-          previewUrl: dataUrl,
-          base64: dataUrl.split(',')[1] || ''
+          previewUrl: rawUrl,
+          base64: rawUrl.split(',')[1] || ''
         });
       };
       reader.onerror = err => reject(err);
@@ -2458,7 +5405,7 @@
 
       let innerHtml = '';
       if (isImg) {
-        innerHtml = `<img src="${item.previewUrl}" alt="${safeName}" class="pending-thumb-img" onclick="openMediaLightbox(this.src)">`;
+        innerHtml = `<img src="${item.previewUrl}" alt="${safeName}" class="pending-thumb-img" title="點擊編輯圖片" aria-label="點擊編輯圖片" onclick="openPendingImageEditor(${idx})">`;
       } else if (isAudio) {
         const durSec = Number(item.durationSec) || extractVoiceDurationFromText(item.fileName || '');
         innerHtml = buildVoicePlayerHtml(item.previewUrl, '', durSec);
@@ -2720,28 +5667,154 @@
   let currentUserRole = "";
 
 
+  var gxAutoBadgeAttempted = false;
+  var gxPendingPermFeedback = false;
+  var gxLastAuthPermResult = '';
+  var gxAutoBadgeGestureBound = false;
+  var gxAutoBadgeGestureHandler = null;
+
+  function gxRequestNotifyPermissionSafe_(onDone) {
+    if (window.top !== window.self || typeof Notification === 'undefined') {
+      if (typeof onDone === 'function') onDone('unsupported');
+      return;
+    }
+    if (Notification.permission === 'granted' || Notification.permission === 'denied') {
+      if (typeof onDone === 'function') onDone(Notification.permission);
+      return;
+    }
+
+    var handled = false;
+    var finish = function(result) {
+      if (handled) return;
+      handled = true;
+      var finalPerm = result || Notification.permission || 'default';
+      if (typeof onDone === 'function') onDone(finalPerm);
+    };
+
+    try {
+      var maybePromise = Notification.requestPermission(function(cbResult) {
+        finish(cbResult);
+      });
+      if (maybePromise && typeof maybePromise.then === 'function') {
+        maybePromise.then(function(pResult) {
+          finish(pResult);
+        }).catch(function() {
+          finish(Notification.permission || 'default');
+        });
+      }
+    } catch (err) {
+      try {
+        var fallbackPromise = Notification.requestPermission();
+        if (fallbackPromise && typeof fallbackPromise.then === 'function') {
+          fallbackPromise.then(function(pResult) {
+            finish(pResult);
+          }).catch(function() {
+            finish(Notification.permission || 'default');
+          });
+        } else {
+          finish(Notification.permission || 'default');
+        }
+      } catch (err2) {
+        finish('unsupported');
+      }
+    }
+  }
+
+  function gxSyncBadgeAfterPermission_(perm, showFeedback) {
+    updateBadgePermButtonUI();
+    if (currentUserRole !== 'boss' && currentUserRole !== 'assistant') {
+      return;
+    }
+    if (perm === 'granted') {
+      applyNativeAppBadge(lastTotalUnreadCount);
+      setTimeout(function() {
+        applyNativeAppBadge(lastTotalUnreadCount);
+      }, 350);
+      if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(function(reg) {
+          gxSwRegistration = reg;
+          applyNativeAppBadge(lastTotalUnreadCount);
+        }).catch(function() {});
+      }
+      if (showFeedback) {
+        showGxToast('已開啟桌面未讀數字顯示。');
+      }
+    } else if (perm === 'denied' && showFeedback) {
+      showGxToast('尚未允許通知權限，請至手機設定開啟此 App 通知與標記。');
+    }
+  }
+
+  function bindAutoBadgeAuthOnFirstGesture_() {
+    if (gxAutoBadgeGestureBound) return;
+    if (window.top !== window.self || typeof Notification === 'undefined') return;
+    if (Notification.permission !== 'default') return;
+
+    gxAutoBadgeGestureBound = true;
+    gxAutoBadgeGestureHandler = function(event) {
+      if (currentUserRole !== 'boss' && currentUserRole !== 'assistant') {
+        return;
+      }
+      var targetEl = event && event.target ? event.target : null;
+      if (targetEl && typeof targetEl.closest === 'function' && targetEl.closest('.badge-perm-btn')) {
+        return;
+      }
+      document.removeEventListener('click', gxAutoBadgeGestureHandler, false);
+      gxAutoBadgeGestureBound = false;
+      if (Notification.permission === 'default') {
+        gxRequestNotifyPermissionSafe_(function(perm) {
+          gxSyncBadgeAfterPermission_(perm, true);
+        });
+      } else {
+        gxSyncBadgeAfterPermission_(Notification.permission, false);
+      }
+    };
+    document.addEventListener('click', gxAutoBadgeGestureHandler, false);
+  }
+
   function performLogin() {
     const name = document.getElementById('login-name').value.trim();
     const email = document.getElementById('login-email').value.trim();
     const msgEl = document.getElementById('login-msg');
 
-    if (!name || !email) {
+
+    if(!name || !email) {
       msgEl.innerText = "請完整填寫稱呼與 Email。";
       return;
     }
-    if (!email.includes('@')) {
+    if(!email.includes('@')) {
       msgEl.innerText = "請輸入有效的 Email 格式。";
       return;
     }
 
+
+    var prevPermBeforeLogin = (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported';
+    gxPendingPermFeedback = (prevPermBeforeLogin === 'default');
+    gxLastAuthPermResult = '';
+    if (prevPermBeforeLogin === 'default') {
+      gxAutoBadgeAttempted = true;
+    }
+    gxRequestNotifyPermissionSafe_(function(perm) {
+      gxLastAuthPermResult = perm;
+      if (currentUserRole === 'boss' || currentUserRole === 'assistant') {
+        var shouldToast = gxPendingPermFeedback && (perm === 'granted' || perm === 'denied');
+        gxPendingPermFeedback = false;
+        gxSyncBadgeAfterPermission_(perm, shouldToast);
+      } else {
+        updateBadgePermButtonUI();
+      }
+    });
+
+
     msgEl.innerText = "驗證中，請稍候...";
     document.getElementById('login-btn').disabled = true;
 
+
     requestBackend({ action: 'verify_login', email: email, name: name })
     .then(res => {
-      currentUserEmail = res.email;
-      currentUserName = res.name;
-      currentUserRole = res.role;
+        currentUserEmail = res.email;
+        currentUserName = res.name;
+        currentUserRole = res.role;
+
 
       localStorage.setItem('growthx_user_email', currentUserEmail);
       localStorage.setItem('growthx_user_name', currentUserName);
@@ -2756,15 +5829,31 @@
           ? '助理戰情室 - 麥肯錫高階戰略顧問'
           : '老闆戰情室 - 麥肯錫高階戰略顧問';
         switchTab('admin');
+        if (gxLastAuthPermResult) {
+          var needToast = gxPendingPermFeedback && (gxLastAuthPermResult === 'granted' || gxLastAuthPermResult === 'denied');
+          gxPendingPermFeedback = false;
+          gxSyncBadgeAfterPermission_(gxLastAuthPermResult, needToast);
+        } else {
+          updateBadgePermButtonUI();
+        }
+        if (typeof Notification === 'undefined' && typeof isIosDevice === 'function' && isIosDevice() && typeof isStandaloneWebApp === 'function' && !isStandaloneWebApp()) {
+          showGxToast('請將本頁加入桌面主畫面並全螢幕開啟，以啟用未讀紅點數字。');
+        }
+        if (!gxAutoBadgeAttempted && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+          bindAutoBadgeAuthOnFirstGesture_();
+        }
         fetchDataBundle(false);
         loadWarRoomHistory();
         pollingInterval = setInterval(() => { fetchDataBundle(true); }, 5000);
       } else {
+        gxPendingPermFeedback = false;
+        gxLastAuthPermResult = '';
         document.body.classList.remove('has-mobile-nav');
         document.getElementById('tab-navbar').style.display = 'none';
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-tab'));
         document.getElementById('view-client').classList.add('active-tab');
         document.getElementById('client-chat-title').innerText = systemBotName;
+        resetUnreadBadgeOnLogout();
         loadClientHistory(currentUserEmail);
       }
        
@@ -2772,6 +5861,8 @@
       msgEl.innerText = "";
     })
     .catch(err => {
+      gxPendingPermFeedback = false;
+      gxLastAuthPermResult = '';
       msgEl.innerText = "系統連線異常，請稍後再試。";
       document.getElementById('login-btn').disabled = false;
       console.error(err);
@@ -2793,7 +5884,7 @@
       }
        
       history.forEach(msg => {
-        if (msg.text && (msg.text.includes('[系統提示：真人主動介入聯繫]') || msg.text.includes('[系統紀錄：'))) {
+        if (msg.text && (msg.text.includes('[系統提示：CRM系統發送群發訊息]') || msg.text.includes('[系統提示：真人主動介入聯繫]') || msg.text.includes('[系統紀錄：'))) {
           return;
         }
         const timeData = processMessageContent(msg.text);
@@ -2805,9 +5896,11 @@
           lastClientDate = timeData.date;
         }
 
+
         const wrapper = document.createElement('div');
         const isRight = (msg.sender === 'ai' || msg.sender === 'admin');
         wrapper.className = 'msg-wrapper ' + (isRight ? 'right' : 'left');
+
 
         const bubble = document.createElement('div');
         bubble.classList.add('msg-bubble');
@@ -2816,11 +5909,13 @@
         } else {
           bubble.classList.add('msg-ai');
         }
-        bubble.innerHTML = formatMessageWithPreview(timeData.text, msg).replace(/\[真人客服\]/g, '');
+        bubble.innerHTML = formatMessageWithPreview(timeData.text, msg).replace(/\[真人客服\]|\[CRM系統發送\]/g, '');
+        finalizeBubbleMediaLayout(bubble);
            
         const timeDiv = document.createElement('div');
         timeDiv.className = 'msg-time';
         timeDiv.innerText = timeData.time;
+
 
         wrapper.appendChild(bubble);
         wrapper.appendChild(timeDiv);
@@ -2831,25 +5926,24 @@
     .catch(err => console.error(err));
   }
 
-
   function loadWarRoomHistory() {
     requestBackend({ action: 'get_warroom_history', role: currentUserRole, email: currentUserEmail })
-    .then(history => {
-      const msgContainer = document.getElementById('warroom-chat-messages');
-      msgContainer.innerHTML = '';
-      lastWarRoomDate = "";
-      if (history.length === 0) {
+  .then(history => {
+    const msgContainer = document.getElementById('warroom-chat-messages');
+    msgContainer.innerHTML = '';
+    lastWarRoomDate = "";
+    if(history.length === 0) {
         msgContainer.innerHTML = '<div style="padding: 20px; text-align: center; color: #888; margin-top: 50px;">歡迎來到企業戰情室。<br><br>系統大腦已準備就緒，您可以隨時請我分析「客服情報」或提供高商業價值的決策建議。</div>';
         return;
-      }
-      history.forEach(msg => {
+    }
+    history.forEach(msg => {
         const timeData = processMessageContent(msg.text);
         if (timeData.date !== lastWarRoomDate) {
-          const dateDiv = document.createElement('div');
-          dateDiv.className = 'date-divider';
-          dateDiv.innerHTML = `<span>${timeData.date}</span>`;
-          msgContainer.appendChild(dateDiv);
-          lastWarRoomDate = timeData.date;
+            const dateDiv = document.createElement('div');
+            dateDiv.className = 'date-divider';
+            dateDiv.innerHTML = `<span>${timeData.date}</span>`;
+            msgContainer.appendChild(dateDiv);
+            lastWarRoomDate = timeData.date;
         }
         const wrapper = document.createElement('div');
         const isAdvisor = (msg.sender === 'advisor');
@@ -2859,10 +5953,11 @@
         bubble.classList.add('msg-bubble', isAdvisor ? 'msg-warroom' : 'msg-admin');
         
         if (isAdvisor) {
-          bubble.innerHTML = `<strong>${advisorIcon}戰情顧問：</strong><br>` + formatMessageWithPreview(timeData.text, msg);
+            bubble.innerHTML = `<strong>${advisorIcon}戰情顧問：</strong><br>` + formatMessageWithPreview(timeData.text, msg);
         } else {
-          bubble.innerHTML = formatMessageWithPreview(timeData.text, msg);
+            bubble.innerHTML = formatMessageWithPreview(timeData.text, msg);
         }
+        finalizeBubbleMediaLayout(bubble);
 
         const timeDiv = document.createElement('div');
         timeDiv.className = 'msg-time';
@@ -2871,10 +5966,52 @@
         wrapper.appendChild(bubble);
         wrapper.appendChild(timeDiv);
         msgContainer.appendChild(wrapper);
-      });
-      warRoomScrollToBottom();
-    })
-    .catch(err => console.error("戰情室歷史載入失敗", err));
+    });
+    warRoomScrollToBottom();
+  })
+  .catch(err => console.error("戰情室歷史載入失敗", err));
+}
+
+  let toastTimer = null;
+
+  function showGxToast(msg) {
+    const el = document.getElementById('gx-toast');
+    if (!el) return;
+    el.innerText = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function escapeHtmlText(str) {
+    var amp = String.fromCharCode(38);
+    return String(str || '')
+      .replace(/&/g, amp + 'amp;')
+      .replace(/</g, amp + 'lt;')
+      .replace(/>/g, amp + 'gt;')
+      .replace(/"/g, amp + 'quot;');
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.drawer-nav-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(view => view.classList.remove('active-tab'));
+
+    const desktopBtn = document.getElementById('btn-' + tabId);
+    if (desktopBtn) desktopBtn.classList.add('active');
+
+    const drawerBtn = document.getElementById('drawer-btn-' + tabId);
+    if (drawerBtn) drawerBtn.classList.add('active');
+
+    const targetView = document.getElementById('view-' + tabId);
+    if (targetView) targetView.classList.add('active-tab');
+
+    if (tabId === 'admin') {
+      syncActiveChatReadIfVisible();
+    }
+
+    toggleMobileNav(false);
+    syncAppViewport();
   }
 
 
@@ -2922,7 +6059,7 @@
 
       if (selectedUserId) {
         const latestLen = (localChatCache[selectedUserId] || []).length;
-        if (latestLen > (readHistoryLength[selectedUserId] || 0)) {
+        if (isAdminActivelyViewingChat(selectedUserId) && latestLen > (readHistoryLength[selectedUserId] || 0)) {
           readHistoryLength[selectedUserId] = latestLen;
           requestBackend({
             action: 'mark_chat_read',
@@ -2930,7 +6067,7 @@
             readCount: latestLen
           }).catch(err => console.error("即時已讀同步失敗:", err));
         }
-         
+
         syncSelectedUserTagInputsFromCache();
 
         if (isSilent && prevStr === newStr) {
@@ -2991,9 +6128,13 @@
 
     if (uniqueUsers.length === 0) {
       listEl.innerHTML = '<div style="padding: 20px; text-align: center; color: #888;">目前尚無客戶紀錄</div>';
+      updateGlobalUnreadBadge(0);
       return;
     }
-   
+
+    let totalUnreadClient = 0;
+    let totalUnreadAi = 0;
+
     listEl.innerHTML = '';
     uniqueUsers.forEach(u => {
       let userClass = 'user-item';
@@ -3003,22 +6144,26 @@
 
       const item = document.createElement('div');
       item.className = userClass;
-     
+
       let clientCount = 0;
       let aiCount = 0;
       const history = localChatCache[u.userId] || [];
       const readLen = readHistoryLength[u.userId] || 0;
-     
+
       for (let i = readLen; i < history.length; i++) {
         const msg = history[i];
-        if (msg.text.includes("[系統動態觸裝追蹤提醒]") || msg.text.includes("[系統紀錄：")) continue;
-       
+        const msgText = (msg && msg.text) ? String(msg.text) : '';
+        if (msgText.includes("[系統動態觸裝追蹤提醒]") || msgText.includes("[系統紀錄：") || msgText.includes("[系統提示：")) continue;
+
         if (msg.sender === 'client') {
           clientCount++;
         } else if (msg.sender === 'ai') {
           aiCount++;
         }
       }
+
+      totalUnreadClient += clientCount;
+      totalUnreadAi += aiCount;
 
       const infoCol = document.createElement('div');
       infoCol.style.flex = '1';
@@ -3050,10 +6195,10 @@
         });
         infoCol.appendChild(labelsDiv);
       }
-     
+
       const badgesDiv = document.createElement('div');
       badgesDiv.className = 'count-badges';
-     
+
       if (u.isUrgent) {
         const urgentBadge = document.createElement('div');
         urgentBadge.className = 'badge-urgent badge';
@@ -3069,7 +6214,7 @@
         clientBadge.innerHTML = `<svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.36 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg> ${clientCount}`;
         badgesDiv.appendChild(clientBadge);
       }
-     
+
       if (aiCount > 0) {
         const aiBadge = document.createElement('div');
         aiBadge.className = 'badge badge-ai';
@@ -3084,6 +6229,11 @@
       item.onclick = () => selectUser(u.userId, u.userName || u.userId, u._rowId);
       listEl.appendChild(item);
     });
+
+    const totalBadgeCount = UNREAD_BADGE_INCLUDE_AI
+      ? (totalUnreadClient + totalUnreadAi)
+      : totalUnreadClient;
+    updateGlobalUnreadBadge(totalBadgeCount);
   }
 
 
@@ -3343,7 +6493,7 @@
       realName: realNameVal,
       referrer: referrerVal
     })
-      .then(res => {
+      .then(() => {
         isSavingUserProfileTags = false;
         showGxToast('已更新並儲存標籤設定');
       })
@@ -3353,6 +6503,7 @@
         showGxToast('儲存標籤失敗，請檢查網路');
       });
   }
+
 
   function selectUser(userId, userName, rowId) {
     selectedUserId = userId;
@@ -3403,7 +6554,24 @@
     }
 
     history.forEach(msg => {
-      const timeData = processMessageContent(msg.text);
+      const rawMsgText = (msg && msg.text) ? String(msg.text) : '';
+      if (msg.sender === 'client' && (
+        rawMsgText.includes('[系統提示：真人主動介入聯繫]') ||
+        rawMsgText.includes('[系統提示：CRM系統發送群發訊息]')
+      )) {
+        return;
+      }
+
+      const timeData = processMessageContent(rawMsgText);
+      let formattedText = formatMessageWithPreview(timeData.text, msg);
+      formattedText = formattedText.replace(/\[真人客服\]/g, `<strong>${adminIcon}真人接管回覆：</strong><br>`);
+
+      const plainCheck = formattedText.replace(/<[^>]*>/g, '').trim();
+      const hasMediaNode = /<(img|video|audio|a)\b/i.test(formattedText);
+      if (!plainCheck && !hasMediaNode) {
+        return;
+      }
+
       if (timeData.date !== lastAdminDate) {
         const dateDiv = document.createElement('div');
         dateDiv.className = 'date-divider';
@@ -3418,7 +6586,7 @@
 
       const bubble = document.createElement('div');
       bubble.classList.add('msg-bubble');
-     
+
       if (msg.sender === 'client') {
         bubble.classList.add('msg-client');
       } else if (msg.sender === 'ai') {
@@ -3426,12 +6594,10 @@
       } else {
         bubble.classList.add('msg-admin');
       }
-     
-      let formattedText = formatMessageWithPreview(timeData.text, msg);
-      formattedText = formattedText.replace(/\[真人客服\]/g, `<strong>${adminIcon}真人接管回覆：</strong><br>`);
-     
+
       bubble.innerHTML = formattedText;
-     
+      finalizeBubbleMediaLayout(bubble);
+
       const timeDiv = document.createElement('div');
       timeDiv.className = 'msg-time';
       timeDiv.innerText = timeData.time;
@@ -3517,6 +6683,7 @@
       userId: selectedUserId,
       _rowId: selectedUserRowId,
       text: displayMsg,
+      fileObj: filesToSend[0] || null,
       fileObjs: filesToSend
     };
 
@@ -3527,7 +6694,7 @@
     pendingRequests++;
 
     requestBackend(payload)
-    .then(res => {
+    .then(() => {
       pendingRequests--;
       if (pendingRequests === 0) fetchDataBundle(true);
     })
@@ -3545,7 +6712,7 @@
   }
 
 
-  // 客戶端發送與防抖邏輯
+  
   function handleClientKeyPress(event) {
     if (event.isComposing || event.keyCode === 229) return;
     if (event.key === "Enter" && !event.shiftKey) {
@@ -3834,35 +7001,481 @@
     const msgContainer = document.getElementById('warroom-chat-messages');
     msgContainer.scrollTop = msgContainer.scrollHeight;
   }
-
   
-  // 動態同步 GitHub / GAS 雙環境、主畫面獨立模式（Standalone）與鍵盤彈起自適應
+  
   let baseViewportHeight = window.innerHeight || 0;
 
 
-  function initHomeScreenMetadata() {
-    if (document.getElementById('gx-dynamic-manifest')) return;
-    const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#ffffff"/><rect x="10" y="10" width="160" height="160" rx="32" fill="none" stroke="#3A7CB8" stroke-width="6"/><path d="M90 48L44 72l46 24 46-24-46-24zM44 114l46 24 46-24M44 93l46 24 46-24" fill="none" stroke="#3A7CB8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+  
+  const UNREAD_BADGE_INCLUDE_AI = false;
 
-    const appleIcon = document.createElement('link');
-    appleIcon.rel = 'apple-touch-icon';
-    appleIcon.href = iconDataUrl;
-    document.head.appendChild(appleIcon);
+  let baseDocumentTitle = document.title || 'GROWTHX-AI智能小幫手';
+  let lastTotalUnreadCount = 0;
+  let lastRenderedIconBadgeCount = -1;
+  let hasLoadedInitialUnread = false;
+  let gxSwRegistration = null;
 
-    const manifestObj = {
-      name: 'AI智能特助',
-      short_name: 'AI特助',
-      display: 'standalone',
-      background_color: '#ffffff',
-      theme_color: '#ffffff',
-      icons: [{ src: iconDataUrl, sizes: '180x180', type: 'image/svg+xml' }]
+  function drawRoundedRectPath(ctx, x, y, width, height, radius) {
+    const r = Math.min(radius, width / 2, height / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + width, y, x + width, y + height, r);
+    ctx.arcTo(x + width, y + height, x, y + height, r);
+    ctx.arcTo(x, y + height, x, y, r);
+    ctx.arcTo(x, y, x + width, y, r);
+    ctx.closePath();
+  }
+
+  function renderAppIconPng(size, badgeCount) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+
+    const s = size / 180;
+    ctx.clearRect(0, 0, size, size);
+
+    drawRoundedRectPath(ctx, 0, 0, size, size, 40 * s);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+
+    drawRoundedRectPath(ctx, 10 * s, 10 * s, 160 * s, 160 * s, 32 * s);
+    ctx.strokeStyle = '#3A7CB8';
+    ctx.lineWidth = Math.max(2, 6 * s);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#3A7CB8';
+    ctx.lineWidth = Math.max(2, 7 * s);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.beginPath();
+    ctx.moveTo(90 * s, 48 * s);
+    ctx.lineTo(44 * s, 72 * s);
+    ctx.lineTo(90 * s, 96 * s);
+    ctx.lineTo(136 * s, 72 * s);
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(44 * s, 93 * s);
+    ctx.lineTo(90 * s, 117 * s);
+    ctx.lineTo(136 * s, 93 * s);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(44 * s, 114 * s);
+    ctx.lineTo(90 * s, 138 * s);
+    ctx.lineTo(136 * s, 114 * s);
+    ctx.stroke();
+
+    if (badgeCount > 0) {
+      const label = size <= 64
+        ? (badgeCount > 99 ? '99+' : String(badgeCount))
+        : (badgeCount > 9999 ? '9,999+' : badgeCount.toLocaleString('zh-TW'));
+      const pillH = size <= 64 ? Math.round(size * 0.56) : Math.round(size * 0.34);
+      const fontSize = Math.round(pillH * (size <= 64 ? 0.66 : 0.6));
+      ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif`;
+      const textW = ctx.measureText(label).width;
+      const padX = Math.round(pillH * 0.34);
+      const pillW = Math.min(size - Math.round(size * 0.04), Math.max(pillH, Math.ceil(textW + padX * 2)));
+      const pillX = size - pillW - Math.round(size * 0.02);
+      const pillY = Math.round(size * 0.02);
+
+      drawRoundedRectPath(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+      ctx.fillStyle = '#FF3B30';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(1.5, Math.round(size * 0.032));
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + Math.max(0.5, size * 0.01));
+    }
+
+    return canvas.toDataURL('image/png');
+  }
+
+  function syncDocumentTitleWithBadge(count) {
+    const safeCount = Math.max(0, parseInt(count, 10) || 0);
+    if (safeCount > 0) {
+      document.title = `(${safeCount.toLocaleString('zh-TW')}) ${baseDocumentTitle}`;
+    } else {
+      document.title = baseDocumentTitle;
+    }
+  }
+
+  function updateDynamicIcons(count) {
+    if (typeof lastRenderedIconBadgeCount !== 'undefined' && lastRenderedIconBadgeCount === 0) {
+      return;
+    }
+    lastRenderedIconBadgeCount = 0;
+
+    var iconSpecs = [
+      { id: 'gx-dynamic-favicon', rel: 'icon', type: 'image/png', size: 64 },
+      { id: 'gx-apple-touch-icon', rel: 'apple-touch-icon', type: '', size: 180 }
+    ];
+
+    for (var i = 0; i < iconSpecs.length; i++) {
+      var spec = iconSpecs[i];
+      var iconUrl = renderAppIconPng(spec.size, 0);
+      if (!iconUrl) continue;
+
+      var linkEl = document.getElementById(spec.id);
+      if (!linkEl) {
+        linkEl = document.createElement('link');
+        linkEl.id = spec.id;
+        linkEl.rel = spec.rel;
+        if (spec.type) linkEl.type = spec.type;
+        document.head.appendChild(linkEl);
+      }
+      linkEl.href = iconUrl;
+    }
+  }
+
+  function applyNativeAppBadge(count) {
+    try {
+      if (count > 0) {
+        if (typeof navigator.setAppBadge === 'function') {
+          navigator.setAppBadge(count).catch(() => {});
+        }
+        if (gxSwRegistration && gxSwRegistration.active) {
+          gxSwRegistration.active.postMessage({ type: 'SET_APP_BADGE', count: count });
+        }
+      } else {
+        if (typeof navigator.clearAppBadge === 'function') {
+          navigator.clearAppBadge().catch(() => {});
+        }
+        if (gxSwRegistration && gxSwRegistration.active) {
+          gxSwRegistration.active.postMessage({ type: 'CLEAR_APP_BADGE' });
+        }
+        if (gxSwRegistration && typeof gxSwRegistration.getNotifications === 'function') {
+          gxSwRegistration.getNotifications().then(list => {
+            list.forEach(n => n.close());
+          }).catch(() => {});
+        }
+      }
+    } catch (e) {}
+  }
+
+  function maybeSendNewMessageNotification(count, delta) {
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+    const adminTab = document.getElementById('view-admin');
+    const isAdminVisible = Boolean(
+      document.visibilityState === 'visible' &&
+      adminTab &&
+      adminTab.classList.contains('active-tab')
+    );
+    if (isAdminVisible) return;
+
+    const titleText = systemBotName ? `${systemBotName} 有新訊息` : '收到新訊息';
+    const bodyText = `新增 ${delta} 則，目前累計 ${count.toLocaleString('zh-TW')} 則未讀訊息。`;
+    const iconUrl = renderAppIconPng(192, 0);
+    const notifOptions = {
+      body: bodyText,
+      icon: iconUrl || undefined,
+      badge: iconUrl || undefined,
+      tag: 'gx-unread-summary',
+      renotify: true
     };
-    const manifestLink = document.createElement('link');
-    manifestLink.id = 'gx-dynamic-manifest';
-    manifestLink.rel = 'manifest';
-    manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-    document.head.appendChild(manifestLink);
+
+    try {
+      if (gxSwRegistration && typeof gxSwRegistration.showNotification === 'function') {
+        gxSwRegistration.showNotification(titleText, notifOptions).catch(() => {});
+      } else if (typeof Notification === 'function') {
+        new Notification(titleText, notifOptions);
+      }
+    } catch (e) {}
+  }
+
+  function updateUnreadBadgeDomNodes(count, increased) {
+    const ids = [
+      { id: 'mobile-hamburger-badge', cap99: true },
+      { id: 'drawer-unread-badge', cap99: false },
+      { id: 'desktop-unread-badge', cap99: false },
+      { id: 'sidebar-unread-badge', cap99: false }
+    ];
+
+    ids.forEach(meta => {
+      const el = document.getElementById(meta.id);
+      if (!el) return;
+      if (count > 0) {
+        el.innerText = meta.cap99 && count > 99 ? '99+' : count.toLocaleString('zh-TW');
+        el.classList.add('is-visible');
+        if (increased) {
+          el.classList.remove('gx-badge-pop');
+          void el.offsetWidth;
+          el.classList.add('gx-badge-pop');
+        }
+      } else {
+        el.innerText = '';
+        el.classList.remove('is-visible', 'gx-badge-pop');
+      }
+    });
+  }
+
+  function updateGlobalUnreadBadge(rawCount, forceClear) {
+    if (!forceClear && currentUserRole !== 'boss' && currentUserRole !== 'assistant') {
+      return;
+    }
+
+    const nextCount = Math.max(0, parseInt(rawCount, 10) || 0);
+    const prevCount = lastTotalUnreadCount;
+    const increased = hasLoadedInitialUnread && nextCount > prevCount;
+    const delta = nextCount - prevCount;
+
+    lastTotalUnreadCount = nextCount;
+    updateUnreadBadgeDomNodes(nextCount, increased);
+    syncDocumentTitleWithBadge(nextCount);
+    updateDynamicIcons(nextCount);
+    applyNativeAppBadge(nextCount);
+
+    try {
+      localStorage.setItem('gx_unread_count', String(nextCount));
+    } catch (e) {}
+
+    if (increased && delta > 0 && !forceClear) {
+      maybeSendNewMessageNotification(nextCount, delta);
+    }
+
+    if (!forceClear) {
+      hasLoadedInitialUnread = true;
+    }
+  }
+
+  function resetUnreadBadgeOnLogout() {
+    hasLoadedInitialUnread = false;
+    updateGlobalUnreadBadge(0, true);
+  }
+
+  function isAdminActivelyViewingChat(userId) {
+    if (!userId || userId !== selectedUserId) return false;
+    if (document.visibilityState === 'hidden') return false;
+    const adminView = document.getElementById('view-admin');
+    if (!adminView || !adminView.classList.contains('active-tab')) return false;
+    if (window.innerWidth <= 768) {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar && !sidebar.classList.contains('hidden')) return false;
+    }
+    return true;
+  }
+
+  function syncActiveChatReadIfVisible() {
+    if (!isAdminActivelyViewingChat(selectedUserId)) return;
+    const latestLen = (localChatCache[selectedUserId] || []).length;
+    if (latestLen > (readHistoryLength[selectedUserId] || 0)) {
+      readHistoryLength[selectedUserId] = latestLen;
+      requestBackend({
+        action: 'mark_chat_read',
+        userId: selectedUserId,
+        readCount: latestLen
+      }).catch(err => console.error('切回畫面同步已讀失敗:', err));
+      renderUserList();
+    }
+  }
+
+  function isStandaloneWebApp() {
+    var byMedia = false;
+    try {
+      byMedia = Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    } catch (e) {}
+    var byIosNav = Boolean(window.navigator && window.navigator.standalone === true);
+    return byMedia || byIosNav;
+  }
+
+  function isIosDevice() {
+    var ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+    var platform = (navigator && navigator.platform) ? navigator.platform : '';
+    var touchPoints = (navigator && navigator.maxTouchPoints) ? navigator.maxTouchPoints : 0;
+    return /iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && touchPoints > 1);
+  }
+
+  function updateBadgePermButtonUI() {
+    const btns = [
+      document.getElementById('desktop-badge-perm-btn'),
+      document.getElementById('drawer-badge-perm-btn')
+    ].filter(Boolean);
+
+    const isEmbedded = (window.top !== window.self);
+    const bellSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>';
+    const bellOffSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0"></path><path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path><path d="M18 8a6 6 0 0 0-9.33-5"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+
+    let stateClass = '';
+    let titleMsg = '點擊開啟桌面紅點數字通知';
+    let iconHtml = bellSvg;
+
+    if (isEmbedded) {
+      titleMsg = '請透過獨立網址加入主畫面以啟用桌面紅點通知';
+    } else if (typeof Notification === 'undefined') {
+      if (isIosDevice() && !isStandaloneWebApp()) {
+        titleMsg = '請從桌面主畫面圖示開啟，再點擊開啟紅點通知';
+      } else {
+        titleMsg = '目前瀏覽器不支援通知與桌面紅點授權';
+      }
+    } else if (Notification.permission === 'granted') {
+      stateClass = 'is-granted';
+      titleMsg = '桌面紅點數字通知已開啟';
+    } else if (Notification.permission === 'denied') {
+      stateClass = 'is-denied';
+      titleMsg = '通知權限已被阻擋，請至手機設定重新開啟';
+      iconHtml = bellOffSvg;
+    }
+
+    btns.forEach(btn => {
+      btn.classList.remove('is-granted', 'is-denied');
+      if (stateClass) btn.classList.add(stateClass);
+      btn.title = titleMsg;
+      btn.setAttribute('aria-label', titleMsg);
+      btn.innerHTML = iconHtml;
+    });
+  }
+
+  function requestBadgeNotificationPermission(event) {
+    if (event) event.stopPropagation();
+    if (window.top !== window.self) {
+      showGxToast('請使用獨立 HTTPS 網址加入桌面主畫面後再開啟通知。');
+      return;
+    }
+    if (typeof Notification === 'undefined') {
+      if (isIosDevice() && !isStandaloneWebApp()) {
+        showGxToast('請改從桌面「AI特助」圖示全螢幕開啟，再點一次鈴鐺授權。');
+      } else {
+        showGxToast('目前瀏覽器不支援通知與桌面紅點授權。');
+      }
+      return;
+    }
+    if (Notification.permission === 'granted') {
+      applyNativeAppBadge(lastTotalUnreadCount);
+      updateBadgePermButtonUI();
+      showGxToast('桌面紅點數字通知已處於開啟狀態。');
+      return;
+    }
+    if (Notification.permission === 'denied') {
+      updateBadgePermButtonUI();
+      showGxToast('通知權限已被阻擋，請至手機設定開啟此 App 通知與標記。');
+      return;
+    }
+
+    Notification.requestPermission().then(result => {
+      updateBadgePermButtonUI();
+      if (result === 'granted') {
+        applyNativeAppBadge(lastTotalUnreadCount);
+        setTimeout(() => { applyNativeAppBadge(lastTotalUnreadCount); }, 300);
+        showGxToast('已開啟桌面紅點數字通知。');
+      } else {
+        showGxToast('尚未允許通知權限，桌面紅點數字無法顯示。');
+      }
+    }).catch(() => {
+      showGxToast('無法取得通知授權，請確認是否從桌面圖示全螢幕開啟。');
+    });
+  }
+
+  function initHomeScreenMetadata() {
+    updateDynamicIcons(0);
+    updateBadgePermButtonUI();
+
+    const isTopLevelHttps = (
+      window.top === window.self &&
+      (window.location.protocol === 'https:' || window.location.hostname === 'localhost')
+    );
+
+    const mountFallbackManifest = () => {
+      if (document.getElementById('gx-dynamic-manifest')) return;
+      const icon192 = renderAppIconPng(192, 0);
+      const icon512 = renderAppIconPng(512, 0);
+      const manifestObj = {
+        name: 'AI智能特助',
+        short_name: 'AI特助',
+        display: 'standalone',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
+        icons: [
+          { src: icon192, sizes: '192x192', type: 'image/png' },
+          { src: icon512, sizes: '512x512', type: 'image/png' }
+        ]
+      };
+      const manifestLink = document.createElement('link');
+      manifestLink.id = 'gx-dynamic-manifest';
+      manifestLink.rel = 'manifest';
+      manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+      document.head.appendChild(manifestLink);
+    };
+
+    if (isTopLevelHttps) {
+      if (!document.getElementById('gx-dynamic-manifest')) {
+        const link = document.createElement('link');
+        link.id = 'gx-dynamic-manifest';
+        link.rel = 'manifest';
+        link.href = './manifest.json';
+        link.onerror = () => {
+          if (link.parentNode) link.parentNode.removeChild(link);
+          mountFallbackManifest();
+        };
+        document.head.appendChild(link);
+      }
+
+      if (!document.getElementById('gx-apple-title')) {
+        const metaTitle = document.createElement('meta');
+        metaTitle.id = 'gx-apple-title';
+        metaTitle.name = 'apple-mobile-web-app-title';
+        metaTitle.content = 'AI特助';
+        document.head.appendChild(metaTitle);
+      }
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => {
+            gxSwRegistration = reg;
+            applyNativeAppBadge(lastTotalUnreadCount);
+          })
+          .catch(() => {});
+
+        if (navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready
+            .then(reg => {
+              gxSwRegistration = reg;
+              applyNativeAppBadge(lastTotalUnreadCount);
+            })
+            .catch(() => {});
+        }
+      }
+    } else {
+      mountFallbackManifest();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (currentUserRole !== 'boss' && currentUserRole !== 'assistant') return;
+      if (document.visibilityState === 'hidden') {
+        applyNativeAppBadge(lastTotalUnreadCount);
+      } else if (document.visibilityState === 'visible') {
+        syncActiveChatReadIfVisible();
+        fetchDataBundle(true);
+        updateBadgePermButtonUI();
+        applyNativeAppBadge(lastTotalUnreadCount);
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      if (currentUserRole === 'boss' || currentUserRole === 'assistant') {
+        applyNativeAppBadge(lastTotalUnreadCount);
+      }
+    });
+
+    window.addEventListener('storage', e => {
+      if (e.key === 'gx_unread_count' && (currentUserRole === 'boss' || currentUserRole === 'assistant')) {
+        const synced = Math.max(0, parseInt(e.newValue, 10) || 0);
+        if (synced !== lastTotalUnreadCount) {
+          lastTotalUnreadCount = synced;
+          updateUnreadBadgeDomNodes(synced, false);
+          syncDocumentTitleWithBadge(synced);
+          updateDynamicIcons(synced);
+          applyNativeAppBadge(synced);
+        }
+      }
+    });
   }
   initHomeScreenMetadata();
 
@@ -3950,8 +7563,7 @@
     }
   });
 
-
-  // 自動將現有 SVG 替換為極簡質感線條圖標
+  
   document.addEventListener('DOMContentLoaded', () => {
     const setLineIcon = (selector, pathHtml) => {
       document.querySelectorAll(selector).forEach(el => {
@@ -3959,6 +7571,7 @@
         el.setAttribute('viewBox', '0 0 24 24');
       });
     };
+    
     setLineIcon('.icon-btn[title="多媒體"] svg', '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>');
     setLineIcon('.icon-btn[title="文件"] svg', '<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>');
     setLineIcon('.icon-btn[title="語音"] svg', '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line>');
